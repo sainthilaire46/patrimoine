@@ -3731,6 +3731,144 @@
                 </p>
             </header>
             <main class="max-w-6xl mx-auto px-4 py-16">
+                <!-- Article À la Une: Rencontre publique Initiation à la Généalogie (14 janvier 2027) -->
+                <article id="article-genealogie-janvier-2027"
+                    class="bg-white rounded-2xl overflow-hidden shadow-xl mb-16 reveal border border-emerald-900/10">
+                    <div class="grid md:grid-cols-12">
+                        <!-- Content Section -->
+                        <div class="md:col-span-7 p-8 md:p-12 flex flex-col justify-center order-2 md:order-1">
+                            <div class="flex flex-wrap items-center gap-3 mb-5">
+                                <span
+                                    class="bg-amber-100 text-amber-900 border border-amber-300/60 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wide">
+                                    <i class="fas fa-calendar-alt mr-1"></i> Événement à venir
+                                </span>
+                                <span
+                                    class="bg-emerald-100 text-emerald-800 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wide">Généalogie</span>
+                                <span class="text-gray-400 text-sm font-medium">14 Janvier 2027</span>
+                            </div>
+
+                            <h3 class="font-serif text-3xl md:text-4xl text-emerald-950 italic mb-3 leading-tight">
+                                Initiation à la Généalogie : Rencontre publique
+                            </h3>
+                            <h4 class="text-xs uppercase tracking-widest text-bronze-600 font-bold mb-6">
+                                Jeudi 14 janvier 2027 à 14h00 · Salle des fêtes de Saint-Hilaire
+                            </h4>
+
+                            <div class="text-gray-600 leading-relaxed mb-6 space-y-4">
+                                <p>
+                                    Envie de remonter le fil de votre histoire familiale ? L'association <strong>Saint-Hilaire, Mémoire &amp; Patrimoine</strong> organise une rencontre publique d'<strong>initiation à la généalogie</strong> afin d'accueillir de nouveaux passionnés et curieux.
+                                </p>
+                                <p>
+                                    Ouvert à toutes et tous — aucune connaissance préalable n'est nécessaire — cet après-midi sera l'occasion de découvrir les premiers pas pour bâtir son arbre, explorer les archives en ligne et partager un moment convivial autour d'un café et de la <strong>galette des rois</strong>.
+                                </p>
+                            </div>
+
+                            <!-- Key Practical Highlights -->
+                            <div class="grid sm:grid-cols-3 gap-3 mb-7">
+                                <div class="bg-[#faf7ef] border border-bronze-500/30 rounded-xl p-3.5">
+                                    <div class="text-[10px] uppercase tracking-widest text-bronze-600 font-bold mb-1">Date &amp; heure</div>
+                                    <div class="text-sm font-bold text-emerald-950">Jeudi 14 janv. 2027</div>
+                                    <div class="text-xs text-gray-500">À partir de 14h00</div>
+                                </div>
+                                <div class="bg-[#faf7ef] border border-bronze-500/30 rounded-xl p-3.5">
+                                    <div class="text-[10px] uppercase tracking-widest text-bronze-600 font-bold mb-1">Lieu</div>
+                                    <div class="text-sm font-bold text-emerald-950">Salle des fêtes</div>
+                                    <div class="text-xs text-gray-500">Saint-Hilaire (46210)</div>
+                                </div>
+                                <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-3.5">
+                                    <div class="text-[10px] uppercase tracking-widest text-emerald-700 font-bold mb-1">Entrée gratuite</div>
+                                    <a href="tel:+33617448965" class="text-sm font-bold text-emerald-950 hover:text-emerald-700 transition-colors block">06 17 44 89 65</a>
+                                    <div class="text-xs text-emerald-800/80">Sur réservation</div>
+                                </div>
+                            </div>
+
+                            <!-- Action Buttons -->
+                            <div class="flex flex-wrap items-center gap-3 mb-6">
+                                <a href="flyer_genealogie_2027.pdf" target="_blank" download="Flyer_Genealogie_Saint_Hilaire_14_Janvier_2027.pdf"
+                                    class="bg-emerald-900 hover:bg-emerald-800 text-white text-xs font-bold uppercase tracking-wider px-5 py-3 rounded-lg shadow-md transition-all inline-flex items-center gap-2">
+                                    <i class="fas fa-file-pdf"></i> Télécharger le flyer (PDF)
+                                </a>
+                                <a href="flyer_genealogie_2027.png" target="_blank" download="Flyer_Genealogie_Saint_Hilaire_14_Janvier_2027.png"
+                                    class="bg-stone-100 hover:bg-stone-200 text-emerald-950 border border-stone-300 text-xs font-bold uppercase tracking-wider px-4 py-3 rounded-lg transition-all inline-flex items-center gap-2">
+                                    <i class="fas fa-image"></i> Image réseaux sociaux
+                                </a>
+                            </div>
+
+                            <button onclick="toggleGenealogieJan2027()"
+                                class="text-emerald-700 font-bold uppercase tracking-wider text-sm hover:text-emerald-900 transition-colors inline-flex items-center gap-2 focus:outline-none self-start">
+                                Voir le programme &amp; infos pratiques <i id="genealogie-jan2027-arrow"
+                                    class="fas fa-chevron-down transition-transform duration-300"></i>
+                            </button>
+                        </div>
+
+                        <!-- Flyer Visual Section -->
+                        <div class="md:col-span-5 order-1 md:order-2 bg-[#f3ede0] p-6 md:p-8 flex flex-col items-center justify-center border-b md:border-b-0 md:border-l border-bronze-500/20 cursor-pointer group"
+                            onclick="openLightbox('flyer_genealogie_2027.png', 'Flyer — Initiation à la Généalogie · Jeudi 14 janvier 2027 à 14h00 · Salle des fêtes de Saint-Hilaire')">
+                            <div class="relative w-full max-w-[360px]">
+                                <img src="flyer_genealogie_2027.png"
+                                    alt="Flyer Initiation à la Généalogie - Jeudi 14 janvier 2027 à 14h - Salle des fêtes de Saint-Hilaire"
+                                    class="w-full h-auto rounded-lg shadow-2xl border border-stone-300/80 group-hover:scale-[1.02] transition-transform duration-500">
+                            </div>
+                            <span class="mt-4 inline-flex items-center gap-2 bg-white/90 text-emerald-900 text-xs font-semibold px-3.5 py-1.5 rounded-full shadow-sm border border-bronze-500/30 group-hover:bg-emerald-900 group-hover:text-white transition-colors">
+                                <i class="fas fa-search-plus"></i> Cliquez sur le flyer pour l'agrandir
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Expandable Details Section -->
+                    <div id="genealogie-jan2027-details"
+                        class="hidden px-8 md:px-12 pb-8 md:pb-12 border-t border-gray-100 pt-8 bg-[#faf8f5] transition-all duration-500">
+                        <div class="grid md:grid-cols-2 gap-6 max-w-5xl mx-auto text-gray-700 leading-relaxed">
+                            <div class="bg-white p-6 md:p-7 rounded-2xl border border-stone-200/80 shadow-sm">
+                                <h4 class="font-serif text-xl font-bold text-emerald-950 mb-4 flex items-center gap-2">
+                                    <i class="fas fa-book-open text-bronze-500"></i> Au programme de l'après-midi
+                                </h4>
+                                <ul class="space-y-3 text-sm text-stone-600">
+                                    <li class="flex items-start gap-2.5">
+                                        <i class="fas fa-check-circle text-emerald-600 mt-1 flex-shrink-0"></i>
+                                        <span><strong>Les premiers pas</strong> pour démarrer et structurer facilement son arbre généalogique.</span>
+                                    </li>
+                                    <li class="flex items-start gap-2.5">
+                                        <i class="fas fa-check-circle text-emerald-600 mt-1 flex-shrink-0"></i>
+                                        <span><strong>Découvrir les archives en ligne :</strong> état civil, recensements et registres paroissiaux anciens.</span>
+                                    </li>
+                                    <li class="flex items-start gap-2.5">
+                                        <i class="fas fa-check-circle text-emerald-600 mt-1 flex-shrink-0"></i>
+                                        <span><strong>Échanger entre passionnés et curieux</strong> pour partager conseils, méthodes et trouvailles.</span>
+                                    </li>
+                                    <li class="flex items-start gap-2.5">
+                                        <i class="fas fa-check-circle text-emerald-600 mt-1 flex-shrink-0"></i>
+                                        <span><strong>Faire vivre la mémoire locale</strong> en rejoignant les recherches sur les familles de Saint-Hilaire.</span>
+                                    </li>
+                                </ul>
+                            </div>
+
+                            <div class="bg-white p-6 md:p-7 rounded-2xl border border-stone-200/80 shadow-sm flex flex-col justify-between space-y-4">
+                                <div>
+                                    <h4 class="font-serif text-xl font-bold text-emerald-950 mb-4 flex items-center gap-2">
+                                        <i class="fas fa-info-circle text-bronze-500"></i> Infos pratiques &amp; convivialité
+                                    </h4>
+                                    <ul class="space-y-3 text-sm text-stone-600">
+                                        <li><strong>Public :</strong> Ouvert à toutes et tous, débutants bienvenus.</li>
+                                        <li><strong>À apporter (facultatif) :</strong> Vos photos anciennes, livret de famille, actes ou votre ordinateur portable pour commencer vos recherches sur place.</li>
+                                        <li><strong>Moment convivial :</strong> L'atelier se poursuivra autour d'un café et du partage de la <strong>galette des rois</strong> !</li>
+                                    </ul>
+                                </div>
+                                <div class="bg-emerald-900 text-white rounded-xl p-4 flex flex-wrap items-center justify-between gap-3">
+                                    <div>
+                                        <div class="text-[10px] uppercase tracking-widest text-amber-200 font-bold">Renseignements &amp; réservation gratuite</div>
+                                        <a href="tel:+33617448965" class="font-serif text-xl font-bold text-white hover:text-amber-200 transition-colors">06 17 44 89 65</a>
+                                    </div>
+                                    <a href="flyer_genealogie_2027.html" target="_blank"
+                                        class="text-xs font-semibold bg-white/15 hover:bg-white/25 text-white px-3.5 py-2 rounded-lg transition-colors">
+                                        Version imprimable <i class="fas fa-external-link-alt ml-1"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
                 <!-- Article Récent: Atelier/Réunion Généalogie du 1er Octobre 2026 -->
                 <article
                     class="bg-white rounded-2xl overflow-hidden shadow-xl mb-16 reveal border border-emerald-900/5">
@@ -4740,6 +4878,20 @@
         function toggleArticleDetails() {
             const details = document.getElementById('article-details');
             const arrow = document.getElementById('details-arrow');
+
+            if (details.classList.contains('hidden')) {
+                details.classList.remove('hidden');
+                arrow.classList.add('rotate-180');
+            } else {
+                details.classList.add('hidden');
+                arrow.classList.remove('rotate-180');
+            }
+        }
+
+        // Atelier Généalogie Janvier 2027 Toggle
+        function toggleGenealogieJan2027() {
+            const details = document.getElementById('genealogie-jan2027-details');
+            const arrow = document.getElementById('genealogie-jan2027-arrow');
 
             if (details.classList.contains('hidden')) {
                 details.classList.remove('hidden');
