@@ -196,8 +196,19 @@
                     <li><a href="#memoire" onclick="showSection('memoire')" id="nav-memoire"
                             class="nav-link hover:text-bronze-600 transition-colors duration-300 relative py-2 after:content-[''] after:absolute after:bottom-0 after:left-1/2 after:-translate-x-1/2 after:w-0 after:h-[1px] after:bg-bronze-500 after:transition-all after:duration-300 hover:after:w-full">D'ANTAN</a>
                     </li>
-                    <li><a href="#genealogie" onclick="showSection('genealogie')" id="nav-genealogie"
+                    <li class="relative group">
+                        <a href="#genealogie" onclick="showSection('genealogie')" id="nav-genealogie"
                             class="nav-link hover:text-bronze-600 transition-colors duration-300 relative py-2 after:content-[''] after:absolute after:bottom-0 after:left-1/2 after:-translate-x-1/2 after:w-0 after:h-[1px] after:bg-bronze-500 after:transition-all after:duration-300 hover:after:w-full">GÉNÉALOGIE</a>
+                        <!-- Submenu -->
+                        <ul
+                            class="absolute left-1/2 -translate-x-1/2 top-full mt-2 w-64 bg-white/95 backdrop-blur-md border border-emerald-900/10 rounded-lg shadow-xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 transform origin-top -translate-y-2 group-hover:translate-y-0 pb-2 pt-2">
+                            <li><a href="#genealogie" onclick="showSection('genealogie')"
+                                    class="block px-6 py-3 text-xs tracking-widest uppercase hover:bg-bronze-50 hover:text-bronze-600 transition-colors">Familles
+                                    &amp; Archives</a></li>
+                            <li><a href="#genealogie-initiation" onclick="showSection('genealogie-initiation')"
+                                    class="block px-6 py-3 text-xs tracking-widest uppercase hover:bg-bronze-50 hover:text-bronze-600 transition-colors">Débuter
+                                    en Généalogie</a></li>
+                        </ul>
                     </li>
                     <li><a href="#association" onclick="showSection('association')" id="nav-association"
                             class="nav-link hover:text-bronze-600 transition-colors duration-300 relative py-2 after:content-[''] after:absolute after:bottom-0 after:left-1/2 after:-translate-x-1/2 after:w-0 after:h-[1px] after:bg-bronze-500 after:transition-all after:duration-300 hover:after:w-full">L'ASSOCIATION</a>
@@ -252,8 +263,23 @@
                     class="block text-xl font-serif italic text-emerald-900/80 hover:text-bronze-600">Humain</a>
                 <a href="#memoire" onclick="showSection('memoire'); toggleMobileMenu()"
                     class="block text-xl font-serif italic text-emerald-900/80 hover:text-bronze-600">D'Antan</a>
-                <a href="#genealogie" onclick="showSection('genealogie'); toggleMobileMenu()"
-                    class="block text-xl font-serif italic text-emerald-900/80 hover:text-bronze-600">Généalogie</a>
+                <div>
+                    <button id="mobile-genealogie-btn" type="button"
+                        class="flex items-center justify-between w-full text-xl font-serif italic text-emerald-900/80 hover:text-bronze-600 cursor-pointer focus:outline-none">
+                        <span>Généalogie</span>
+                        <i id="genealogie-mobile-arrow"
+                            class="fas fa-chevron-down text-xs transition-transform duration-300"></i>
+                    </button>
+                    <div id="genealogie-mobile-submenu" class="hidden pl-4 mt-2 space-y-2 border-l border-emerald-900/10">
+                        <a href="#genealogie" onclick="showSection('genealogie'); toggleMobileMenu()"
+                            class="block text-lg font-serif italic text-emerald-900/60 hover:text-bronze-600">Familles
+                            &amp; Archives</a>
+                        <a href="#genealogie-initiation"
+                            onclick="showSection('genealogie-initiation'); toggleMobileMenu()"
+                            class="block text-lg font-serif italic text-emerald-900/60 hover:text-bronze-600">Débuter en
+                            Généalogie</a>
+                    </div>
+                </div>
                 <a href="#association" onclick="showSection('association'); toggleMobileMenu()"
                     class="block text-xl font-serif italic text-emerald-900/80 hover:text-bronze-600">Association</a>
                 <a href="#blog" onclick="showSection('blog'); toggleMobileMenu()"
@@ -3243,6 +3269,27 @@
                     </div>
                 </div>
 
+                <!-- Encart Guide Débutant -->
+                <div class="mb-14 bg-gradient-to-br from-emerald-950 via-emerald-900 to-stone-900 text-white rounded-2xl p-6 md:p-8 shadow-lg border border-bronze-500/40 flex flex-col md:flex-row items-center justify-between gap-6">
+                    <div class="flex items-start gap-4 text-center md:text-left">
+                        <div class="hidden sm:flex w-12 h-12 rounded-xl bg-bronze-500/20 border border-bronze-400/40 text-bronze-400 items-center justify-center text-xl flex-shrink-0">
+                            <i class="fas fa-seedling"></i>
+                        </div>
+                        <div>
+                            <span class="text-bronze-400 uppercase tracking-widest text-[11px] font-bold">Guide pratique &amp; pédagogie</span>
+                            <h4 class="font-serif text-2xl text-white font-medium italic mt-1 mb-2">Vous débutez en généalogie ?</h4>
+                            <p class="text-sm text-stone-200/90 leading-relaxed max-w-2xl">
+                                Découvrez ce qu'est la généalogie, comment démarrer votre arbre pas à pas, où trouver les archives gratuites (état civil, AD46) et quels logiciels ou sites utiliser pour organiser vos recherches.
+                            </p>
+                        </div>
+                    </div>
+                    <button type="button" onclick="showSection('genealogie-initiation')"
+                        class="flex-shrink-0 inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-bronze-500 hover:bg-bronze-400 text-emerald-950 font-bold text-xs uppercase tracking-widest shadow-md transition-all">
+                        <span>Découvrir le guide d'initiation</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+
                 <!-- Stats Bar -->
                 <div class="grid grid-cols-2 md:grid-cols-4 gap-6 bg-white p-8 rounded-2xl shadow-sm border border-stone-200/80 mb-16 text-center">
                     <div>
@@ -3616,6 +3663,605 @@
                         </a>
                     </div>
                 </div>
+            </main>
+        </div>
+
+        <!-- SECTION: DÉBUTER EN GÉNÉALOGIE (INITIATION) -->
+        <div id="section-genealogie-initiation" class="page-section hidden bg-[#fdfbf7] min-h-screen">
+            <!-- Hero -->
+            <header class="min-h-[58vh] py-16 relative flex items-center justify-center bg-stone-900 overflow-hidden">
+                <img src="images/acte-bapteme-1765.jpg"
+                    class="absolute inset-0 w-full h-full object-cover opacity-40 animate-slow-zoom"
+                    alt="Registre paroissial ancien et archives généalogiques">
+                <div class="absolute inset-0 bg-gradient-to-b from-stone-900/75 via-emerald-950/55 to-[#fdfbf7]"></div>
+
+                <div class="relative z-10 text-center px-4 max-w-4xl mx-auto mt-6">
+                    <div class="mb-5">
+                        <button type="button" onclick="showSection('genealogie')"
+                            class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/15 hover:bg-white/25 backdrop-blur-md border border-white/25 text-stone-100 text-xs font-semibold tracking-wider uppercase transition-all">
+                            <i class="fas fa-arrow-left"></i>
+                            <span>Retour à Familles &amp; Archives</span>
+                        </button>
+                    </div>
+                    <span class="inline-block text-bronze-400 uppercase tracking-[0.2em] text-xs font-semibold mb-3">Guide Pratique du Débutant</span>
+                    <h2 class="font-serif text-4xl sm:text-5xl md:text-6xl text-stone-100 mb-5 italic font-medium leading-tight drop-shadow-lg">
+                        Débuter en Généalogie
+                    </h2>
+                    <p class="text-base md:text-xl text-amber-100/95 font-light max-w-2xl mx-auto font-serif italic mb-8">
+                        « Comprendre la méthode, retrouver ses premiers ancêtres dans les archives gratuites et choisir les bons outils pour bâtir son arbre familial. »
+                    </p>
+
+                    <!-- Sommaire rapide (boutons pour préserver le routage SPA) -->
+                    <div class="flex flex-wrap items-center justify-center gap-2.5">
+                        <button type="button" onclick="document.getElementById('init-comprendre').scrollIntoView({behavior: 'smooth', block: 'start'})"
+                            class="px-4 py-2 rounded-full bg-white/90 hover:bg-white text-emerald-950 text-xs font-semibold shadow-sm border border-stone-200 transition-all">
+                            1. Comprendre
+                        </button>
+                        <button type="button" onclick="document.getElementById('init-etapes').scrollIntoView({behavior: 'smooth', block: 'start'})"
+                            class="px-4 py-2 rounded-full bg-white/90 hover:bg-white text-emerald-950 text-xs font-semibold shadow-sm border border-stone-200 transition-all">
+                            2. Les 5 étapes
+                        </button>
+                        <button type="button" onclick="document.getElementById('init-outils').scrollIntoView({behavior: 'smooth', block: 'start'})"
+                            class="px-4 py-2 rounded-full bg-white/90 hover:bg-white text-emerald-950 text-xs font-semibold shadow-sm border border-stone-200 transition-all">
+                            3. Les outils
+                        </button>
+                        <button type="button" onclick="document.getElementById('init-conseils').scrollIntoView({behavior: 'smooth', block: 'start'})"
+                            class="px-4 py-2 rounded-full bg-white/90 hover:bg-white text-emerald-950 text-xs font-semibold shadow-sm border border-stone-200 transition-all">
+                            4. Conseils d'or
+                        </button>
+                        <button type="button" onclick="document.getElementById('init-glossaire').scrollIntoView({behavior: 'smooth', block: 'start'})"
+                            class="px-4 py-2 rounded-full bg-white/90 hover:bg-white text-emerald-950 text-xs font-semibold shadow-sm border border-stone-200 transition-all">
+                            5. Glossaire
+                        </button>
+                    </div>
+                </div>
+            </header>
+
+            <main class="max-w-7xl mx-auto px-6 py-12">
+
+                <!-- SECTION 1 : QU'EST-CE QUE LA GÉNÉALOGIE ? -->
+                <section id="init-comprendre" class="mb-20 scroll-mt-24">
+                    <div class="border-b border-stone-200 pb-4 mb-8">
+                        <span class="text-bronze-600 uppercase tracking-widest text-xs font-bold">1 · Les bases</span>
+                        <h3 class="font-serif text-3xl text-emerald-950 font-medium italic mt-1">Qu'est-ce que la généalogie et comment ça fonctionne ?</h3>
+                        <p class="text-sm text-stone-600 mt-2 max-w-3xl">
+                            La généalogie est une véritable enquête historique familiale : elle consiste à reconstituer la filiation et le parcours de vie de ses ancêtres à partir de <strong>preuves écrites</strong> (actes d'état civil, registres paroissiaux, recensements, archives militaires, photographies). La règle d'or consiste à toujours <strong>partir du connu (vous et vos proches) vers l'inconnu</strong>, en remontant une génération à la fois.
+                        </p>
+                    </div>
+
+                    <div class="grid md:grid-cols-2 gap-6 mb-10">
+                        <div class="bg-white rounded-2xl p-6 md:p-8 border border-stone-200 shadow-sm">
+                            <div class="flex items-center gap-3 mb-3">
+                                <span class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-900 flex items-center justify-center text-lg">
+                                    <i class="fas fa-arrow-up"></i>
+                                </span>
+                                <h4 class="font-serif text-xl font-bold text-stone-900">La généalogie ascendante</h4>
+                            </div>
+                            <p class="text-sm text-stone-600 leading-relaxed mb-3">
+                                C'est la démarche idéale pour débuter : vous partez de <strong>vous-même</strong>, puis remontez vers vos 2 parents, vos 4 grands-parents, vos 8 arrière-grands-parents, et ainsi de suite.
+                            </p>
+                            <span class="inline-block text-xs font-semibold text-emerald-900 bg-emerald-50 border border-emerald-200 px-3 py-1 rounded-full">Recommandée pour commencer</span>
+                        </div>
+
+                        <div class="bg-white rounded-2xl p-6 md:p-8 border border-stone-200 shadow-sm">
+                            <div class="flex items-center gap-3 mb-3">
+                                <span class="w-10 h-10 rounded-xl bg-amber-100 text-amber-900 flex items-center justify-center text-lg">
+                                    <i class="fas fa-sitemap"></i>
+                                </span>
+                                <h4 class="font-serif text-xl font-bold text-stone-900">La généalogie descendante</h4>
+                            </div>
+                            <p class="text-sm text-stone-600 leading-relaxed mb-3">
+                                Elle part d'un <strong>ancêtre ou couple ancien</strong> (par exemple à Saint-Hilaire au XVIII<sup>e</sup> siècle) pour retrouver tous ses enfants, petits-enfants et branches collatérales jusqu'à nos jours.
+                            </p>
+                            <span class="inline-block text-xs font-semibold text-amber-900 bg-amber-50 border border-amber-200 px-3 py-1 rounded-full">Idéale pour le cousinage</span>
+                        </div>
+                    </div>
+
+                    <!-- Visuel : Numérotation Sosa-Stradonitz -->
+                    <div class="bg-white rounded-2xl p-6 md:p-8 border border-stone-200 shadow-sm">
+                        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+                            <div>
+                                <span class="text-xs uppercase tracking-wider font-bold text-bronze-600">Méthode universelle de repérage</span>
+                                <h4 class="font-serif text-2xl font-bold text-stone-900 mt-1">Comprendre la numérotation Sosa-Stradonitz</h4>
+                                <p class="text-sm text-stone-600 mt-1">
+                                    Utilisée dans tous les logiciels et archives, elle attribue un numéro unique à chaque ancêtre direct pour ne jamais s'y perdre, même avec des homonymes.
+                                </p>
+                            </div>
+                            <div class="bg-[#fdfbf7] border border-bronze-500/40 rounded-xl px-4 py-3 text-xs text-stone-700 flex-shrink-0">
+                                <div><strong>Père</strong> d'un individu <code class="font-mono font-bold text-emerald-900">n</code> = <strong class="text-emerald-900">2 &times; n</strong> <span class="text-stone-500">(toujours pair)</span></div>
+                                <div class="mt-1"><strong>Mère</strong> d'un individu <code class="font-mono font-bold text-bronze-600">n</code> = <strong class="text-bronze-600">2 &times; n + 1</strong> <span class="text-stone-500">(toujours impair)</span></div>
+                            </div>
+                        </div>
+
+                        <!-- Schéma pyramidal simple -->
+                        <div class="bg-[#fdfbf7] border border-stone-200 rounded-xl p-5 md:p-6 space-y-5">
+                            <!-- Génération 3 : Grands-parents -->
+                            <div>
+                                <div class="text-[11px] uppercase tracking-wider font-bold text-stone-400 text-center mb-2">Génération III · Vos 4 grands-parents</div>
+                                <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+                                    <div class="bg-white border border-stone-200 rounded-xl p-3 text-center shadow-sm">
+                                        <span class="inline-block text-xs font-mono font-bold bg-emerald-900 text-white px-2.5 py-0.5 rounded-full mb-1">N° 4</span>
+                                        <div class="font-serif font-bold text-stone-900 text-sm">Grand-père paternel</div>
+                                        <div class="text-[11px] text-stone-500">Père du n° 2 (2 &times; 2)</div>
+                                    </div>
+                                    <div class="bg-white border border-stone-200 rounded-xl p-3 text-center shadow-sm">
+                                        <span class="inline-block text-xs font-mono font-bold bg-bronze-500 text-white px-2.5 py-0.5 rounded-full mb-1">N° 5</span>
+                                        <div class="font-serif font-bold text-stone-900 text-sm">Grand-mère paternelle</div>
+                                        <div class="text-[11px] text-stone-500">Mère du n° 2 (2 &times; 2 + 1)</div>
+                                    </div>
+                                    <div class="bg-white border border-stone-200 rounded-xl p-3 text-center shadow-sm">
+                                        <span class="inline-block text-xs font-mono font-bold bg-emerald-900 text-white px-2.5 py-0.5 rounded-full mb-1">N° 6</span>
+                                        <div class="font-serif font-bold text-stone-900 text-sm">Grand-père maternel</div>
+                                        <div class="text-[11px] text-stone-500">Père du n° 3 (2 &times; 3)</div>
+                                    </div>
+                                    <div class="bg-white border border-stone-200 rounded-xl p-3 text-center shadow-sm">
+                                        <span class="inline-block text-xs font-mono font-bold bg-bronze-500 text-white px-2.5 py-0.5 rounded-full mb-1">N° 7</span>
+                                        <div class="font-serif font-bold text-stone-900 text-sm">Grand-mère maternelle</div>
+                                        <div class="text-[11px] text-stone-500">Mère du n° 3 (2 &times; 3 + 1)</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="text-center text-stone-400 text-xs font-semibold tracking-wider">▲ Remonte vers vos parents ▲</div>
+
+                            <!-- Génération 2 : Parents -->
+                            <div>
+                                <div class="text-[11px] uppercase tracking-wider font-bold text-stone-400 text-center mb-2">Génération II · Vos 2 parents</div>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-2xl mx-auto">
+                                    <div class="bg-white border-2 border-emerald-900/20 rounded-xl p-4 text-center shadow-sm">
+                                        <span class="inline-block text-xs font-mono font-bold bg-emerald-900 text-white px-2.5 py-0.5 rounded-full mb-1">N° 2</span>
+                                        <div class="font-serif font-bold text-stone-900">Votre Père</div>
+                                        <div class="text-xs text-stone-500">Père du n° 1 (2 &times; 1)</div>
+                                    </div>
+                                    <div class="bg-white border-2 border-bronze-500/30 rounded-xl p-4 text-center shadow-sm">
+                                        <span class="inline-block text-xs font-mono font-bold bg-bronze-500 text-white px-2.5 py-0.5 rounded-full mb-1">N° 3</span>
+                                        <div class="font-serif font-bold text-stone-900">Votre Mère</div>
+                                        <div class="text-xs text-stone-500">Mère du n° 1 (2 &times; 1 + 1)</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="text-center text-stone-400 text-xs font-semibold tracking-wider">▲ Point de départ ▲</div>
+
+                            <!-- Génération 1 : Vous -->
+                            <div class="max-w-sm mx-auto bg-gradient-to-r from-emerald-950 to-emerald-900 text-white rounded-xl p-4 text-center shadow-md border border-bronze-400/50">
+                                <span class="inline-block text-xs font-mono font-bold bg-bronze-400 text-emerald-950 px-3 py-0.5 rounded-full mb-1">Sosa N° 1</span>
+                                <div class="font-serif text-lg font-bold">Vous (point de départ de l'arbre)</div>
+                                <div class="text-xs text-stone-200 mt-0.5">En généalogie, on appelle cette personne le <em>de cujus</em></div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- SECTION 2 : LES 5 ÉTAPES POUR DÉMARRER -->
+                <section id="init-etapes" class="mb-20 scroll-mt-24">
+                    <div class="border-b border-stone-200 pb-4 mb-8">
+                        <span class="text-bronze-600 uppercase tracking-widest text-xs font-bold">2 · Méthode pas à pas</span>
+                        <h3 class="font-serif text-3xl text-emerald-950 font-medium italic mt-1">Comment faire son arbre généalogique en 5 étapes</h3>
+                        <p class="text-sm text-stone-600 mt-2 max-w-3xl">
+                            En France, la quasi-totalité des archives publiques est accessible <strong>gratuitement</strong>. Suivez cet ordre logique pour remonter facilement du XX<sup>e</sup> siècle jusqu'au XVII<sup>e</sup> siècle.
+                        </p>
+                    </div>
+
+                    <div class="space-y-5">
+                        <!-- Étape 1 -->
+                        <div class="bg-white rounded-2xl p-6 md:p-7 border border-stone-200 shadow-sm flex flex-col md:flex-row gap-5 items-start">
+                            <div class="w-12 h-12 rounded-2xl bg-emerald-950 text-bronze-400 font-serif text-2xl font-bold flex items-center justify-center flex-shrink-0">1</div>
+                            <div class="flex-1">
+                                <h4 class="font-serif text-xl font-bold text-stone-900 mb-2">Rassembler la mémoire familiale autour de vous</h4>
+                                <p class="text-sm text-stone-600 leading-relaxed mb-3">
+                                    Avant même d'ouvrir un site internet, votre première mine d'or est dans vos tiroirs et auprès de vos aînés : interrogez parents, grands-parents, oncles et tantes (leurs souvenirs sont irremplaçables). Rassemblez les <strong>livrets de famille</strong>, faire-part, cartes postales, vieux livrets militaires et photographies annotées au dos.
+                                </p>
+                                <div class="text-xs text-emerald-900 bg-emerald-50 border border-emerald-200/80 rounded-lg px-3.5 py-2 inline-block">
+                                    💡 <strong>Astuce :</strong> Notez tous les prénoms dans l'ordre exact, les lieux précis (hameau, commune) et même les dates approximatives.
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Étape 2 -->
+                        <div class="bg-white rounded-2xl p-6 md:p-7 border border-stone-200 shadow-sm flex flex-col md:flex-row gap-5 items-start">
+                            <div class="w-12 h-12 rounded-2xl bg-emerald-950 text-bronze-400 font-serif text-2xl font-bold flex items-center justify-center flex-shrink-0">2</div>
+                            <div class="flex-1">
+                                <h4 class="font-serif text-xl font-bold text-stone-900 mb-2">Demander les actes récents en mairie (100 % gratuit)</h4>
+                                <p class="text-sm text-stone-600 leading-relaxed mb-3">
+                                    Pour protéger la vie privée, les actes de naissance et de mariage de <strong>moins de 75 ans</strong> ne sont pas publiés sur Internet. Pour vos parents et grands-parents (en ligne directe), vous pouvez demander gratuitement une <strong>copie intégrale</strong> à la mairie du lieu de l'événement ou en ligne sur <a href="https://www.service-public.fr/particuliers/vosdroits/N359" target="_blank" rel="noopener noreferrer" class="underline font-semibold text-bronze-600 hover:text-bronze-700">service-public.fr</a>. Les actes de décès sont communicables immédiatement à tout le monde.
+                                </p>
+                                <div class="text-xs text-amber-900 bg-amber-50 border border-amber-200/80 rounded-lg px-3.5 py-2 inline-block">
+                                    📌 <strong>Important :</strong> Demandez toujours une <strong>copie intégrale</strong> (jamais un simple extrait), car elle mentionne les parents, les témoins et les <em>mentions marginales</em> (mariages, décès).
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Étape 3 -->
+                        <div class="bg-white rounded-2xl p-6 md:p-7 border border-stone-200 shadow-sm flex flex-col md:flex-row gap-5 items-start">
+                            <div class="w-12 h-12 rounded-2xl bg-emerald-950 text-bronze-400 font-serif text-2xl font-bold flex items-center justify-center flex-shrink-0">3</div>
+                            <div class="flex-1">
+                                <h4 class="font-serif text-xl font-bold text-stone-900 mb-2">Explorer gratuitement les Archives Départementales en ligne</h4>
+                                <p class="text-sm text-stone-600 leading-relaxed mb-3">
+                                    Dès que vous dépassez les années 1920–1940, basculez sur le site des <strong>Archives Départementales</strong> du département recherché (pour Saint-Hilaire et le Lot : <a href="https://archives.lot.fr/" target="_blank" rel="noopener noreferrer" class="underline font-semibold text-bronze-600 hover:text-bronze-700">archives.lot.fr</a>). Commencez toujours par les <strong>tables décennales</strong> : ce sont des listes alphabétiques classées par tranches de 10 ans (depuis 1793) qui vous donnent le jour exact de l'acte avant d'ouvrir le registre.
+                                </p>
+                                <div class="grid sm:grid-cols-2 gap-2.5 text-xs text-stone-700">
+                                    <div class="bg-stone-50 border border-stone-200 rounded-lg p-2.5"><strong>Recensements (1836–1936) :</strong> composition complète du foyer, âges et professions tous les 5 ans.</div>
+                                    <div class="bg-stone-50 border border-stone-200 rounded-lg p-2.5"><strong>Fiches matricules militaires :</strong> signalement physique, degré d'instruction et adresses successives des hommes (nés dès 1847).</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Étape 4 -->
+                        <div class="bg-white rounded-2xl p-6 md:p-7 border border-stone-200 shadow-sm flex flex-col md:flex-row gap-5 items-start">
+                            <div class="w-12 h-12 rounded-2xl bg-emerald-950 text-bronze-400 font-serif text-2xl font-bold flex items-center justify-center flex-shrink-0">4</div>
+                            <div class="flex-1">
+                                <h4 class="font-serif text-xl font-bold text-stone-900 mb-2">Remonter avant 1792 : les registres paroissiaux (BMS)</h4>
+                                <p class="text-sm text-stone-600 leading-relaxed">
+                                    Avant la création de l'état civil en septembre 1792, ce sont les curés des paroisses qui tenaient les registres de <strong>Baptêmes, Mariages et Sépultures (BMS)</strong>, souvent jusqu'au milieu du XVII<sup>e</sup> siècle. Entre 1792 et 1805, vous rencontrerez aussi le <strong>calendrier républicain</strong> (<em>Vendémiaire, Brumaire, An VII…</em>) et des écritures manuscrites variées : lisez les actes avec patience et acceptez les variantes d'orthographe des noms de famille.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Étape 5 -->
+                        <div class="bg-white rounded-2xl p-6 md:p-7 border border-stone-200 shadow-sm flex flex-col md:flex-row gap-5 items-start">
+                            <div class="w-12 h-12 rounded-2xl bg-emerald-950 text-bronze-400 font-serif text-2xl font-bold flex items-center justify-center flex-shrink-0">5</div>
+                            <div class="flex-1">
+                                <h4 class="font-serif text-xl font-bold text-stone-900 mb-2">Saisir, citer ses sources et sauvegarder son arbre</h4>
+                                <p class="text-sm text-stone-600 leading-relaxed">
+                                    Au fur et à mesure de vos découvertes, enregistrez chaque personne dans un logiciel ou sur un site dédié en notant systématiquement <strong>la source exacte</strong> (commune, date, numéro de vue aux archives). Exportez régulièrement une copie au format universel <strong>GEDCOM (<code class="font-mono">.ged</code>)</strong> pour conserver votre travail en toute sécurité.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- SECTION 3 : QUELS OUTILS UTILISER ? -->
+                <section id="init-outils" class="mb-20 scroll-mt-24">
+                    <div class="border-b border-stone-200 pb-4 mb-8">
+                        <span class="text-bronze-600 uppercase tracking-widest text-xs font-bold">3 · Équipement &amp; Ressources</span>
+                        <h3 class="font-serif text-3xl text-emerald-950 font-medium italic mt-1">Quels outils utiliser pour faire son arbre généalogique ?</h3>
+                        <p class="text-sm text-stone-600 mt-2 max-w-3xl">
+                            Vous pouvez dessiner vos brouillons sur papier, mais un outil numérique facilite énormément les recherches, le classement des actes et le partage familial. Voici les solutions les plus fiables pour démarrer.
+                        </p>
+                    </div>
+
+                    <!-- A. Plateformes en ligne -->
+                    <div class="mb-10">
+                        <h4 class="font-serif text-xl font-bold text-emerald-950 mb-4 flex items-center gap-2">
+                            <i class="fas fa-globe text-bronze-600"></i>
+                            <span>A. Plateformes en ligne (accessibles depuis n'importe quel navigateur)</span>
+                        </h4>
+                        <div class="grid md:grid-cols-3 gap-6">
+                            <div class="bg-white rounded-2xl p-6 border border-stone-200 shadow-sm flex flex-col justify-between">
+                                <div>
+                                    <div class="flex items-center justify-between gap-2 mb-3">
+                                        <h5 class="font-serif text-lg font-bold text-stone-900">Geneanet</h5>
+                                        <span class="text-[11px] font-semibold bg-emerald-50 text-emerald-900 border border-emerald-200 px-2.5 py-0.5 rounded-full">Arbre gratuit</span>
+                                    </div>
+                                    <p class="text-sm text-stone-600 leading-relaxed mb-4">
+                                        La référence francophone. Permet de créer gratuitement un arbre sans limite d'individus, de recevoir des alertes et de retrouver d'autres cousins. Des options avancées (recherches ciblées, relevés) sont proposées en formule Premium.
+                                    </p>
+                                </div>
+                                <a href="https://www.geneanet.org/" target="_blank" rel="noopener noreferrer"
+                                    class="inline-flex items-center justify-between px-4 py-2.5 rounded-xl bg-stone-50 hover:bg-bronze-50 border border-stone-200 text-xs font-bold text-emerald-950 transition-colors">
+                                    <span>Visiter geneanet.org</span>
+                                    <i class="fas fa-external-link-alt text-bronze-600"></i>
+                                </a>
+                            </div>
+
+                            <div class="bg-white rounded-2xl p-6 border border-stone-200 shadow-sm flex flex-col justify-between">
+                                <div>
+                                    <div class="flex items-center justify-between gap-2 mb-3">
+                                        <h5 class="font-serif text-lg font-bold text-stone-900">Filae</h5>
+                                        <span class="text-[11px] font-semibold bg-amber-50 text-amber-900 border border-amber-200 px-2.5 py-0.5 rounded-full">Freemium</span>
+                                    </div>
+                                    <p class="text-sm text-stone-600 leading-relaxed mb-4">
+                                        Arbre gratuit avec une interface moderne et un puissant moteur de recherche sur des millions d'actes d'état civil et de recensements français déjà retranscrits <em>(consultation complète des archives indexées sur abonnement)</em>.
+                                    </p>
+                                </div>
+                                <a href="https://www.filae.com/" target="_blank" rel="noopener noreferrer"
+                                    class="inline-flex items-center justify-between px-4 py-2.5 rounded-xl bg-stone-50 hover:bg-bronze-50 border border-stone-200 text-xs font-bold text-emerald-950 transition-colors">
+                                    <span>Visiter filae.com</span>
+                                    <i class="fas fa-external-link-alt text-bronze-600"></i>
+                                </a>
+                            </div>
+
+                            <div class="bg-white rounded-2xl p-6 border border-stone-200 shadow-sm flex flex-col justify-between">
+                                <div>
+                                    <div class="flex items-center justify-between gap-2 mb-3">
+                                        <h5 class="font-serif text-lg font-bold text-stone-900">FamilySearch</h5>
+                                        <span class="text-[11px] font-semibold bg-emerald-50 text-emerald-900 border border-emerald-200 px-2.5 py-0.5 rounded-full">100 % Gratuit</span>
+                                    </div>
+                                    <p class="text-sm text-stone-600 leading-relaxed mb-4">
+                                        Plateforme entièrement gratuite (après création de compte) donnant accès à d'immenses collections d'archives numérisées mondiales et à un grand arbre collaboratif partagé.
+                                    </p>
+                                </div>
+                                <a href="https://www.familysearch.org/" target="_blank" rel="noopener noreferrer"
+                                    class="inline-flex items-center justify-between px-4 py-2.5 rounded-xl bg-stone-50 hover:bg-bronze-50 border border-stone-200 text-xs font-bold text-emerald-950 transition-colors">
+                                    <span>Visiter familysearch.org</span>
+                                    <i class="fas fa-external-link-alt text-bronze-600"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- B. Logiciels sur ordinateur -->
+                    <div class="mb-10">
+                        <h4 class="font-serif text-xl font-bold text-emerald-950 mb-4 flex items-center gap-2">
+                            <i class="fas fa-laptop text-bronze-600"></i>
+                            <span>B. Logiciels à installer sur votre ordinateur (Mac / PC)</span>
+                        </h4>
+                        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                            <div class="bg-white rounded-2xl p-5 border border-stone-200 shadow-sm flex flex-col justify-between">
+                                <div>
+                                    <div class="flex items-center justify-between gap-2 mb-2">
+                                        <h5 class="font-serif text-lg font-bold text-stone-900">Gramps</h5>
+                                        <span class="text-[11px] font-semibold bg-emerald-50 text-emerald-900 border border-emerald-200 px-2 py-0.5 rounded-full">Gratuit</span>
+                                    </div>
+                                    <p class="text-xs text-stone-600 leading-relaxed mb-4">
+                                        Logiciel libre et gratuit (Windows, macOS, Linux). Très rigoureux pour classer vos sources, lieux et médias hors ligne.
+                                    </p>
+                                </div>
+                                <a href="https://gramps-project.org/" target="_blank" rel="noopener noreferrer"
+                                    class="inline-flex items-center justify-between px-3.5 py-2 rounded-lg bg-stone-50 hover:bg-bronze-50 border border-stone-200 text-xs font-bold text-emerald-950 transition-colors">
+                                    <span>gramps-project.org</span>
+                                    <i class="fas fa-external-link-alt text-bronze-600"></i>
+                                </a>
+                            </div>
+
+                            <div class="bg-white rounded-2xl p-5 border border-stone-200 shadow-sm flex flex-col justify-between">
+                                <div>
+                                    <div class="flex items-center justify-between gap-2 mb-2">
+                                        <h5 class="font-serif text-lg font-bold text-stone-900">Ancestris</h5>
+                                        <span class="text-[11px] font-semibold bg-emerald-50 text-emerald-900 border border-emerald-200 px-2 py-0.5 rounded-full">Gratuit</span>
+                                    </div>
+                                    <p class="text-xs text-stone-600 leading-relaxed mb-4">
+                                        Logiciel francophone gratuit et open-source, conçu directement autour de la norme GEDCOM sans perte d'informations.
+                                    </p>
+                                </div>
+                                <a href="https://www.ancestris.org/" target="_blank" rel="noopener noreferrer"
+                                    class="inline-flex items-center justify-between px-3.5 py-2 rounded-lg bg-stone-50 hover:bg-bronze-50 border border-stone-200 text-xs font-bold text-emerald-950 transition-colors">
+                                    <span>ancestris.org</span>
+                                    <i class="fas fa-external-link-alt text-bronze-600"></i>
+                                </a>
+                            </div>
+
+                            <div class="bg-white rounded-2xl p-5 border border-stone-200 shadow-sm flex flex-col justify-between">
+                                <div>
+                                    <div class="flex items-center justify-between gap-2 mb-2">
+                                        <h5 class="font-serif text-lg font-bold text-stone-900">Heredis</h5>
+                                        <span class="text-[11px] font-semibold bg-stone-100 text-stone-700 border border-stone-200 px-2 py-0.5 rounded-full">Essai / Payant</span>
+                                    </div>
+                                    <p class="text-xs text-stone-600 leading-relaxed mb-4">
+                                        Logiciel français très apprécié sur Mac et Windows pour son ergonomie, ses graphiques et la génération de livres familiaux.
+                                    </p>
+                                </div>
+                                <a href="https://www.heredis.com/" target="_blank" rel="noopener noreferrer"
+                                    class="inline-flex items-center justify-between px-3.5 py-2 rounded-lg bg-stone-50 hover:bg-bronze-50 border border-stone-200 text-xs font-bold text-emerald-950 transition-colors">
+                                    <span>heredis.com</span>
+                                    <i class="fas fa-external-link-alt text-bronze-600"></i>
+                                </a>
+                            </div>
+
+                            <div class="bg-white rounded-2xl p-5 border border-stone-200 shadow-sm flex flex-col justify-between">
+                                <div>
+                                    <div class="flex items-center justify-between gap-2 mb-2">
+                                        <h5 class="font-serif text-lg font-bold text-stone-900">Généatique</h5>
+                                        <span class="text-[11px] font-semibold bg-stone-100 text-stone-700 border border-stone-200 px-2 py-0.5 rounded-full">Essai / Payant</span>
+                                    </div>
+                                    <p class="text-xs text-stone-600 leading-relaxed mb-4">
+                                        Outil français complet sous Windows, réputé pour la mise en page visuelle de grands arbres généalogiques imprimables.
+                                    </p>
+                                </div>
+                                <a href="https://www.geneatique.com/" target="_blank" rel="noopener noreferrer"
+                                    class="inline-flex items-center justify-between px-3.5 py-2 rounded-lg bg-stone-50 hover:bg-bronze-50 border border-stone-200 text-xs font-bold text-emerald-950 transition-colors">
+                                    <span>geneatique.com</span>
+                                    <i class="fas fa-external-link-alt text-bronze-600"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- C. Portails publics gratuits -->
+                    <div class="mb-8">
+                        <h4 class="font-serif text-xl font-bold text-emerald-950 mb-4 flex items-center gap-2">
+                            <i class="fas fa-landmark text-bronze-600"></i>
+                            <span>C. Portails publics et archives gratuites indispensables</span>
+                        </h4>
+                        <div class="grid sm:grid-cols-2 lg:grid-cols-5 gap-4">
+                            <a href="https://archives.lot.fr/" target="_blank" rel="noopener noreferrer"
+                                class="bg-white hover:border-bronze-500 rounded-xl p-4 border-2 border-bronze-500/40 shadow-sm transition-all flex flex-col justify-between">
+                                <div>
+                                    <div class="text-xs font-bold uppercase tracking-wider text-bronze-600 mb-1">Lot (46)</div>
+                                    <div class="font-serif font-bold text-stone-900 mb-1">Archives du Lot (AD46)</div>
+                                    <p class="text-xs text-stone-600">État civil, registres paroissiaux, recensements, cadastre et fiches matricules de Saint-Hilaire.</p>
+                                </div>
+                                <span class="text-xs font-semibold text-emerald-900 mt-3 inline-flex items-center gap-1">Ouvrir <i class="fas fa-arrow-right text-[10px]"></i></span>
+                            </a>
+
+                            <a href="https://deces.matchid.io/" target="_blank" rel="noopener noreferrer"
+                                class="bg-white hover:border-bronze-500 rounded-xl p-4 border border-stone-200 shadow-sm transition-all flex flex-col justify-between">
+                                <div>
+                                    <div class="text-xs font-bold uppercase tracking-wider text-stone-400 mb-1">1970 — Aujourd'hui</div>
+                                    <div class="font-serif font-bold text-stone-900 mb-1">MatchID (INSEE)</div>
+                                    <p class="text-xs text-stone-600">Moteur gratuit sur le fichier officiel des personnes décédées en France depuis 1970.</p>
+                                </div>
+                                <span class="text-xs font-semibold text-emerald-900 mt-3 inline-flex items-center gap-1">Ouvrir <i class="fas fa-arrow-right text-[10px]"></i></span>
+                            </a>
+
+                            <a href="https://www.memoiredeshommes.sga.defense.gouv.fr/" target="_blank" rel="noopener noreferrer"
+                                class="bg-white hover:border-bronze-500 rounded-xl p-4 border border-stone-200 shadow-sm transition-all flex flex-col justify-between">
+                                <div>
+                                    <div class="text-xs font-bold uppercase tracking-wider text-stone-400 mb-1">Histoire militaire</div>
+                                    <div class="font-serif font-bold text-stone-900 mb-1">Mémoire des Hommes</div>
+                                    <p class="text-xs text-stone-600">Fiches individuelles des Morts pour la France (1914–1918, 1939–1945) et journaux de marche.</p>
+                                </div>
+                                <span class="text-xs font-semibold text-emerald-900 mt-3 inline-flex items-center gap-1">Ouvrir <i class="fas fa-arrow-right text-[10px]"></i></span>
+                            </a>
+
+                            <a href="https://francearchives.gouv.fr/" target="_blank" rel="noopener noreferrer"
+                                class="bg-white hover:border-bronze-500 rounded-xl p-4 border border-stone-200 shadow-sm transition-all flex flex-col justify-between">
+                                <div>
+                                    <div class="text-xs font-bold uppercase tracking-wider text-stone-400 mb-1">Portail national</div>
+                                    <div class="font-serif font-bold text-stone-900 mb-1">FranceArchives</div>
+                                    <p class="text-xs text-stone-600">Accès centralisé vers tous les sites d'archives départementales et communales de France.</p>
+                                </div>
+                                <span class="text-xs font-semibold text-emerald-900 mt-3 inline-flex items-center gap-1">Ouvrir <i class="fas fa-arrow-right text-[10px]"></i></span>
+                            </a>
+
+                            <a href="https://gallica.bnf.fr/" target="_blank" rel="noopener noreferrer"
+                                class="bg-white hover:border-bronze-500 rounded-xl p-4 border border-stone-200 shadow-sm transition-all flex flex-col justify-between">
+                                <div>
+                                    <div class="text-xs font-bold uppercase tracking-wider text-stone-400 mb-1">Presse &amp; livres</div>
+                                    <div class="font-serif font-bold text-stone-900 mb-1">Gallica (BnF)</div>
+                                    <p class="text-xs text-stone-600">Journaux anciens du Lot, almanachs, annuaires de métiers et ouvrages d'histoire locale.</p>
+                                </div>
+                                <span class="text-xs font-semibold text-emerald-900 mt-3 inline-flex items-center gap-1">Ouvrir <i class="fas fa-arrow-right text-[10px]"></i></span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Encadré GEDCOM -->
+                    <div class="bg-[#fcf9f2] border border-bronze-500/40 border-l-4 border-l-bronze-500 rounded-2xl p-6 flex flex-col sm:flex-row items-start gap-4">
+                        <div class="w-11 h-11 rounded-xl bg-amber-100 text-amber-900 flex items-center justify-center text-lg flex-shrink-0">
+                            <i class="fas fa-file-export"></i>
+                        </div>
+                        <div>
+                            <h5 class="font-serif text-lg font-bold text-stone-900 mb-1">Le format GEDCOM (<code class="font-mono text-sm">.ged</code>) : votre passeport de liberté</h5>
+                            <p class="text-sm text-stone-700 leading-relaxed">
+                                Quel que soit l'outil que vous choisissez au début, vérifiez qu'il permet d'exporter votre arbre au format <strong>GEDCOM</strong>. C'est le standard universel de la généalogie : un simple fichier <code class="font-mono">.ged</code> permet de transférer toutes vos fiches, dates et filiations d'un site vers un logiciel (ou de Geneanet vers Gramps/Heredis) sans jamais rien ressaisir.
+                            </p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- SECTION 4 : 6 CONSEILS D'OR -->
+                <section id="init-conseils" class="mb-20 scroll-mt-24">
+                    <div class="border-b border-stone-200 pb-4 mb-8">
+                        <span class="text-bronze-600 uppercase tracking-widest text-xs font-bold">4 · Bonnes pratiques</span>
+                        <h3 class="font-serif text-3xl text-emerald-950 font-medium italic mt-1">6 conseils d'or et erreurs fréquentes à éviter</h3>
+                    </div>
+
+                    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        <div class="bg-white rounded-2xl p-6 border border-stone-200 shadow-sm">
+                            <div class="text-bronze-600 font-bold text-xs uppercase tracking-wider mb-2">Conseil 01</div>
+                            <h4 class="font-serif text-lg font-bold text-stone-900 mb-2">Vérifiez toujours l'acte original</h4>
+                            <p class="text-sm text-stone-600 leading-relaxed">
+                                Ne recopiez jamais aveuglément un arbre trouvé en ligne : une erreur sur un arbre public se propage vite. Utilisez les arbres d'autres internautes comme des pistes, puis contrôlez toujours l'acte numérisé.
+                            </p>
+                        </div>
+
+                        <div class="bg-white rounded-2xl p-6 border border-stone-200 shadow-sm">
+                            <div class="text-bronze-600 font-bold text-xs uppercase tracking-wider mb-2">Conseil 02</div>
+                            <h4 class="font-serif text-lg font-bold text-stone-900 mb-2">Passez par les tables décennales</h4>
+                            <p class="text-sm text-stone-600 leading-relaxed">
+                                Évitez de feuilleter des centaines de pages au hasard : ouvrez d'abord la table décennale de la commune (par période de 10 ans) pour noter la date exacte de l'acte recherché.
+                            </p>
+                        </div>
+
+                        <div class="bg-white rounded-2xl p-6 border border-stone-200 shadow-sm">
+                            <div class="text-bronze-600 font-bold text-xs uppercase tracking-wider mb-2">Conseil 03</div>
+                            <h4 class="font-serif text-lg font-bold text-stone-900 mb-2">Lisez témoins, parrains et marraines</h4>
+                            <p class="text-sm text-stone-600 leading-relaxed">
+                                Un acte cache souvent des trésors en bas de page : âge des témoins, lien de parenté (frère, oncle, beau-frère), métier et hameau d'habitation débloquent bien des impasses.
+                            </p>
+                        </div>
+
+                        <div class="bg-white rounded-2xl p-6 border border-stone-200 shadow-sm">
+                            <div class="text-bronze-600 font-bold text-xs uppercase tracking-wider mb-2">Conseil 04</div>
+                            <h4 class="font-serif text-lg font-bold text-stone-900 mb-2">Acceptez les variantes de noms</h4>
+                            <p class="text-sm text-stone-600 leading-relaxed">
+                                Avant la fin du XIX<sup>e</sup> siècle, l'orthographe n'est pas figée : les curés et greffiers écrivaient au son. Un même aïeul peut s'écrire <em>Guilhem</em>, <em>Guilhament</em> ou <em>Guillemant</em>.
+                            </p>
+                        </div>
+
+                        <div class="bg-white rounded-2xl p-6 border border-stone-200 shadow-sm">
+                            <div class="text-bronze-600 font-bold text-xs uppercase tracking-wider mb-2">Conseil 05</div>
+                            <h4 class="font-serif text-lg font-bold text-stone-900 mb-2">Notez immédiatement vos sources</h4>
+                            <p class="text-sm text-stone-600 leading-relaxed">
+                                Indiquez toujours sur votre fiche où vous avez trouvé l'information (ex. : <em>AD46, Saint-Hilaire, NMD 1842, vue 14/28</em>). Vous gagnerez un temps précieux six mois plus tard.
+                            </p>
+                        </div>
+
+                        <div class="bg-white rounded-2xl p-6 border border-stone-200 shadow-sm">
+                            <div class="text-bronze-600 font-bold text-xs uppercase tracking-wider mb-2">Conseil 06</div>
+                            <h4 class="font-serif text-lg font-bold text-stone-900 mb-2">Sauvegardez en GEDCOM</h4>
+                            <p class="text-sm text-stone-600 leading-relaxed">
+                                Faites une exportation régulière de votre arbre au format <code class="font-mono text-xs">.ged</code> (et conservez vos copies d'actes dans un dossier classé par patronyme) sur un disque externe ou un cloud.
+                            </p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- SECTION 5 : PETIT GLOSSAIRE DU DÉBUTANT -->
+                <section id="init-glossaire" class="mb-20 scroll-mt-24">
+                    <div class="border-b border-stone-200 pb-4 mb-8">
+                        <span class="text-bronze-600 uppercase tracking-widest text-xs font-bold">5 · Vocabulaire</span>
+                        <h3 class="font-serif text-3xl text-emerald-950 font-medium italic mt-1">Petit glossaire du généalogiste débutant</h3>
+                    </div>
+
+                    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                        <div class="bg-white rounded-xl p-5 border border-stone-200 shadow-sm">
+                            <h4 class="font-serif font-bold text-emerald-950 mb-1.5">État civil</h4>
+                            <p class="text-xs text-stone-600 leading-relaxed">Registres laïcs des naissances, mariages et décès (NMD) tenus par les mairies à partir de septembre 1792.</p>
+                        </div>
+                        <div class="bg-white rounded-xl p-5 border border-stone-200 shadow-sm">
+                            <h4 class="font-serif font-bold text-emerald-950 mb-1.5">Registre paroissial (BMS)</h4>
+                            <p class="text-xs text-stone-600 leading-relaxed">Registres de Baptêmes, Mariages et Sépultures tenus par le curé de la paroisse avant la Révolution de 1792.</p>
+                        </div>
+                        <div class="bg-white rounded-xl p-5 border border-stone-200 shadow-sm">
+                            <h4 class="font-serif font-bold text-emerald-950 mb-1.5">Table décennale</h4>
+                            <p class="text-xs text-stone-600 leading-relaxed">Index alphabétique récapitulant tous les 10 ans les naissances, mariages et décès d'une commune depuis 1793.</p>
+                        </div>
+                        <div class="bg-white rounded-xl p-5 border border-stone-200 shadow-sm">
+                            <h4 class="font-serif font-bold text-emerald-950 mb-1.5">Numéro Sosa</h4>
+                            <p class="text-xs text-stone-600 leading-relaxed">Système de numérotation universel des ancêtres directs (1 = vous, 2n = père, 2n + 1 = mère).</p>
+                        </div>
+                        <div class="bg-white rounded-xl p-5 border border-stone-200 shadow-sm">
+                            <h4 class="font-serif font-bold text-emerald-950 mb-1.5">Mention marginale</h4>
+                            <p class="text-xs text-stone-600 leading-relaxed">Note ajoutée ultérieurement dans la marge d'un acte (date de mariage, divorce, reconnaissance ou décès).</p>
+                        </div>
+                        <div class="bg-white rounded-xl p-5 border border-stone-200 shadow-sm">
+                            <h4 class="font-serif font-bold text-emerald-950 mb-1.5">Recensement</h4>
+                            <p class="text-xs text-stone-600 leading-relaxed">Liste nominative des habitants d'une commune établie tous les 5 ans (de 1836 à 1936), foyer par foyer.</p>
+                        </div>
+                        <div class="bg-white rounded-xl p-5 border border-stone-200 shadow-sm">
+                            <h4 class="font-serif font-bold text-emerald-950 mb-1.5">Calendrier républicain</h4>
+                            <p class="text-xs text-stone-600 leading-relaxed">Calendrier utilisé de 1792 à fin 1805 (mois de Vendémiaire, Brumaire, Frimaire… et années en « An II » à « An XIV »).</p>
+                        </div>
+                        <div class="bg-white rounded-xl p-5 border border-stone-200 shadow-sm">
+                            <h4 class="font-serif font-bold text-emerald-950 mb-1.5">GEDCOM (.ged)</h4>
+                            <p class="text-xs text-stone-600 leading-relaxed">Format de fichier standard universel permettant d'exporter et d'importer un arbre entre tous les sites et logiciels.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- SECTION 6 : ENCART ATELIER D'INITIATION À SAINT-HILAIRE -->
+                <section class="bg-gradient-to-br from-emerald-950 to-stone-900 text-white p-8 md:p-12 rounded-3xl shadow-xl relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-96 h-96 bg-bronze-500/10 rounded-full blur-3xl pointer-events-none"></div>
+                    <div class="relative z-10 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">
+                        <div class="max-w-2xl">
+                            <span class="text-bronze-400 uppercase tracking-widest text-xs font-semibold">Rencontre locale &amp; conviviale</span>
+                            <h3 class="font-serif text-3xl md:text-4xl text-white font-medium italic mt-2 mb-4">
+                                Apprenez avec nous à Saint-Hilaire !
+                            </h3>
+                            <p class="text-stone-300 text-sm md:text-base leading-relaxed mb-4">
+                                L'association <strong>Saint-Hilaire, Mémoire &amp; Patrimoine</strong> organise une rencontre publique d'<strong>Initiation à la Généalogie</strong> ouverte à toutes et tous (débutants bienvenus) le <strong>jeudi 14 janvier 2027 à 14h00</strong> à la Salle des fêtes de Saint-Hilaire (entrée gratuite sur réservation au <strong class="text-bronze-400">06 17 44 89 65</strong>, suivie du café et de la galette des rois).
+                            </p>
+                        </div>
+                        <div class="flex flex-col sm:flex-row lg:flex-col gap-3 flex-shrink-0 w-full lg:w-auto">
+                            <button type="button" onclick="showSection('blog', 'article-genealogie-janvier-2027')"
+                                class="px-6 py-3.5 bg-bronze-500 hover:bg-bronze-400 text-emerald-950 font-bold text-xs uppercase tracking-widest rounded-xl shadow-lg transition-all text-center">
+                                Voir le flyer &amp; le programme
+                            </button>
+                            <button type="button" onclick="showSection('genealogie')"
+                                class="px-6 py-3 bg-white/10 hover:bg-white/20 text-white border border-white/25 font-semibold text-xs uppercase tracking-widest rounded-xl transition-all text-center">
+                                Retour à Familles &amp; Archives
+                            </button>
+                            <button type="button" onclick="showSection('association')"
+                                class="px-6 py-3 bg-white/10 hover:bg-white/20 text-white border border-white/25 font-semibold text-xs uppercase tracking-widest rounded-xl transition-all text-center">
+                                Contacter l'association
+                            </button>
+                        </div>
+                    </div>
+                </section>
+
             </main>
         </div>
 
@@ -4638,7 +5284,8 @@
             });
 
             // Highlight current
-            const currentNav = document.getElementById('nav-' + sectionId);
+            const navKey = sectionId.startsWith('genealogie') ? 'genealogie' : (sectionId.startsWith('bati') ? 'bati-moulins-general' : sectionId);
+            const currentNav = document.getElementById('nav-' + navKey);
             if (currentNav) {
                 currentNav.classList.remove('text-gray-600');
                 currentNav.classList.add('text-emerald-900', 'font-bold');
@@ -4709,26 +5356,26 @@
             });
         }, observerOptions);
 
-        function setupMobileMenuInteractions() {
-            const batiBtn = document.getElementById('mobile-bati-btn');
-            const batiSubmenu = document.getElementById('bati-mobile-submenu');
-            const batiArrow = document.getElementById('bati-mobile-arrow');
+        function bindMobileSubmenu(btnId, submenuId, arrowId) {
+            const btn = document.getElementById(btnId);
+            const submenu = document.getElementById(submenuId);
+            const arrow = document.getElementById(arrowId);
 
-            if (batiBtn && batiSubmenu) {
-                batiBtn.addEventListener('click', (e) => {
+            if (btn && submenu) {
+                btn.addEventListener('click', (e) => {
                     e.preventDefault();
                     e.stopPropagation();
-                    console.log('Bati mobile button clicked');
 
-                    if (batiSubmenu.classList.contains('hidden')) {
-                        batiSubmenu.classList.remove('hidden');
-                        if (batiArrow) batiArrow.classList.add('rotate-180');
-                    } else {
-                        batiSubmenu.classList.add('hidden');
-                        if (batiArrow) batiArrow.classList.remove('rotate-180');
-                    }
+                    const isHidden = submenu.classList.contains('hidden');
+                    submenu.classList.toggle('hidden', !isHidden);
+                    if (arrow) arrow.classList.toggle('rotate-180', isHidden);
                 });
             }
+        }
+
+        function setupMobileMenuInteractions() {
+            bindMobileSubmenu('mobile-bati-btn', 'bati-mobile-submenu', 'bati-mobile-arrow');
+            bindMobileSubmenu('mobile-genealogie-btn', 'genealogie-mobile-submenu', 'genealogie-mobile-arrow');
         }
 
         // Consolidate Initialization
