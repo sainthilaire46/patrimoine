@@ -8,6 +8,8 @@
     <meta name="google-site-verification" content="TRcR3uDcZspb2F21o8Z2GTDCAfrFZ2fhA1SlUbKcLRs" />
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
@@ -143,11 +145,95 @@
                 transform: translateY(0);
             }
         }
+
+        /* Luxury Heritage Finishes */
+        #reading-progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 3px;
+            z-index: 60;
+            background: linear-gradient(90deg, #064e3b 0%, #cca43b 65%, #e2be5a 100%);
+            transition: width 0.12s ease-out;
+            pointer-events: none;
+        }
+
+        .heritage-divider {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+            margin: 2.5rem auto;
+            max-width: 28rem;
+        }
+
+        .heritage-divider-line {
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(176, 141, 51, 0.7), transparent);
+        }
+
+        .heritage-divider-diamond {
+            width: 8px;
+            height: 8px;
+            background: #cca43b;
+            transform: rotate(45deg);
+            flex-shrink: 0;
+        }
+
+        .heritage-map-pin {
+            background: transparent;
+            border: none;
+        }
+
+        .heritage-map-pin-inner {
+            width: 34px;
+            height: 34px;
+            border-radius: 9999px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #ffffff;
+            border: 2px solid #e2be5a;
+            box-shadow: 0 6px 14px rgba(2, 44, 34, 0.35);
+            font-size: 13px;
+            transition: transform 0.2s ease;
+        }
+
+        .heritage-map-pin-inner:hover {
+            transform: scale(1.12);
+        }
+
+        @media print {
+            #navbar,
+            #reading-progress-bar,
+            #back-to-top-btn,
+            footer,
+            .no-print {
+                display: none !important;
+            }
+            #main-content {
+                padding-top: 0 !important;
+            }
+            body {
+                background: #ffffff !important;
+                color: #1c1917 !important;
+            }
+            .page-section.active {
+                display: block !important;
+                opacity: 1 !important;
+            }
+            section, article, .bg-white {
+                break-inside: avoid;
+                box-shadow: none !important;
+            }
+        }
     </style>
 </head>
 
 <body
     class="bg-alabaster-50 text-emerald-900 font-sans font-light antialiased selection:bg-bronze-500/20 selection:text-emerald-950 tracking-wide leading-relaxed">
+    <div id="reading-progress-bar" class="no-print" style="width: 0%;"></div>
 
     <!-- NAVIGATION -->
     <nav class="fixed top-0 w-full z-50 glass-nav transition-all duration-500" id="navbar">
@@ -516,6 +602,48 @@
                                 </div>
                                 <span
                                     class="absolute -top-3 -right-3 w-8 h-8 bg-bronze-500 rounded-full flex items-center justify-center text-white text-sm shadow-md">?</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Carte Interactive du Patrimoine -->
+                    <div class="mt-28 max-w-6xl mx-auto px-6">
+                        <div class="heritage-divider" aria-hidden="true">
+                            <span class="heritage-divider-line"></span>
+                            <span class="heritage-divider-diamond"></span>
+                            <span class="heritage-divider-line"></span>
+                        </div>
+
+                        <div class="bg-white rounded-3xl border border-stone-200 shadow-lg p-6 md:p-10">
+                            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-6">
+                                <div>
+                                    <span class="text-bronze-600 uppercase tracking-[0.2em] text-xs font-semibold block mb-2">Exploration géographique</span>
+                                    <h2 class="font-serif text-3xl md:text-4xl text-emerald-950 italic">Carte Interactive du Patrimoine</h2>
+                                    <p class="text-sm text-emerald-900/70 mt-2 max-w-2xl">
+                                        Repérez d'un coup d'œil Saint-Hilaire, la vallée du Veyre, ses moulins historiques, ses châteaux et les berceaux généalogiques du Haut-Quercy. Cliquez sur un marqueur pour ouvrir sa fiche.
+                                    </p>
+                                </div>
+                                <div class="flex flex-wrap gap-2">
+                                    <button type="button" onclick="filterHeritageMap(this, 'all')"
+                                        class="map-filter-btn active px-3.5 py-1.5 rounded-full text-xs font-semibold bg-emerald-950 text-white border border-emerald-950 transition-all">Tous les sites</button>
+                                    <button type="button" onclick="filterHeritageMap(this, 'moulins')"
+                                        class="map-filter-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-stone-50 text-stone-700 border border-stone-200 hover:bg-stone-100 transition-all">Moulins du Veyre</button>
+                                    <button type="button" onclick="filterHeritageMap(this, 'patrimoine')"
+                                        class="map-filter-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-stone-50 text-stone-700 border border-stone-200 hover:bg-stone-100 transition-all">Bourg &amp; Bâti</button>
+                                    <button type="button" onclick="filterHeritageMap(this, 'genealogie')"
+                                        class="map-filter-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-stone-50 text-stone-700 border border-stone-200 hover:bg-stone-100 transition-all">Généalogie</button>
+                                </div>
+                            </div>
+
+                            <div id="heritage-map" class="w-full h-[460px] md:h-[520px] rounded-2xl border border-stone-200 z-10 relative"></div>
+
+                            <div class="mt-4 flex flex-wrap items-center justify-between gap-4 text-xs text-stone-500">
+                                <div class="flex flex-wrap items-center gap-4">
+                                    <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-[#064e3b] border border-[#e2be5a] inline-block"></span> Moulins &amp; rivières</span>
+                                    <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-[#8f7242] border border-[#e2be5a] inline-block"></span> Bourg, fours &amp; châteaux</span>
+                                    <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-[#5b281c] border border-[#e2be5a] inline-block"></span> Berceaux généalogiques</span>
+                                </div>
+                                <span>Fond cartographique © OpenStreetMap</span>
                             </div>
                         </div>
                     </div>
@@ -3249,7 +3377,7 @@
                 <div class="absolute inset-0 bg-gradient-to-b from-stone-900/75 via-emerald-950/55 to-[#fdfbf7]"></div>
 
                 <div class="relative z-10 text-center px-4 max-w-4xl mx-auto mt-6">
-                    <div class="mb-5 flex flex-wrap items-center justify-center gap-2.5">
+                    <div class="mb-5 flex flex-wrap items-center justify-center gap-2.5 no-print">
                         <button type="button" onclick="showSection('genealogie-exemples')"
                             class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/15 hover:bg-white/25 backdrop-blur-md border border-white/25 text-stone-100 text-xs font-semibold tracking-wider uppercase transition-all">
                             <i class="fas fa-shield-alt"></i>
@@ -3259,6 +3387,11 @@
                             class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-bronze-500/25 hover:bg-bronze-500/40 backdrop-blur-md border border-bronze-400/50 text-amber-100 text-xs font-semibold tracking-wider uppercase transition-all">
                             <i class="fas fa-crown"></i>
                             <span>Rois de France</span>
+                        </button>
+                        <button type="button" onclick="window.print()"
+                            class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/90 hover:bg-white text-emerald-950 text-xs font-bold tracking-wider uppercase shadow-sm transition-all">
+                            <i class="fas fa-print"></i>
+                            <span>Imprimer / PDF</span>
                         </button>
                     </div>
                     <span class="inline-block text-bronze-400 uppercase tracking-[0.2em] text-xs font-semibold mb-3">Guide Pratique du Débutant</span>
@@ -3270,7 +3403,7 @@
                     </p>
 
                     <!-- Sommaire rapide (boutons pour préserver le routage SPA) -->
-                    <div class="flex flex-wrap items-center justify-center gap-2.5">
+                    <div class="flex flex-wrap items-center justify-center gap-2.5 no-print">
                         <button type="button" onclick="document.getElementById('init-comprendre').scrollIntoView({behavior: 'smooth', block: 'start'})"
                             class="px-4 py-2 rounded-full bg-white/90 hover:bg-white text-emerald-950 text-xs font-semibold shadow-sm border border-stone-200 transition-all">
                             1. Comprendre
@@ -3282,6 +3415,10 @@
                         <button type="button" onclick="document.getElementById('init-outils').scrollIntoView({behavior: 'smooth', block: 'start'})"
                             class="px-4 py-2 rounded-full bg-white/90 hover:bg-white text-emerald-950 text-xs font-semibold shadow-sm border border-stone-200 transition-all">
                             3. Les outils
+                        </button>
+                        <button type="button" onclick="document.getElementById('init-boite-outils').scrollIntoView({behavior: 'smooth', block: 'start'})"
+                            class="px-4 py-2 rounded-full bg-bronze-500 hover:bg-bronze-400 text-emerald-950 text-xs font-bold shadow-sm transition-all">
+                            <i class="fas fa-calculator mr-1"></i> Boîte à outils
                         </button>
                         <button type="button" onclick="document.getElementById('init-conseils').scrollIntoView({behavior: 'smooth', block: 'start'})"
                             class="px-4 py-2 rounded-full bg-white/90 hover:bg-white text-emerald-950 text-xs font-semibold shadow-sm border border-stone-200 transition-all">
@@ -3431,7 +3568,7 @@
                                     Avant même d'ouvrir un site internet, votre première mine d'or est dans vos tiroirs et auprès de vos aînés : interrogez parents, grands-parents, oncles et tantes (leurs souvenirs sont irremplaçables). Rassemblez les <strong>livrets de famille</strong>, faire-part, cartes postales, vieux livrets militaires et photographies annotées au dos.
                                 </p>
                                 <div class="text-xs text-emerald-900 bg-emerald-50 border border-emerald-200/80 rounded-lg px-3.5 py-2 inline-block">
-                                    💡 <strong>Astuce :</strong> Notez tous les prénoms dans l'ordre exact, les lieux précis (hameau, commune) et même les dates approximatives.
+                                    <i class="fas fa-lightbulb text-bronze-600 mr-1.5"></i><strong>Astuce :</strong> Notez tous les prénoms dans l'ordre exact, les lieux précis (hameau, commune) et même les dates approximatives.
                                 </div>
                             </div>
                         </div>
@@ -3445,7 +3582,7 @@
                                     Pour protéger la vie privée, les actes de naissance et de mariage de <strong>moins de 75 ans</strong> ne sont pas publiés sur Internet. Pour vos parents et grands-parents (en ligne directe), vous pouvez demander gratuitement une <strong>copie intégrale</strong> à la mairie du lieu de l'événement ou en ligne sur <a href="https://www.service-public.fr/particuliers/vosdroits/N359" target="_blank" rel="noopener noreferrer" class="underline font-semibold text-bronze-600 hover:text-bronze-700">service-public.fr</a>. Les actes de décès sont communicables immédiatement à tout le monde.
                                 </p>
                                 <div class="text-xs text-amber-900 bg-amber-50 border border-amber-200/80 rounded-lg px-3.5 py-2 inline-block">
-                                    📌 <strong>Important :</strong> Demandez toujours une <strong>copie intégrale</strong> (jamais un simple extrait), car elle mentionne les parents, les témoins et les <em>mentions marginales</em> (mariages, décès).
+                                    <i class="fas fa-thumbtack text-bronze-600 mr-1.5"></i><strong>Important :</strong> Demandez toujours une <strong>copie intégrale</strong> (jamais un simple extrait), car elle mentionne les parents, les témoins et les <em>mentions marginales</em> (mariages, décès).
                                 </div>
                             </div>
                         </div>
@@ -3708,6 +3845,137 @@
                         </div>
                     </div>
                 </section>
+
+                <div class="heritage-divider no-print" aria-hidden="true">
+                    <span class="heritage-divider-line"></span>
+                    <span class="heritage-divider-diamond"></span>
+                    <span class="heritage-divider-line"></span>
+                </div>
+
+                <!-- BOÎTE À OUTILS INTERACTIVE DU GÉNÉALOGISTE -->
+                <section id="init-boite-outils" class="mb-20 scroll-mt-24 no-print">
+                    <div class="border-b border-stone-200 pb-4 mb-8">
+                        <span class="text-bronze-600 uppercase tracking-widest text-xs font-bold">Outils interactifs · Pratique directe</span>
+                        <h3 class="font-serif text-3xl text-emerald-950 font-medium italic mt-1">Boîte à outils du généalogiste débutant</h3>
+                        <p class="text-sm text-stone-600 mt-2 max-w-3xl">
+                            Deux petits calculateurs utiles pendant vos recherches d'archives : identifiez n'importe quel ancêtre par son numéro Sosa et traduisez les dates révolutionnaires en calendrier moderne.
+                        </p>
+                    </div>
+
+                    <div class="grid lg:grid-cols-2 gap-8">
+                        <!-- Widget A : Calculateur Sosa -->
+                        <div class="bg-white rounded-2xl p-6 md:p-8 border border-stone-200 shadow-sm flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center gap-3 mb-4">
+                                    <span class="w-10 h-10 rounded-xl bg-emerald-950 text-bronze-400 flex items-center justify-center text-base">
+                                        <i class="fas fa-sitemap"></i>
+                                    </span>
+                                    <div>
+                                        <h4 class="font-serif text-xl font-bold text-stone-900">Calculateur de numéro Sosa</h4>
+                                        <p class="text-xs text-stone-500">Entrez un numéro Sosa pour connaître la génération et le lien exact</p>
+                                    </div>
+                                </div>
+
+                                <div class="flex flex-col sm:flex-row gap-3 mb-4">
+                                    <div class="flex-1">
+                                        <label for="sosa-input" class="block text-xs font-semibold uppercase tracking-wider text-stone-500 mb-1">Numéro Sosa (1 à 1 048 575)</label>
+                                        <input type="number" id="sosa-input" value="14" min="1" max="1048575" oninput="updateSosaCalculator()"
+                                            class="w-full px-4 py-2.5 bg-stone-50 border border-stone-200 rounded-xl text-stone-900 font-mono font-bold focus:outline-none focus:border-bronze-500 focus:bg-white">
+                                    </div>
+                                    <div class="flex items-end gap-1.5 flex-wrap">
+                                        <button type="button" onclick="setSosaPreset(1)" class="px-3 py-2.5 rounded-lg bg-stone-100 hover:bg-bronze-50 border border-stone-200 text-xs font-mono font-bold text-stone-700">1</button>
+                                        <button type="button" onclick="setSosaPreset(4)" class="px-3 py-2.5 rounded-lg bg-stone-100 hover:bg-bronze-50 border border-stone-200 text-xs font-mono font-bold text-stone-700">4</button>
+                                        <button type="button" onclick="setSosaPreset(7)" class="px-3 py-2.5 rounded-lg bg-stone-100 hover:bg-bronze-50 border border-stone-200 text-xs font-mono font-bold text-stone-700">7</button>
+                                        <button type="button" onclick="setSosaPreset(14)" class="px-3 py-2.5 rounded-lg bg-stone-100 hover:bg-bronze-50 border border-stone-200 text-xs font-mono font-bold text-stone-700">14</button>
+                                        <button type="button" onclick="setSosaPreset(25)" class="px-3 py-2.5 rounded-lg bg-stone-100 hover:bg-bronze-50 border border-stone-200 text-xs font-mono font-bold text-stone-700">25</button>
+                                    </div>
+                                </div>
+
+                                <div id="sosa-result" class="bg-[#fdfbf7] border border-bronze-500/35 border-l-4 border-l-bronze-500 rounded-xl p-5 text-sm text-stone-700">
+                                    <!-- Rempli par JS -->
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Widget B : Convertisseur Calendrier Républicain -->
+                        <div class="bg-white rounded-2xl p-6 md:p-8 border border-stone-200 shadow-sm flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center gap-3 mb-4">
+                                    <span class="w-10 h-10 rounded-xl bg-emerald-950 text-bronze-400 flex items-center justify-center text-base">
+                                        <i class="fas fa-calendar-alt"></i>
+                                    </span>
+                                    <div>
+                                        <h4 class="font-serif text-xl font-bold text-stone-900">Convertisseur de Calendrier Républicain</h4>
+                                        <p class="text-xs text-stone-500">Traduit les dates des actes de 1792 à 1805 (An I à An XIV)</p>
+                                    </div>
+                                </div>
+
+                                <div class="grid grid-cols-3 gap-2.5 mb-3">
+                                    <div>
+                                        <label for="rep-day" class="block text-xs font-semibold uppercase tracking-wider text-stone-500 mb-1">Jour</label>
+                                        <input type="number" id="rep-day" value="18" min="1" max="30" oninput="updateRepublicanConverter()"
+                                            class="w-full px-3 py-2.5 bg-stone-50 border border-stone-200 rounded-xl text-stone-900 font-semibold text-sm focus:outline-none focus:border-bronze-500 focus:bg-white">
+                                    </div>
+                                    <div>
+                                        <label for="rep-month" class="block text-xs font-semibold uppercase tracking-wider text-stone-500 mb-1">Mois</label>
+                                        <select id="rep-month" onchange="updateRepublicanConverter()"
+                                            class="w-full px-2.5 py-2.5 bg-stone-50 border border-stone-200 rounded-xl text-stone-900 font-semibold text-sm focus:outline-none focus:border-bronze-500 focus:bg-white">
+                                            <option value="0">Vendémiaire</option>
+                                            <option value="1" selected>Brumaire</option>
+                                            <option value="2">Frimaire</option>
+                                            <option value="3">Nivôse</option>
+                                            <option value="4">Pluviôse</option>
+                                            <option value="5">Ventôse</option>
+                                            <option value="6">Germinal</option>
+                                            <option value="7">Floréal</option>
+                                            <option value="8">Prairial</option>
+                                            <option value="9">Messidor</option>
+                                            <option value="10">Thermidor</option>
+                                            <option value="11">Fructidor</option>
+                                            <option value="12">Jours compl.</option>
+                                        </select>
+                                    </div>
+                                    <div>
+                                        <label for="rep-year" class="block text-xs font-semibold uppercase tracking-wider text-stone-500 mb-1">Année</label>
+                                        <select id="rep-year" onchange="updateRepublicanConverter()"
+                                            class="w-full px-2.5 py-2.5 bg-stone-50 border border-stone-200 rounded-xl text-stone-900 font-semibold text-sm focus:outline-none focus:border-bronze-500 focus:bg-white">
+                                            <option value="1">An I (1792–93)</option>
+                                            <option value="2">An II (1793–94)</option>
+                                            <option value="3">An III (1794–95)</option>
+                                            <option value="4">An IV (1795–96)</option>
+                                            <option value="5">An V (1796–97)</option>
+                                            <option value="6">An VI (1797–98)</option>
+                                            <option value="7">An VII (1798–99)</option>
+                                            <option value="8" selected>An VIII (1799–00)</option>
+                                            <option value="9">An IX (1800–01)</option>
+                                            <option value="10">An X (1801–02)</option>
+                                            <option value="11">An XI (1802–03)</option>
+                                            <option value="12">An XII (1803–04)</option>
+                                            <option value="13">An XIII (1804–05)</option>
+                                            <option value="14">An XIV (1805)</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div class="flex flex-wrap gap-1.5 mb-4">
+                                    <button type="button" onclick="setRepPreset(1, 0, 1)" class="px-2.5 py-1 rounded-lg bg-stone-100 hover:bg-bronze-50 border border-stone-200 text-[11px] font-semibold text-stone-700">1er Vendémiaire An I</button>
+                                    <button type="button" onclick="setRepPreset(18, 1, 8)" class="px-2.5 py-1 rounded-lg bg-stone-100 hover:bg-bronze-50 border border-stone-200 text-[11px] font-semibold text-stone-700">18 Brumaire An VIII</button>
+                                    <button type="button" onclick="setRepPreset(12, 6, 3)" class="px-2.5 py-1 rounded-lg bg-stone-100 hover:bg-bronze-50 border border-stone-200 text-[11px] font-semibold text-stone-700">12 Germinal An III</button>
+                                </div>
+
+                                <div id="rep-result" class="bg-[#fdfbf7] border border-emerald-900/20 border-l-4 border-l-emerald-900 rounded-xl p-5 text-sm text-stone-700">
+                                    <!-- Rempli par JS -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <div class="heritage-divider" aria-hidden="true">
+                    <span class="heritage-divider-line"></span>
+                    <span class="heritage-divider-diamond"></span>
+                    <span class="heritage-divider-line"></span>
+                </div>
 
                 <!-- SECTION 4 : 6 CONSEILS D'OR -->
                 <section id="init-conseils" class="mb-20 scroll-mt-24">
@@ -4060,7 +4328,7 @@
                                 Premier degré solidement attesté par les chartes médiévales : cité entre 1030 et 1064, il fit bâtir la forteresse primitive de Cardaillac sur un éperon rocheux du Haut-Quercy et rendit hommage en novembre 1064 à Raymond de Saint-Gilles, comte de Quercy et de Rouergue.
                             </p>
                             <div class="flex flex-wrap items-center gap-3 text-xs text-stone-500">
-                                <span class="bg-emerald-50 text-emerald-900 border border-emerald-200 px-3 py-1 rounded-full font-medium">📍 Cardaillac (Lot, à ~20 km de Saint-Hilaire)</span>
+                                <span class="bg-emerald-50 text-emerald-900 border border-emerald-200 px-3 py-1 rounded-full font-medium"><i class="fas fa-map-marker-alt text-bronze-600 mr-1.5"></i>Cardaillac (Lot, à ~20 km de Saint-Hilaire)</span>
                                 <span>Source : chartes du Quercy &amp; synthèse historique (Wikipédia / Chaix d'Est-Ange)</span>
                             </div>
                         </div>
@@ -4250,8 +4518,8 @@
                         Élu et sacré roi des Francs en 987 à Senlis/Noyon, il fonde la dynastie capétienne. En faisant sacrer son fils Robert II de son vivant, il installe la continuité héréditaire de la couronne : tous les rois suivants (Valois, Bourbons et Orléans compris) descendent de lui en ligne masculine.
                     </p>
                     <div class="flex flex-wrap items-center gap-3 text-xs text-stone-600">
-                        <span class="bg-emerald-50 text-emerald-900 border border-emerald-200 px-3 py-1 rounded-full font-medium">🧬 Filiation : Fils d'Hugues le Grand</span>
-                        <span class="bg-amber-50 text-amber-900 border border-amber-200 px-3 py-1 rounded-full font-medium">💍 Alliance : Adélaïde d'Aquitaine</span>
+                        <span class="bg-emerald-50 text-emerald-900 border border-emerald-200 px-3 py-1 rounded-full font-medium"><i class="fas fa-dna text-bronze-600 mr-1.5"></i>Filiation : Fils d'Hugues le Grand</span>
+                        <span class="bg-amber-50 text-amber-900 border border-amber-200 px-3 py-1 rounded-full font-medium"><i class="fas fa-ring text-bronze-600 mr-1.5"></i>Alliance : Adélaïde d'Aquitaine</span>
                     </div>
                 </div>
 
@@ -4330,7 +4598,7 @@
                                 class="king-node-btn text-left bg-white hover:bg-amber-50/40 border border-emerald-900/30 rounded-xl p-3.5 shadow-sm transition-all">
                                 <div class="text-[11px] font-mono font-bold text-emerald-900">1226 — 1270</div>
                                 <div class="font-serif font-bold text-stone-900 text-sm mt-0.5">Saint Louis (Louis IX)</div>
-                                <div class="text-[10px] font-semibold text-emerald-900 bg-emerald-50 px-2 py-0.5 rounded-full inline-block mt-1.5">🌿 Ancêtre des Bourbons</div>
+                                <div class="text-[10px] font-semibold text-emerald-900 bg-emerald-50 px-2 py-0.5 rounded-full inline-block mt-1.5"><i class="fas fa-code-branch mr-1"></i>Ancêtre des Bourbons</div>
                             </button>
 
                             <button type="button" data-king="philippe3" data-dynasty="capetiens" data-search="philippe iii 3 hardi 1270 1285" onclick="selectKingNode('philippe3')"
@@ -4344,7 +4612,7 @@
                                 class="king-node-btn text-left bg-white hover:bg-amber-50/40 border border-amber-500/40 rounded-xl p-3.5 shadow-sm transition-all">
                                 <div class="text-[11px] font-mono font-bold text-bronze-600">1285 — 1314</div>
                                 <div class="font-serif font-bold text-stone-900 text-sm mt-0.5">Philippe IV le Bel</div>
-                                <div class="text-[10px] font-semibold text-amber-900 bg-amber-50 px-2 py-0.5 rounded-full inline-block mt-1.5">🌿 Frère de Charles de Valois</div>
+                                <div class="text-[10px] font-semibold text-amber-900 bg-amber-50 px-2 py-0.5 rounded-full inline-block mt-1.5"><i class="fas fa-code-branch mr-1"></i>Frère de Charles de Valois</div>
                             </button>
 
                             <button type="button" data-king="louis10" data-dynasty="capetiens" data-search="louis x 10 hutin 1314 1316" onclick="selectKingNode('louis10')"
@@ -4380,7 +4648,7 @@
                     <!-- JONCTION CAPÉTIENS -> VALOIS -->
                     <div class="dynasty-connector flex justify-center" data-dynasty="valois">
                         <div class="bg-amber-50 border border-amber-300 text-amber-950 rounded-xl px-5 py-3 text-xs max-w-2xl text-center shadow-sm">
-                            <strong>🔀 Jonction généalogique (1328) :</strong> Les trois fils de Philippe IV le Bel meurent sans héritier mâle. En vertu de la loi salique, la couronne passe à son neveu <strong>Philippe VI</strong>, fils de <strong>Charles de Valois</strong> (frère cadet de Philippe IV).
+                            <strong><i class="fas fa-code-branch text-bronze-600 mr-1"></i>Jonction généalogique (1328) :</strong> Les trois fils de Philippe IV le Bel meurent sans héritier mâle. En vertu de la loi salique, la couronne passe à son neveu <strong>Philippe VI</strong>, fils de <strong>Charles de Valois</strong> (frère cadet de Philippe IV).
                         </div>
                     </div>
 
@@ -4505,7 +4773,7 @@
                     <!-- JONCTION VALOIS -> BOURBONS -->
                     <div class="dynasty-connector flex justify-center" data-dynasty="bourbons">
                         <div class="bg-emerald-50 border border-emerald-300 text-emerald-950 rounded-xl px-5 py-3 text-xs max-w-3xl text-center shadow-sm">
-                            <strong>🔀 Le grand saut généalogique (1589) :</strong> Les Valois s'éteignant avec Henri III, il faut remonter <strong>9 générations en arrière</strong> jusqu'à <strong>Saint Louis (1226–1270)</strong> ! C'est son descendant en ligne masculine par Robert de Clermont — <strong>Henri de Bourbon, roi de Navarre</strong> — qui monte sur le trône sous le nom d'<strong>Henri IV</strong>.
+                            <strong><i class="fas fa-code-branch text-bronze-600 mr-1"></i>Le grand saut généalogique (1589) :</strong> Les Valois s'éteignant avec Henri III, il faut remonter <strong>9 générations en arrière</strong> jusqu'à <strong>Saint Louis (1226–1270)</strong> ! C'est son descendant en ligne masculine par Robert de Clermont — <strong>Henri de Bourbon, roi de Navarre</strong> — qui monte sur le trône sous le nom d'<strong>Henri IV</strong>.
                         </div>
                     </div>
 
@@ -4539,7 +4807,7 @@
                                 class="king-node-btn text-left bg-white hover:bg-amber-50/40 border border-amber-500/40 rounded-xl p-4 shadow-sm transition-all">
                                 <div class="text-[11px] font-mono font-bold text-bronze-600">1643 — 1715</div>
                                 <div class="font-serif font-bold text-stone-900 text-base mt-0.5">Louis XIV le Roi-Soleil</div>
-                                <div class="text-[10px] font-semibold text-amber-900 bg-amber-50 px-2 py-0.5 rounded-full inline-block mt-1.5">🌿 Frère de Philippe d'Orléans</div>
+                                <div class="text-[10px] font-semibold text-amber-900 bg-amber-50 px-2 py-0.5 rounded-full inline-block mt-1.5"><i class="fas fa-code-branch mr-1"></i>Frère de Philippe d'Orléans</div>
                             </button>
 
                             <button type="button" data-king="louis15" data-dynasty="bourbons" data-search="louis xv 15 bien aime 1715 1774" onclick="selectKingNode('louis15')"
@@ -4582,7 +4850,7 @@
                     <!-- JONCTION BOURBONS -> ORLÉANS -->
                     <div class="dynasty-connector flex justify-center" data-dynasty="orleans">
                         <div class="bg-amber-50 border border-amber-300 text-amber-950 rounded-xl px-5 py-3 text-xs max-w-2xl text-center shadow-sm">
-                            <strong>🔀 Jonction généalogique (1830) :</strong> Après la chute de Charles X, la couronne est confiée à la branche cadette d'Orléans, issue de <strong>Philippe d'Orléans</strong> (frère unique de Louis XIV), arrière-arrière-grand-père de <strong>Louis-Philippe I<sup>er</sup></strong>.
+                            <strong><i class="fas fa-code-branch text-bronze-600 mr-1"></i>Jonction généalogique (1830) :</strong> Après la chute de Charles X, la couronne est confiée à la branche cadette d'Orléans, issue de <strong>Philippe d'Orléans</strong> (frère unique de Louis XIV), arrière-arrière-grand-père de <strong>Louis-Philippe I<sup>er</sup></strong>.
                         </div>
                     </div>
 
@@ -5593,6 +5861,13 @@
         </div>
     </div>
 
+    <!-- BOUTON RETOUR EN HAUT -->
+    <button id="back-to-top-btn" type="button" onclick="window.scrollTo({top: 0, behavior: 'smooth'})"
+        aria-label="Retour en haut"
+        class="no-print fixed bottom-6 right-6 z-40 w-11 h-11 rounded-full bg-emerald-950 hover:bg-emerald-900 text-bronze-400 border border-bronze-500/50 shadow-xl flex items-center justify-center opacity-0 pointer-events-none translate-y-3 transition-all duration-300">
+        <i class="fas fa-chevron-up text-sm"></i>
+    </button>
+
     <!-- SCRIPTS -->
     <script>
         // Navigation Logic
@@ -5674,6 +5949,12 @@
                         });
                     }
                 }, 10);
+            }
+
+            if (sectionId === 'home') {
+                setTimeout(() => {
+                    if (window.heritageMap) window.heritageMap.invalidateSize();
+                }, 550);
             }
         }
 
@@ -5804,9 +6085,14 @@
                     showSection(targetSection);
                 }
             }
+
+            // Initialize Interactive Heritage Map & Genealogy Tools
+            initHeritageMap();
+            updateSosaCalculator();
+            updateRepublicanConverter();
         });
 
-        // Sticky Navbar effect
+        // Sticky Navbar, Reading Progress Bar & Back-to-Top
         window.addEventListener('scroll', () => {
             const nav = document.getElementById('navbar');
             if (window.scrollY > 50) {
@@ -5818,7 +6104,266 @@
                 nav.classList.remove('h-16');
                 nav.classList.add('h-20');
             }
+
+            const progressBar = document.getElementById('reading-progress-bar');
+            if (progressBar) {
+                const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+                const pct = maxScroll > 0 ? Math.min(100, Math.max(0, (window.scrollY / maxScroll) * 100)) : 0;
+                progressBar.style.width = pct.toFixed(1) + '%';
+            }
+
+            const backTopBtn = document.getElementById('back-to-top-btn');
+            if (backTopBtn) {
+                const showBtn = window.scrollY > 400;
+                backTopBtn.classList.toggle('opacity-0', !showBtn);
+                backTopBtn.classList.toggle('pointer-events-none', !showBtn);
+                backTopBtn.classList.toggle('translate-y-3', !showBtn);
+            }
         });
+
+        // === CARTE INTERACTIVE DU PATRIMOINE (LEAFLET) ===
+        const HERITAGE_MAP_SITES = [
+            {
+                lat: 44.7750, lng: 2.1558, category: 'patrimoine', icon: 'fa-church', color: '#8f7242',
+                title: 'Saint-Hilaire — Bourg & Église',
+                subtitle: 'Cœur du village (46210) · Fresques du XIVe siècle',
+                section: 'humain'
+            },
+            {
+                lat: 44.7985, lng: 2.1585, category: 'moulins', icon: 'fa-water', color: '#064e3b',
+                title: 'Moulin du Prat (Bessonies)',
+                subtitle: 'Joyau meunier de la vallée de la Veyre',
+                section: 'bati-moulins-prat'
+            },
+            {
+                lat: 44.8285, lng: 2.1725, category: 'moulins', icon: 'fa-water', color: '#064e3b',
+                title: 'Moulin de la Ressègue (Parlan)',
+                subtitle: 'Circuit des Trois Moulins sur la Veyre',
+                section: 'bati-moulins-general'
+            },
+            {
+                lat: 44.7690, lng: 2.1440, category: 'moulins', icon: 'fa-water', color: '#064e3b',
+                title: 'Ancien Moulin de Savadat',
+                subtitle: 'Vestiges historiques en bord de Veyre',
+                section: 'bati-moulins-general'
+            },
+            {
+                lat: 44.8035, lng: 2.1545, category: 'patrimoine', icon: 'fa-chess-rook', color: '#8f7242',
+                title: 'Château de Bessonies',
+                subtitle: 'Patrimoine bâti des alentours de Saint-Hilaire',
+                section: 'bati-chateau-bessonies'
+            },
+            {
+                lat: 44.7768, lng: 2.1590, category: 'patrimoine', icon: 'fa-fire', color: '#8f7242',
+                title: 'Fours à pain communaux',
+                subtitle: 'Témoins de la vie paysanne du Ségala',
+                section: 'bati-fours-general'
+            },
+            {
+                lat: 44.6788, lng: 2.0014, category: 'genealogie', icon: 'fa-shield-alt', color: '#5b281c',
+                title: 'Cardaillac — Berceau féodal',
+                subtitle: 'Origine de la Maison de Cardaillac (XIe siècle)',
+                section: 'genealogie-exemples'
+            },
+            {
+                lat: 44.7289, lng: 1.9258, category: 'genealogie', icon: 'fa-shield-alt', color: '#5b281c',
+                title: 'Château de Lacapelle-Marival',
+                subtitle: 'Fief majeur de la branche Cardaillac-Lacapelle',
+                section: 'genealogie-exemples'
+            }
+        ];
+
+        window.heritageMap = null;
+        window.heritageMarkers = [];
+
+        function initHeritageMap() {
+            const container = document.getElementById('heritage-map');
+            if (!container || typeof L === 'undefined' || window.heritageMap) return;
+
+            const map = L.map(container, { scrollWheelZoom: false }).setView([44.765, 2.085], 11);
+            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                attribution: '&copy; OpenStreetMap',
+                maxZoom: 18
+            }).addTo(map);
+
+            window.heritageMarkers = HERITAGE_MAP_SITES.map(site => {
+                const icon = L.divIcon({
+                    className: 'heritage-map-pin',
+                    html: `<div class="heritage-map-pin-inner" style="background:${site.color};"><i class="fas ${site.icon}"></i></div>`,
+                    iconSize: [34, 34],
+                    iconAnchor: [17, 17],
+                    popupAnchor: [0, -16]
+                });
+                const marker = L.marker([site.lat, site.lng], { icon }).addTo(map);
+                marker.siteCategory = site.category;
+                marker.bindPopup(`
+                    <div style="font-family: Inter, sans-serif; min-width: 190px;">
+                        <div style="font-family: 'Playfair Display', serif; font-weight: 700; font-size: 14px; color: #022c22; margin-bottom: 3px;">${site.title}</div>
+                        <div style="font-size: 12px; color: #57534e; margin-bottom: 10px;">${site.subtitle}</div>
+                        <button type="button" onclick="showSection('${site.section}')" style="background: #064e3b; color: #ffffff; border: none; border-radius: 6px; padding: 6px 10px; font-size: 11px; font-weight: 700; cursor: pointer; text-transform: uppercase; letter-spacing: 0.05em;">Découvrir la rubrique →</button>
+                    </div>
+                `);
+                return marker;
+            });
+
+            window.heritageMap = map;
+        }
+
+        function filterHeritageMap(btn, category) {
+            document.querySelectorAll('.map-filter-btn').forEach(b => {
+                b.classList.remove('active', 'bg-emerald-950', 'text-white', 'border-emerald-950', 'font-semibold');
+                b.classList.add('bg-stone-50', 'text-stone-700', 'border-stone-200', 'font-medium');
+            });
+            btn.classList.add('active', 'bg-emerald-950', 'text-white', 'border-emerald-950', 'font-semibold');
+            btn.classList.remove('bg-stone-50', 'text-stone-700', 'border-stone-200', 'font-medium');
+
+            if (!window.heritageMap) return;
+            const visibleLatLngs = [];
+            window.heritageMarkers.forEach(m => {
+                const show = category === 'all' || m.siteCategory === category;
+                if (show) {
+                    if (!window.heritageMap.hasLayer(m)) m.addTo(window.heritageMap);
+                    visibleLatLngs.push(m.getLatLng());
+                } else if (window.heritageMap.hasLayer(m)) {
+                    window.heritageMap.removeLayer(m);
+                }
+            });
+
+            if (visibleLatLngs.length > 0) {
+                window.heritageMap.fitBounds(L.latLngBounds(visibleLatLngs), { padding: [45, 45], maxZoom: 13 });
+            }
+        }
+
+        // === CALCULATEUR DE NUMÉRO SOSA ===
+        function toRomanNumeral(num) {
+            const table = [[1000,'M'],[900,'CM'],[500,'D'],[400,'CD'],[100,'C'],[90,'XC'],[50,'L'],[40,'XL'],[10,'X'],[9,'IX'],[5,'V'],[4,'IV'],[1,'I']];
+            let res = '';
+            for (const [val, sym] of table) {
+                while (num >= val) { res += sym; num -= val; }
+            }
+            return res;
+        }
+
+        function setSosaPreset(num) {
+            const input = document.getElementById('sosa-input');
+            if (input) {
+                input.value = num;
+                updateSosaCalculator();
+            }
+        }
+
+        function updateSosaCalculator() {
+            const input = document.getElementById('sosa-input');
+            const out = document.getElementById('sosa-result');
+            if (!input || !out) return;
+
+            const n = parseInt(input.value, 10);
+            if (!Number.isFinite(n) || n < 1 || n > 1048575) {
+                out.innerHTML = '<span class="text-amber-800 font-semibold">Entrez un entier compris entre 1 et 1 048 575.</span>';
+                return;
+            }
+
+            const gen = Math.floor(Math.log2(n)) + 1;
+            const bin = n.toString(2).slice(1);
+            const steps = ['Vous'];
+            for (const bit of bin) {
+                steps.push(bit === '0' ? 'Père' : 'Mère');
+            }
+
+            let label = '';
+            if (n === 1) {
+                label = 'Vous (le « de cujus », point de départ de l\'arbre)';
+            } else if (gen === 2) {
+                label = n === 2 ? 'Votre père' : 'Votre mère';
+            } else if (gen === 3) {
+                label = ['Grand-père paternel', 'Grand-mère paternelle', 'Grand-père maternel', 'Grand-mère maternelle'][n - 4];
+            } else {
+                const prefix = 'Arrière-'.repeat(gen - 3);
+                const role = (n % 2 === 0) ? 'grand-père' : 'grand-mère';
+                const branch = bin[0] === '0' ? 'côté paternel' : 'côté maternel';
+                label = `${prefix}${role} (${branch})`;
+            }
+
+            const childBtn = n > 1
+                ? `<button type="button" onclick="setSosaPreset(${Math.floor(n / 2)})" class="px-2.5 py-1 rounded-lg bg-white hover:bg-stone-100 border border-stone-200 text-xs font-semibold text-stone-700">Enfant : n° ${Math.floor(n / 2)}</button>`
+                : '';
+            const parentsBtns = (n * 2 + 1 <= 1048575)
+                ? `<button type="button" onclick="setSosaPreset(${n * 2})" class="px-2.5 py-1 rounded-lg bg-emerald-950 hover:bg-emerald-900 text-white text-xs font-semibold">Père : n° ${n * 2}</button>
+                   <button type="button" onclick="setSosaPreset(${n * 2 + 1})" class="px-2.5 py-1 rounded-lg bg-bronze-500 hover:bg-bronze-400 text-emerald-950 text-xs font-bold">Mère : n° ${n * 2 + 1}</button>`
+                : '';
+
+            out.innerHTML = `
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                    <span class="text-xs font-bold uppercase tracking-wider text-bronze-600">Génération ${toRomanNumeral(gen)} (${gen}<sup>e</sup> degré)</span>
+                    <span class="text-xs font-mono bg-emerald-950 text-bronze-400 px-2.5 py-0.5 rounded-full">Sosa n° ${n}</span>
+                </div>
+                <div class="font-serif text-lg font-bold text-stone-900 mb-1">${label}</div>
+                <div class="text-xs text-stone-600 mb-3"><strong>Filiation :</strong> ${steps.join(' → ')}</div>
+                <div class="flex flex-wrap gap-2">${childBtn}${parentsBtns}</div>
+            `;
+        }
+
+        // === CONVERTISSEUR DE CALENDRIER RÉPUBLICAIN (1792–1805) ===
+        const REP_YEAR_STARTS = {
+            1: [1792, 9, 22, false], 2: [1793, 9, 22, false], 3: [1794, 9, 22, true],
+            4: [1795, 9, 23, false], 5: [1796, 9, 22, false], 6: [1797, 9, 22, false],
+            7: [1798, 9, 22, true], 8: [1799, 9, 23, false], 9: [1800, 9, 23, false],
+            10: [1801, 9, 23, false], 11: [1802, 9, 23, true], 12: [1803, 9, 24, false],
+            13: [1804, 9, 23, false], 14: [1805, 9, 23, false]
+        };
+        const REP_MONTH_NAMES = ['Vendémiaire','Brumaire','Frimaire','Nivôse','Pluviôse','Ventôse','Germinal','Floréal','Prairial','Messidor','Thermidor','Fructidor','Jours complémentaires'];
+        const REP_COMP_NAMES = ['Fête de la Vertu','Fête du Génie','Fête du Travail','Fête de l\'Opinion','Fête des Récompenses','Fête de la Révolution'];
+        const FR_WEEKDAYS = ['Dimanche','Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi'];
+        const FR_MONTHS = ['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
+
+        function setRepPreset(day, monthIdx, yearNum) {
+            const dEl = document.getElementById('rep-day');
+            const mEl = document.getElementById('rep-month');
+            const yEl = document.getElementById('rep-year');
+            if (dEl && mEl && yEl) {
+                dEl.value = day;
+                mEl.value = monthIdx;
+                yEl.value = yearNum;
+                updateRepublicanConverter();
+            }
+        }
+
+        function updateRepublicanConverter() {
+            const dEl = document.getElementById('rep-day');
+            const mEl = document.getElementById('rep-month');
+            const yEl = document.getElementById('rep-year');
+            const out = document.getElementById('rep-result');
+            if (!dEl || !mEl || !yEl || !out) return;
+
+            const year = parseInt(yEl.value, 10);
+            const monthIdx = parseInt(mEl.value, 10);
+            const [startY, startM, startD, isSextile] = REP_YEAR_STARTS[year];
+            const maxDay = monthIdx === 12 ? (isSextile ? 6 : 5) : 30;
+            let day = parseInt(dEl.value, 10);
+            if (!Number.isFinite(day) || day < 1) day = 1;
+            if (day > maxDay) day = maxDay;
+            dEl.max = maxDay;
+
+            const offsetDays = monthIdx * 30 + (day - 1);
+            const gDate = new Date(Date.UTC(startY, startM - 1, startD + offsetDays));
+            const weekday = FR_WEEKDAYS[gDate.getUTCDay()];
+            const gDay = gDate.getUTCDate() === 1 ? '1er' : gDate.getUTCDate();
+            const gFormatted = `${weekday} ${gDay} ${FR_MONTHS[gDate.getUTCMonth()]} ${gDate.getUTCFullYear()}`;
+            const repLabel = monthIdx === 12
+                ? `${day === 1 ? '1er' : day} jour complémentaire An ${toRomanNumeral(year)} (${REP_COMP_NAMES[day - 1]})`
+                : `${day === 1 ? '1er' : day} ${REP_MONTH_NAMES[monthIdx]} An ${toRomanNumeral(year)}`;
+
+            const afterAbolition = gDate.getUTCFullYear() >= 1806
+                ? '<div class="text-xs text-amber-800 mt-2"><i class="fas fa-info-circle mr-1"></i>Note : Napoléon I<sup>er</sup> a aboli ce calendrier le 1<sup>er</sup> janvier 1806 (11 Nivôse An XIV).</div>'
+                : '';
+
+            out.innerHTML = `
+                <div class="text-xs font-bold uppercase tracking-wider text-emerald-900 mb-1">${repLabel}</div>
+                <div class="font-serif text-xl font-bold text-stone-900">${gFormatted}</div>
+                <div class="text-xs text-stone-500 mt-1">Début de l'An ${toRomanNumeral(year)} : ${startD} septembre ${startY}</div>
+                ${afterAbolition}
+            `;
+        }
 
         // Escape key for lightbox
         document.addEventListener('keydown', (e) => {
@@ -6070,7 +6615,7 @@
                 <h5 class="font-serif text-2xl font-bold text-stone-900 mb-2">${info.title}</h5>
                 <p class="text-sm text-stone-700 leading-relaxed mb-3">${info.description}</p>
                 <div class="flex flex-wrap items-center gap-3 text-xs text-stone-500">
-                    <span class="bg-emerald-50 text-emerald-900 border border-emerald-200 px-3 py-1 rounded-full font-medium">📍 ${info.location}</span>
+                    <span class="bg-emerald-50 text-emerald-900 border border-emerald-200 px-3 py-1 rounded-full font-medium"><i class="fas fa-map-marker-alt text-bronze-600 mr-1.5"></i>${info.location}</span>
                     <span>Source : ${info.source}</span>
                 </div>
             `;
@@ -6140,8 +6685,8 @@
                 <h3 class="font-serif text-2xl md:text-3xl font-bold text-stone-900 mb-2">${info.name} <span class="text-base font-normal text-stone-500">(${info.life})</span></h3>
                 <p class="text-sm text-stone-700 leading-relaxed mb-3">${info.summary}</p>
                 <div class="flex flex-wrap items-center gap-3 text-xs text-stone-600">
-                    <span class="bg-emerald-50 text-emerald-900 border border-emerald-200 px-3 py-1 rounded-full font-medium">🧬 Filiation : ${info.filiation}</span>
-                    <span class="bg-amber-50 text-amber-900 border border-amber-200 px-3 py-1 rounded-full font-medium">💍 Alliance : ${info.marriage}</span>
+                    <span class="bg-emerald-50 text-emerald-900 border border-emerald-200 px-3 py-1 rounded-full font-medium"><i class="fas fa-dna text-bronze-600 mr-1.5"></i>Filiation : ${info.filiation}</span>
+                    <span class="bg-amber-50 text-amber-900 border border-amber-200 px-3 py-1 rounded-full font-medium"><i class="fas fa-ring text-bronze-600 mr-1.5"></i>Alliance : ${info.marriage}</span>
                 </div>
             `;
 
