@@ -208,6 +208,9 @@
                             <li><a href="#genealogie-initiation" onclick="showSection('genealogie-initiation')"
                                     class="block px-6 py-3 text-xs tracking-widest uppercase hover:bg-bronze-50 hover:text-bronze-600 transition-colors">Débuter
                                     en Généalogie</a></li>
+                            <li><a href="#genealogie-exemples" onclick="showSection('genealogie-exemples')"
+                                    class="block px-6 py-3 text-xs tracking-widest uppercase hover:bg-bronze-50 hover:text-bronze-600 transition-colors">Exemples
+                                    d'Arbres</a></li>
                         </ul>
                     </li>
                     <li><a href="#association" onclick="showSection('association')" id="nav-association"
@@ -278,6 +281,10 @@
                             onclick="showSection('genealogie-initiation'); toggleMobileMenu()"
                             class="block text-lg font-serif italic text-emerald-900/60 hover:text-bronze-600">Débuter en
                             Généalogie</a>
+                        <a href="#genealogie-exemples"
+                            onclick="showSection('genealogie-exemples'); toggleMobileMenu()"
+                            class="block text-lg font-serif italic text-emerald-900/60 hover:text-bronze-600">Exemples
+                            d'Arbres</a>
                     </div>
                 </div>
                 <a href="#association" onclick="showSection('association'); toggleMobileMenu()"
@@ -3283,11 +3290,18 @@
                             </p>
                         </div>
                     </div>
-                    <button type="button" onclick="showSection('genealogie-initiation')"
-                        class="flex-shrink-0 inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-bronze-500 hover:bg-bronze-400 text-emerald-950 font-bold text-xs uppercase tracking-widest shadow-md transition-all">
-                        <span>Découvrir le guide d'initiation</span>
-                        <i class="fas fa-arrow-right"></i>
-                    </button>
+                    <div class="flex flex-col sm:flex-row md:flex-col gap-3 flex-shrink-0">
+                        <button type="button" onclick="showSection('genealogie-initiation')"
+                            class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-bronze-500 hover:bg-bronze-400 text-emerald-950 font-bold text-xs uppercase tracking-widest shadow-md transition-all">
+                            <span>Découvrir le guide d'initiation</span>
+                            <i class="fas fa-arrow-right"></i>
+                        </button>
+                        <button type="button" onclick="showSection('genealogie-exemples')"
+                            class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/25 font-semibold text-xs uppercase tracking-widest transition-all">
+                            <i class="fas fa-project-diagram"></i>
+                            <span>Exemples d'arbres (Cardaillac &amp; Rois)</span>
+                        </button>
+                    </div>
                 </div>
 
                 <!-- Stats Bar -->
@@ -4250,6 +4264,10 @@
                                 class="px-6 py-3.5 bg-bronze-500 hover:bg-bronze-400 text-emerald-950 font-bold text-xs uppercase tracking-widest rounded-xl shadow-lg transition-all text-center">
                                 Voir le flyer &amp; le programme
                             </button>
+                            <button type="button" onclick="showSection('genealogie-exemples')"
+                                class="px-6 py-3 bg-white/15 hover:bg-white/25 text-white border border-bronze-400/50 font-semibold text-xs uppercase tracking-widest rounded-xl transition-all text-center">
+                                Voir des exemples d'arbres (Cardaillac &amp; Rois)
+                            </button>
                             <button type="button" onclick="showSection('genealogie')"
                                 class="px-6 py-3 bg-white/10 hover:bg-white/20 text-white border border-white/25 font-semibold text-xs uppercase tracking-widest rounded-xl transition-all text-center">
                                 Retour à Familles &amp; Archives
@@ -4259,6 +4277,358 @@
                                 Contacter l'association
                             </button>
                         </div>
+                    </div>
+                </section>
+
+            </main>
+        </div>
+
+        <!-- SECTION: EXEMPLES D'ARBRES GÉNÉALOGIQUES -->
+        <div id="section-genealogie-exemples" class="page-section hidden bg-[#fdfbf7] min-h-screen">
+            <!-- Hero -->
+            <header class="min-h-[58vh] py-16 relative flex items-center justify-center bg-stone-900 overflow-hidden">
+                <img src="images/village-saint-hilaire-1900.jpg"
+                    class="absolute inset-0 w-full h-full object-cover opacity-40 animate-slow-zoom"
+                    alt="Vue ancienne de Saint-Hilaire dans le Lot">
+                <div class="absolute inset-0 bg-gradient-to-b from-stone-900/75 via-emerald-950/55 to-[#fdfbf7]"></div>
+
+                <div class="relative z-10 text-center px-4 max-w-4xl mx-auto mt-6">
+                    <div class="mb-5 flex flex-wrap items-center justify-center gap-2.5">
+                        <button type="button" onclick="showSection('genealogie')"
+                            class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/15 hover:bg-white/25 backdrop-blur-md border border-white/25 text-stone-100 text-xs font-semibold tracking-wider uppercase transition-all">
+                            <i class="fas fa-arrow-left"></i>
+                            <span>Familles &amp; Archives</span>
+                        </button>
+                        <button type="button" onclick="showSection('genealogie-initiation')"
+                            class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-bronze-500/25 hover:bg-bronze-500/40 backdrop-blur-md border border-bronze-400/50 text-amber-100 text-xs font-semibold tracking-wider uppercase transition-all">
+                            <i class="fas fa-seedling"></i>
+                            <span>Guide du débutant</span>
+                        </button>
+                    </div>
+                    <span class="inline-block text-bronze-400 uppercase tracking-[0.2em] text-xs font-semibold mb-3">Exemples Authentiques &amp; Pédagogiques</span>
+                    <h2 class="font-serif text-4xl sm:text-5xl md:text-6xl text-stone-100 mb-5 italic font-medium leading-tight drop-shadow-lg">
+                        Exemples d'Arbres Généalogiques
+                    </h2>
+                    <p class="text-base md:text-xl text-amber-100/95 font-light max-w-2xl mx-auto font-serif italic mb-8">
+                        « Découvrez comment se lit un arbre généalogique à travers une grande lignée voisine du Haut-Quercy — la Maison de Cardaillac — et la fresque historique des Rois de France. »
+                    </p>
+
+                    <!-- Sommaire rapide -->
+                    <div class="flex flex-wrap items-center justify-center gap-2.5">
+                        <button type="button" onclick="document.getElementById('ex-cardaillac').scrollIntoView({behavior: 'smooth', block: 'start'})"
+                            class="px-4 py-2 rounded-full bg-white/90 hover:bg-white text-emerald-950 text-xs font-semibold shadow-sm border border-stone-200 transition-all">
+                            1. Maison de Cardaillac (Lot)
+                        </button>
+                        <button type="button" onclick="document.getElementById('ex-rois').scrollIntoView({behavior: 'smooth', block: 'start'})"
+                            class="px-4 py-2 rounded-full bg-white/90 hover:bg-white text-emerald-950 text-xs font-semibold shadow-sm border border-stone-200 transition-all">
+                            2. Rois de France (987–1848)
+                        </button>
+                        <button type="button" onclick="document.getElementById('ex-lecture').scrollIntoView({behavior: 'smooth', block: 'start'})"
+                            class="px-4 py-2 rounded-full bg-white/90 hover:bg-white text-emerald-950 text-xs font-semibold shadow-sm border border-stone-200 transition-all">
+                            3. Comment lire un arbre
+                        </button>
+                    </div>
+                </div>
+            </header>
+
+            <main class="max-w-7xl mx-auto px-6 py-12">
+
+                <!-- PARTIE 1 : MAISON DE CARDAILLAC -->
+                <section id="ex-cardaillac" class="mb-20 scroll-mt-24">
+                    <div class="border-b border-stone-200 pb-4 mb-8">
+                        <span class="text-bronze-600 uppercase tracking-widest text-xs font-bold">1 · Exemple local · Haut-Quercy (Lot)</span>
+                        <h3 class="font-serif text-3xl text-emerald-950 font-medium italic mt-1">La Maison de Cardaillac — Lignée seigneuriale du Quercy</h3>
+                        <p class="text-sm text-stone-600 mt-2 max-w-3xl">
+                            Berceau à une vingtaine de kilomètres de Saint-Hilaire (Cardaillac et Lacapelle-Marival), la famille de Cardaillac est l'une des plus anciennes maisons nobles du Lot. Son histoire montre concrètement comment un lignage se divise au fil des siècles en branches cadettes et s'allie aux grandes maisons voisines (Turenne, Gontaut-Biron).
+                        </p>
+                    </div>
+
+                    <!-- Carte Blason & Présentation historique -->
+                    <div class="bg-white rounded-2xl p-6 md:p-8 border border-stone-200 shadow-sm mb-8 flex flex-col md:flex-row items-center md:items-start gap-6 md:gap-8">
+                        <div class="flex flex-col items-center flex-shrink-0 bg-[#fdfbf7] border border-bronze-500/30 rounded-2xl p-5 w-48">
+                            <img src="images/blason-cardaillac.svg" alt="Blason de la Maison de Cardaillac" class="w-28 h-32 object-contain drop-shadow-sm">
+                            <span class="text-[11px] uppercase tracking-wider font-bold text-bronze-600 mt-3 text-center">Armoiries Cardaillac</span>
+                            <span class="text-[10px] text-stone-500 text-center mt-0.5">Branche aînée · Wikimedia</span>
+                        </div>
+                        <div class="flex-1 text-center md:text-left">
+                            <div class="flex flex-wrap items-center justify-center md:justify-start gap-2 mb-3">
+                                <span class="bg-emerald-50 text-emerald-900 border border-emerald-200 text-xs font-semibold px-3 py-1 rounded-full">Filiation prouvée dès le XIe siècle</span>
+                                <span class="bg-amber-50 text-amber-900 border border-amber-200 text-xs font-semibold px-3 py-1 rounded-full">Cardaillac · Lacapelle-Marival · Bioule · Saint-Cirq</span>
+                            </div>
+                            <h4 class="font-serif text-xl font-bold text-stone-900 mb-2">Blasonnement &amp; repères historiques</h4>
+                            <p class="text-sm text-stone-700 leading-relaxed mb-3">
+                                <strong>Armes :</strong> <em>« De gueules au lion d'argent, armé, lampassé et couronné d'or, à l'orle de treize besants d'argent »</em>. Les branches de Saint-Cirq et de Lacapelle reçurent plus tard des rois de France le privilège d'ajouter une cotte d'armes fleurdelisée sur le lion.
+                            </p>
+                            <div class="bg-[#fdfbf7] border-l-4 border-bronze-500 border border-stone-200 rounded-xl p-4 text-xs text-stone-600 leading-relaxed">
+                                <strong>Note de méthode historique :</strong> La filiation attestée par les chartes débute au XI<sup>e</sup> siècle avec <strong>Hugues I<sup>er</sup> de Cardaillac</strong> (1030–1064). Si des généalogies anciennes du XVII<sup>e</sup> siècle (Cabinet d'Hozier) relient directement toutes les branches (Bioule, Lacapelle-Marival, Saint-Cirq, Thémines, Brengues), les historiens modernes (comme Gustave Chaix d'Est-Ange) soulignent que certains points de jonction médiévaux restent fragmentaires : un bon généalogiste distingue toujours ce qui est prouvé par un acte de ce qui reste une hypothèse.
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Arbre interactif cliquable de la Maison de Cardaillac -->
+                    <div class="bg-[#fcf9f2] border border-stone-200 rounded-2xl p-5 md:p-8 shadow-sm">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6">
+                            <div>
+                                <h4 class="font-serif text-xl font-bold text-emerald-950">Arbre schématique des grandes lignées et branches</h4>
+                                <p class="text-xs text-stone-500">Cliquez sur n'importe quel personnage ou rameau pour consulter sa fiche détaillée ci-dessous.</p>
+                            </div>
+                            <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-bronze-600 bg-white border border-stone-200 px-3 py-1.5 rounded-full self-start">
+                                <i class="fas fa-hand-pointer"></i> Arbre interactif
+                            </span>
+                        </div>
+
+                        <div class="space-y-2">
+                            <!-- Niveau I -->
+                            <div class="text-[11px] uppercase tracking-wider font-bold text-stone-400 text-center">XIe siècle · Origine attestée</div>
+                            <div class="max-w-md mx-auto">
+                                <button type="button" data-node="hugues1" onclick="selectCardaillacNode('hugues1')"
+                                    class="cardaillac-node-btn w-full text-left bg-white hover:bg-amber-50/40 border-2 border-bronze-500 ring-2 ring-bronze-500/20 rounded-xl p-4 shadow-sm transition-all">
+                                    <div class="flex items-center justify-between gap-2 mb-1">
+                                        <span class="font-serif font-bold text-stone-900 text-base">Hugues I<sup>er</sup> de Cardaillac</span>
+                                        <span class="text-[11px] font-mono bg-emerald-950 text-bronze-400 px-2 py-0.5 rounded-full">1030 — ap. 1064</span>
+                                    </div>
+                                    <div class="text-xs text-stone-600">Bâtisseur du fort de Cardaillac · Hommage en 1064 à Raymond de Saint-Gilles</div>
+                                </button>
+                            </div>
+
+                            <div class="flex justify-center"><div class="w-0.5 h-5 bg-bronze-500/50"></div></div>
+
+                            <!-- Niveau II -->
+                            <div class="text-[11px] uppercase tracking-wider font-bold text-stone-400 text-center">Fin XIe – XIIe siècle · Consolidation en Quercy</div>
+                            <div class="max-w-md mx-auto">
+                                <button type="button" data-node="geraud1" onclick="selectCardaillacNode('geraud1')"
+                                    class="cardaillac-node-btn w-full text-left bg-white hover:bg-amber-50/40 border border-stone-200 rounded-xl p-4 shadow-sm transition-all">
+                                    <div class="flex items-center justify-between gap-2 mb-1">
+                                        <span class="font-serif font-bold text-stone-900 text-base">Géraud I<sup>er</sup> de Cardaillac</span>
+                                        <span class="text-[11px] font-mono bg-stone-100 text-stone-700 px-2 py-0.5 rounded-full">né v. 1070</span>
+                                    </div>
+                                    <div class="text-xs text-stone-600">Seigneur de Cardaillac · Époque de la Première Croisade (1096)</div>
+                                </button>
+                            </div>
+
+                            <div class="flex justify-center"><div class="w-0.5 h-5 bg-bronze-500/50"></div></div>
+
+                            <!-- Niveau III -->
+                            <div class="text-[11px] uppercase tracking-wider font-bold text-stone-400 text-center">XIIe – début XIIIe siècle · Alliances &amp; grands prélats</div>
+                            <div class="grid md:grid-cols-3 gap-4 max-w-4xl mx-auto">
+                                <button type="button" data-node="bertrand2" onclick="selectCardaillacNode('bertrand2')"
+                                    class="cardaillac-node-btn text-left bg-white hover:bg-amber-50/40 border border-stone-200 rounded-xl p-4 shadow-sm transition-all">
+                                    <div class="flex items-center justify-between gap-2 mb-1">
+                                        <span class="font-serif font-bold text-stone-900 text-sm">Bertrand II &times; Comtors de Turenne</span>
+                                        <span class="text-[10px] font-mono bg-amber-50 text-amber-900 px-2 py-0.5 rounded-full">v. 1196</span>
+                                    </div>
+                                    <div class="text-xs text-stone-600">Alliance majeure avec les vicomtes de Turenne</div>
+                                </button>
+
+                                <button type="button" data-node="guillaume" onclick="selectCardaillacNode('guillaume')"
+                                    class="cardaillac-node-btn text-left bg-white hover:bg-amber-50/40 border border-stone-200 rounded-xl p-4 shadow-sm transition-all">
+                                    <div class="flex items-center justify-between gap-2 mb-1">
+                                        <span class="font-serif font-bold text-stone-900 text-sm">Guillaume de Cardaillac</span>
+                                        <span class="text-[10px] font-mono bg-stone-100 text-stone-700 px-2 py-0.5 rounded-full">† 1235</span>
+                                    </div>
+                                    <div class="text-xs text-stone-600">Évêque de Cahors (1208–1235) · Fondateur de l'abbaye de Leyme</div>
+                                </button>
+
+                                <button type="button" data-node="gregoire" onclick="selectCardaillacNode('gregoire')"
+                                    class="cardaillac-node-btn text-left bg-white hover:bg-amber-50/40 border border-stone-200 rounded-xl p-4 shadow-sm transition-all">
+                                    <div class="flex items-center justify-between gap-2 mb-1">
+                                        <span class="font-serif font-bold text-stone-900 text-sm">Géraud (Grégoire) de Cardaillac</span>
+                                        <span class="text-[10px] font-mono bg-stone-100 text-stone-700 px-2 py-0.5 rounded-full">† 1233</span>
+                                    </div>
+                                    <div class="text-xs text-stone-600">Abbé d'Obazine puis abbé d'Aurillac</div>
+                                </button>
+                            </div>
+
+                            <div class="flex justify-center"><div class="w-0.5 h-5 bg-bronze-500/50"></div></div>
+
+                            <!-- Niveau IV -->
+                            <div class="text-[11px] uppercase tracking-wider font-bold text-stone-400 text-center">XIIIe siècle · Apogée &amp; partage de la baronnie</div>
+                            <div class="max-w-lg mx-auto">
+                                <button type="button" data-node="bertrand3" onclick="selectCardaillacNode('bertrand3')"
+                                    class="cardaillac-node-btn w-full text-left bg-white hover:bg-amber-50/40 border border-stone-200 rounded-xl p-4 shadow-sm transition-all">
+                                    <div class="flex items-center justify-between gap-2 mb-1">
+                                        <span class="font-serif font-bold text-stone-900 text-base">Bertrand III de Cardaillac &times; Almodis de Périgord</span>
+                                        <span class="text-[11px] font-mono bg-emerald-50 text-emerald-900 px-2 py-0.5 rounded-full">XIII<sup>e</sup> s.</span>
+                                    </div>
+                                    <div class="text-xs text-stone-600">Fils de Hugues III &amp; Soubirane de La Roche · Sénéchal de Gascogne, Limousin, Quercy et Périgord</div>
+                                </button>
+                            </div>
+
+                            <div class="flex justify-center"><div class="w-0.5 h-5 bg-bronze-500/50"></div></div>
+
+                            <!-- Niveau V -->
+                            <div class="text-[11px] uppercase tracking-wider font-bold text-stone-400 text-center">XIIIe – XVIIe siècle · Rameaux principaux &amp; figures du XIVe s.</div>
+                            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                                <button type="button" data-node="lacapelle" onclick="selectCardaillacNode('lacapelle')"
+                                    class="cardaillac-node-btn text-left bg-white hover:bg-amber-50/40 border border-stone-200 rounded-xl p-4 shadow-sm transition-all">
+                                    <div class="text-[10px] font-bold uppercase tracking-wider text-bronze-600 mb-1">Branche du Lot</div>
+                                    <div class="font-serif font-bold text-stone-900 text-sm mb-1">Lacapelle-Marival</div>
+                                    <div class="text-xs text-stone-600">Fondée v. 1270 par Géraud de Cardaillac († 1299) · Marquisat sous Louis XIV</div>
+                                </button>
+
+                                <button type="button" data-node="bioule" onclick="selectCardaillacNode('bioule')"
+                                    class="cardaillac-node-btn text-left bg-white hover:bg-amber-50/40 border border-stone-200 rounded-xl p-4 shadow-sm transition-all">
+                                    <div class="text-[10px] font-bold uppercase tracking-wider text-bronze-600 mb-1">Branche du Bas-Quercy</div>
+                                    <div class="font-serif font-bold text-stone-900 text-sm mb-1">Cardaillac-Bioule</div>
+                                    <div class="text-xs text-stone-600">Seigneurs et barons de Bioule (Tarn-et-Garonne) entre Quercy et Languedoc</div>
+                                </button>
+
+                                <button type="button" data-node="saintcirq" onclick="selectCardaillacNode('saintcirq')"
+                                    class="cardaillac-node-btn text-left bg-white hover:bg-amber-50/40 border border-stone-200 rounded-xl p-4 shadow-sm transition-all">
+                                    <div class="text-[10px] font-bold uppercase tracking-wider text-bronze-600 mb-1">Rameaux du Célé &amp; Lot</div>
+                                    <div class="font-serif font-bold text-stone-900 text-sm mb-1">Saint-Cirq, Thémines &amp; Brengues</div>
+                                    <div class="text-xs text-stone-600">Alliances avec les Gontaut-Biron · Fleurs de lys sur les armes</div>
+                                </button>
+
+                                <button type="button" data-node="jean" onclick="selectCardaillacNode('jean')"
+                                    class="cardaillac-node-btn text-left bg-white hover:bg-amber-50/40 border border-stone-200 rounded-xl p-4 shadow-sm transition-all">
+                                    <div class="text-[10px] font-bold uppercase tracking-wider text-bronze-600 mb-1">Dignitaires XIVe s.</div>
+                                    <div class="font-serif font-bold text-stone-900 text-sm mb-1">Bertrand &amp; Jean de Cardaillac</div>
+                                    <div class="text-xs text-stone-600">Évêque de Cahors (1324–1367) et Archevêque de Toulouse (1376)</div>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Panneau détail du nœud sélectionné -->
+                        <div id="cardaillac-detail-panel" class="mt-7 bg-white border border-bronze-500/40 border-l-4 border-l-bronze-500 rounded-2xl p-6 shadow-sm">
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                                <span class="text-xs uppercase tracking-wider font-bold text-bronze-600">XIe siècle · Fondateur attesté</span>
+                                <span class="text-xs font-mono bg-stone-100 text-stone-700 px-3 py-1 rounded-full">1030 — ap. 1064</span>
+                            </div>
+                            <h5 class="font-serif text-2xl font-bold text-stone-900 mb-2">Hugues I<sup>er</sup> de Cardaillac</h5>
+                            <p class="text-sm text-stone-700 leading-relaxed mb-3">
+                                Premier degré solidement attesté par les chartes médiévales : cité entre 1030 et 1064, il fit bâtir la forteresse primitive de Cardaillac sur un éperon rocheux du Haut-Quercy et rendit hommage en novembre 1064 à Raymond de Saint-Gilles, comte de Quercy et de Rouergue.
+                            </p>
+                            <div class="flex flex-wrap items-center gap-3 text-xs text-stone-500">
+                                <span class="bg-emerald-50 text-emerald-900 border border-emerald-200 px-3 py-1 rounded-full font-medium">📍 Cardaillac (Lot, à ~20 km de Saint-Hilaire)</span>
+                                <span>Source : chartes du Quercy &amp; synthèse historique (Wikipédia / Chaix d'Est-Ange)</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- PARTIE 2 : FRESQUE DES ROIS DE FRANCE -->
+                <section id="ex-rois" class="mb-20 scroll-mt-24">
+                    <div class="border-b border-stone-200 pb-4 mb-8">
+                        <span class="text-bronze-600 uppercase tracking-widest text-xs font-bold">2 · Exemple national de référence</span>
+                        <h3 class="font-serif text-3xl text-emerald-950 font-medium italic mt-1">La Fresque des Rois de France (987–1848)</h3>
+                        <p class="text-sm text-stone-600 mt-2 max-w-3xl">
+                            Pour comprendre d'un seul coup d'œil comment une même famille (les Capétiens) donne naissance à plusieurs branches au fil des siècles, rien n'est plus parlant que l'arbre généalogique des rois de France, avec portraits et dates de règne en français.
+                        </p>
+                    </div>
+
+                    <div class="bg-white rounded-2xl border border-stone-200 shadow-sm overflow-hidden mb-8">
+                        <div class="p-4 md:p-5 bg-stone-50 border-b border-stone-200 flex flex-wrap items-center justify-between gap-3">
+                            <div class="text-xs text-stone-600">
+                                <strong class="text-stone-900">Arbre complet de Hugues Capet (987) à Louis-Philippe I<sup>er</sup> (1848)</strong> — Faites défiler l'image ou ouvrez-la en plein écran pour lire tous les noms.
+                            </div>
+                            <div class="flex flex-wrap gap-2.5">
+                                <button type="button"
+                                    onclick="openLightbox('images/arbre-rois-france-shakko.jpg', 'Arbre généalogique des Rois de France (987–1848) — Auteur : shakko (Sofia Bagdasarova), Wikimedia Commons, CC BY-SA 3.0')"
+                                    class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-emerald-950 hover:bg-emerald-900 text-white text-xs font-bold uppercase tracking-wider transition-colors">
+                                    <i class="fas fa-search-plus"></i>
+                                    <span>Agrandir (plein écran)</span>
+                                </button>
+                                <a href="images/arbre-rois-france-shakko.jpg" target="_blank" rel="noopener noreferrer"
+                                    class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-white hover:bg-bronze-50 text-emerald-950 border border-stone-200 text-xs font-bold uppercase tracking-wider transition-colors">
+                                    <i class="fas fa-external-link-alt text-bronze-600"></i>
+                                    <span>Ouvrir l'image HD</span>
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- Aperçu scrollable de la grande fresque verticale -->
+                        <div class="max-h-[680px] overflow-y-auto bg-[#faf8f4] p-4 md:p-6 flex justify-center cursor-zoom-in"
+                            onclick="openLightbox('images/arbre-rois-france-shakko.jpg', 'Arbre généalogique des Rois de France (987–1848) — Auteur : shakko (Sofia Bagdasarova), Wikimedia Commons, CC BY-SA 3.0')">
+                            <img src="images/arbre-rois-france-shakko.jpg"
+                                alt="Arbre généalogique illustré des Rois de France de 987 à 1848 (Capétiens, Valois, Bourbons, Orléans)"
+                                class="max-w-full md:max-w-2xl h-auto rounded-xl shadow-md border border-stone-200 bg-white">
+                        </div>
+                    </div>
+
+                    <!-- 4 repères dynastiques -->
+                    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+                        <div class="bg-white rounded-xl p-5 border border-stone-200 shadow-sm">
+                            <span class="text-[11px] font-mono font-bold text-bronze-600">987 — 1328</span>
+                            <h4 class="font-serif font-bold text-stone-900 mt-1 mb-1">Capétiens directs</h4>
+                            <p class="text-xs text-stone-600">De Hugues Capet à Charles IV le Bel : transmission continue de père en fils pendant plus de trois siècles.</p>
+                        </div>
+                        <div class="bg-white rounded-xl p-5 border border-stone-200 shadow-sm">
+                            <span class="text-[11px] font-mono font-bold text-bronze-600">1328 — 1589</span>
+                            <h4 class="font-serif font-bold text-stone-900 mt-1 mb-1">Branche des Valois</h4>
+                            <p class="text-xs text-stone-600">Rameau issu de Charles de Valois (frère de Philippe IV), incluant François I<sup>er</sup> et Henri II.</p>
+                        </div>
+                        <div class="bg-white rounded-xl p-5 border border-stone-200 shadow-sm">
+                            <span class="text-[11px] font-mono font-bold text-bronze-600">1589 — 1830</span>
+                            <h4 class="font-serif font-bold text-stone-900 mt-1 mb-1">Branche des Bourbons</h4>
+                            <p class="text-xs text-stone-600">Rameau descendant de Robert de Clermont (fils de Saint Louis), de Henri IV à Louis XIV et Charles X.</p>
+                        </div>
+                        <div class="bg-white rounded-xl p-5 border border-stone-200 shadow-sm">
+                            <span class="text-[11px] font-mono font-bold text-bronze-600">1830 — 1848</span>
+                            <h4 class="font-serif font-bold text-stone-900 mt-1 mb-1">Branche d'Orléans</h4>
+                            <p class="text-xs text-stone-600">Rameau cadet issu de Philippe d'Orléans (frère de Louis XIV), représenté par le roi Louis-Philippe I<sup>er</sup>.</p>
+                        </div>
+                    </div>
+
+                    <!-- Crédits et Licences Wikimedia Commons -->
+                    <div class="bg-stone-100/80 border border-stone-200 rounded-xl p-4 text-xs text-stone-600 leading-relaxed">
+                        <strong>Crédits &amp; Licences libres (Wikimedia Commons) :</strong>
+                        Blason de la Maison de Cardaillac par <em>ByacC</em> (<a href="https://commons.wikimedia.org/wiki/File:Blason_Famille_de_Cardaillac.svg" target="_blank" rel="noopener noreferrer" class="underline text-emerald-900">File:Blason Famille de Cardaillac.svg</a>, licence <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.fr" target="_blank" rel="noopener noreferrer" class="underline">CC BY-SA 3.0</a>) ·
+                        Arbre généalogique des Rois de France (987–1848) par <em>shakko / Sofia Bagdasarova</em> (<a href="https://commons.wikimedia.org/wiki/File:French_kings_(987-1848)_family_tree_(FR)_by_shakko.jpg" target="_blank" rel="noopener noreferrer" class="underline text-emerald-900">Wikimedia Commons</a>, licence <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.fr" target="_blank" rel="noopener noreferrer" class="underline">CC BY-SA 3.0</a>).
+                    </div>
+                </section>
+
+                <!-- PARTIE 3 : COMMENT LIRE UN ARBRE -->
+                <section id="ex-lecture" class="mb-20 scroll-mt-24">
+                    <div class="border-b border-stone-200 pb-4 mb-8">
+                        <span class="text-bronze-600 uppercase tracking-widest text-xs font-bold">3 · Déchiffrer les schémas</span>
+                        <h3 class="font-serif text-3xl text-emerald-950 font-medium italic mt-1">Comment lire ces arbres généalogiques ?</h3>
+                    </div>
+
+                    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                        <div class="bg-white rounded-2xl p-6 border border-stone-200 shadow-sm">
+                            <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-900 flex items-center justify-center mb-3"><i class="fas fa-arrows-alt-v"></i></div>
+                            <h4 class="font-serif font-bold text-stone-900 mb-2">Les lignes verticales</h4>
+                            <p class="text-xs text-stone-600 leading-relaxed">Elles indiquent la <strong>filiation directe</strong> (parents vers enfants). Chaque palier horizontal correspond à une nouvelle génération.</p>
+                        </div>
+                        <div class="bg-white rounded-2xl p-6 border border-stone-200 shadow-sm">
+                            <div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-900 flex items-center justify-center mb-3"><i class="fas fa-ring"></i></div>
+                            <h4 class="font-serif font-bold text-stone-900 mb-2">Le signe « &times; » ou trait horizontal</h4>
+                            <p class="text-xs text-stone-600 leading-relaxed">Il symbolise une <strong>union ou un mariage</strong> entre deux familles (comme Bertrand II de Cardaillac &times; Comtors de Turenne).</p>
+                        </div>
+                        <div class="bg-white rounded-2xl p-6 border border-stone-200 shadow-sm">
+                            <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-900 flex items-center justify-center mb-3"><i class="fas fa-code-branch"></i></div>
+                            <h4 class="font-serif font-bold text-stone-900 mb-2">Les branches cadettes</h4>
+                            <p class="text-xs text-stone-600 leading-relaxed">Quand plusieurs frères fondent chacun un foyer (Lacapelle-Marival et Bioule, ou Valois et Bourbons), la lignée se ramifie en branches parallèles.</p>
+                        </div>
+                        <div class="bg-white rounded-2xl p-6 border border-stone-200 shadow-sm">
+                            <div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-900 flex items-center justify-center mb-3"><i class="fas fa-book-open"></i></div>
+                            <h4 class="font-serif font-bold text-stone-900 mb-2">Même méthode pour vos ancêtres</h4>
+                            <p class="text-xs text-stone-600 leading-relaxed">Qu'il s'agisse de rois, de barons du Quercy ou de laboureurs de Saint-Hilaire, la lecture et les symboles d'un arbre restent exactement les mêmes !</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- FOOTER CALLOUT NAVIGATION -->
+                <section class="bg-gradient-to-br from-emerald-950 to-stone-900 text-white p-8 md:p-10 rounded-3xl shadow-xl flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
+                    <div>
+                        <span class="text-bronze-400 uppercase tracking-widest text-xs font-semibold">Passez à la pratique</span>
+                        <h3 class="font-serif text-2xl md:text-3xl text-white font-medium italic mt-1 mb-2">Prêt à démarrer votre propre arbre ?</h3>
+                        <p class="text-sm text-stone-300 max-w-2xl">Consultez notre guide méthodologique pas à pas ou venez échanger lors de notre prochain atelier gratuit d'initiation à la Salle des fêtes de Saint-Hilaire (jeudi 14 janvier 2027 à 14h00).</p>
+                    </div>
+                    <div class="flex flex-wrap gap-3 flex-shrink-0">
+                        <button type="button" onclick="showSection('genealogie-initiation')"
+                            class="px-5 py-3 bg-bronze-500 hover:bg-bronze-400 text-emerald-950 font-bold text-xs uppercase tracking-widest rounded-xl shadow transition-all">
+                            Guide du débutant
+                        </button>
+                        <button type="button" onclick="showSection('genealogie')"
+                            class="px-5 py-3 bg-white/10 hover:bg-white/20 text-white border border-white/25 font-semibold text-xs uppercase tracking-widest rounded-xl transition-all">
+                            Familles &amp; Archives
+                        </button>
+                        <button type="button" onclick="showSection('blog', 'article-genealogie-janvier-2027')"
+                            class="px-5 py-3 bg-white/10 hover:bg-white/20 text-white border border-white/25 font-semibold text-xs uppercase tracking-widest rounded-xl transition-all">
+                            Atelier 14 janv. 2027
+                        </button>
                     </div>
                 </section>
 
@@ -5804,6 +6174,119 @@
             setTimeout(() => {
                 success.classList.add('hidden');
             }, 5000);
+        }
+
+        const CARDAILLAC_TREE_DATA = {
+            hugues1: {
+                eyebrow: "XIe siècle · Fondateur attesté",
+                period: "1030 — ap. 1064",
+                title: "Hugues Ier de Cardaillac",
+                location: "Cardaillac (Lot, à ~20 km de Saint-Hilaire)",
+                description: "Premier degré solidement attesté par les chartes médiévales : cité entre 1030 et 1064, il fit bâtir la forteresse primitive de Cardaillac sur un éperon rocheux du Haut-Quercy et rendit hommage en novembre 1064 à Raymond de Saint-Gilles, comte de Quercy et de Rouergue.",
+                source: "Chartes du Quercy & synthèse historique (Wikipédia / Chaix d'Est-Ange)"
+            },
+            geraud1: {
+                eyebrow: "Fin XIe – XIIe siècle · Consolidation",
+                period: "né v. 1070",
+                title: "Géraud Ier de Cardaillac",
+                location: "Cardaillac & Haut-Quercy (Lot)",
+                description: "Fils d'Hugues Ier et seigneur de Cardaillac, il consolide l'assise de la maison en Haut-Quercy à l'époque de la Première Croisade (1096) — période à laquelle un membre de la famille participe à l'expédition (armes figurant dans la salle des Croisades à Versailles).",
+                source: "Chroniques du Quercy & Salle des Croisades (Versailles)"
+            },
+            bertrand2: {
+                eyebrow: "Fin XIIe siècle · Alliance vicomtale",
+                period: "v. 1160 — déb. XIIIe s.",
+                title: "Bertrand II de Cardaillac × Comtors de Turenne",
+                location: "Quercy & Vicomté de Turenne",
+                description: "Illustration parfaite du jeu des alliances matrimoniales nobles : vers 1196, Bertrand II épouse Comtors de Turenne, unissant la baronnie quercynoise à la puissante vicomté de Turenne voisine.",
+                source: "Généalogies du Quercy & actes de la maison de Turenne"
+            },
+            guillaume: {
+                eyebrow: "Début XIIIe siècle · Église & abbayes",
+                period: "Évêque 1208 — † 1235",
+                title: "Guillaume de Cardaillac",
+                location: "Cahors & Abbaye de Leyme (Lot)",
+                description: "Évêque de Cahors de 1208 à 1235, il joue un rôle politique et religieux de premier plan dans le Quercy médiéval et fonde l'abbaye cistercienne féminine de Leyme, non loin de Lacapelle-Marival et de Saint-Hilaire.",
+                source: "Histoire des évêques de Cahors & fonds du Haut-Quercy"
+            },
+            gregoire: {
+                eyebrow: "Début XIIIe siècle · Ordres monastiques",
+                period: "† 1233",
+                title: "Géraud V (ou Grégoire) de Cardaillac",
+                location: "Obazine & Aurillac (Limousin / Auvergne)",
+                description: "Figure ecclésiastique majeure issue du lignage, abbé d'Obazine puis d'Aurillac jusqu'à sa mort en 1233, témoignant du rayonnement de la famille bien au-delà des frontières du Quercy.",
+                source: "Recueils bénédictins & histoire de l'abbaye d'Aurillac"
+            },
+            bertrand3: {
+                eyebrow: "XIIIe siècle · Apogée & partage",
+                period: "XIIIe siècle",
+                title: "Bertrand III de Cardaillac × Almodis de Périgord",
+                location: "Quercy, Périgord, Limousin & Gascogne",
+                description: "Fils de Hugues III et de Soubirane de La Roche, il est sénéchal du roi d'Angleterre en Gascogne, Limousin, Quercy et Périgord. Ses fils sont à l'origine des grands partages successoraux qui donnent naissance aux branches majeures de la maison.",
+                source: "Synthèse historique (Wikipédia / archives d'Aquitaine)"
+            },
+            lacapelle: {
+                eyebrow: "XIIIe – XVIIe siècle · Branche cadette du Lot",
+                period: "v. 1270 — XVIIe s.",
+                title: "Branche de Lacapelle-Marival",
+                location: "Lacapelle-Marival (Lot, à ~18 km de Saint-Hilaire)",
+                description: "Vers 1270, Géraud de Cardaillac (fils de Bertrand III, † 1299) quitte le château familial et s'installe à Lacapelle-Marival, où il édifie une puissante enceinte et un grand donjon. Ses descendants y jouent un rôle majeur jusqu'à l'érection de la terre en marquisat sous Louis XIV.",
+                source: "Histoire de Lacapelle-Marival & armorial du Quercy"
+            },
+            bioule: {
+                eyebrow: "XIIIe – XVIe siècle · Branche du Bas-Quercy",
+                period: "XIIe — XVIe s.",
+                title: "Branche de Cardaillac-Bioule",
+                location: "Bioule (Tarn-et-Garonne / Bas-Quercy)",
+                description: "Implantée dans la vallée de l'Aveyron entre Quercy et Languedoc, la branche des seigneurs puis barons de Bioule tient un rang militaire et politique de premier plan. Note : les historiens soulignent que la jonction exacte des degrés primitifs entre branches reste partiellement documentée.",
+                source: "Archives du Bas-Quercy & Cabinet d'Hozier"
+            },
+            saintcirq: {
+                eyebrow: "XIIIe – XVIe siècle · Rameaux du Lot & Célé",
+                period: "Moyen Âge — Renaissance",
+                title: "Branches de Saint-Cirq-Lapopie, Thémines & Brengues",
+                location: "Vallées du Lot et du Célé",
+                description: "Plusieurs rameaux s'implantent le long du Lot et du Célé et contractent des alliances avec les plus grandes maisons du Sud-Ouest (dont les Gontaut-Biron au XIVe siècle). Les branches de Saint-Cirq et de Lacapelle reçurent du roi le privilège de brocher les fleurs de lys de France sur leur lion.",
+                source: "Armoriaux du Quercy & fonds de la Dordogne / Lot"
+            },
+            jean: {
+                eyebrow: "XIVe siècle · Grands prélats",
+                period: "1324 — 1390",
+                title: "Bertrand & Jean de Cardaillac",
+                location: "Cahors, Rodez & Toulouse",
+                description: "Au XIVe siècle, la famille donne deux grands prélats : Bertrand de Cardaillac, évêque de Cahors (1324–1367), et Jean de Cardaillac, évêque de Rodez puis nommé archevêque de Toulouse en 1376 et administrateur de patriarchats.",
+                source: "Gallia Christiana & chroniques du Languedoc"
+            }
+        };
+
+        function selectCardaillacNode(nodeId) {
+            const info = CARDAILLAC_TREE_DATA[nodeId];
+            if (!info) return;
+
+            document.querySelectorAll('.cardaillac-node-btn').forEach(btn => {
+                const isSelected = btn.getAttribute('data-node') === nodeId;
+                btn.classList.toggle('border-2', isSelected);
+                btn.classList.toggle('border-bronze-500', isSelected);
+                btn.classList.toggle('ring-2', isSelected);
+                btn.classList.toggle('ring-bronze-500/20', isSelected);
+                btn.classList.toggle('border', !isSelected);
+                btn.classList.toggle('border-stone-200', !isSelected);
+            });
+
+            const panel = document.getElementById('cardaillac-detail-panel');
+            if (!panel) return;
+            panel.innerHTML = `
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                    <span class="text-xs uppercase tracking-wider font-bold text-bronze-600">${info.eyebrow}</span>
+                    <span class="text-xs font-mono bg-stone-100 text-stone-700 px-3 py-1 rounded-full">${info.period}</span>
+                </div>
+                <h5 class="font-serif text-2xl font-bold text-stone-900 mb-2">${info.title}</h5>
+                <p class="text-sm text-stone-700 leading-relaxed mb-3">${info.description}</p>
+                <div class="flex flex-wrap items-center gap-3 text-xs text-stone-500">
+                    <span class="bg-emerald-50 text-emerald-900 border border-emerald-200 px-3 py-1 rounded-full font-medium">📍 ${info.location}</span>
+                    <span>Source : ${info.source}</span>
+                </div>
+            `;
         }
     </script>
 
