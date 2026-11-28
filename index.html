@@ -209,8 +209,11 @@
                                     class="block px-6 py-3 text-xs tracking-widest uppercase hover:bg-bronze-50 hover:text-bronze-600 transition-colors">Débuter
                                     en Généalogie</a></li>
                             <li><a href="#genealogie-exemples" onclick="showSection('genealogie-exemples')"
-                                    class="block px-6 py-3 text-xs tracking-widest uppercase hover:bg-bronze-50 hover:text-bronze-600 transition-colors">Exemples
-                                    d'Arbres</a></li>
+                                    class="block px-6 py-3 text-xs tracking-widest uppercase hover:bg-bronze-50 hover:text-bronze-600 transition-colors">Maison
+                                    de Cardaillac (Lot)</a></li>
+                            <li><a href="#genealogie-rois" onclick="showSection('genealogie-rois')"
+                                    class="block px-6 py-3 text-xs tracking-widest uppercase hover:bg-bronze-50 hover:text-bronze-600 transition-colors">Rois
+                                    de France (987–1848)</a></li>
                         </ul>
                     </li>
                     <li><a href="#association" onclick="showSection('association')" id="nav-association"
@@ -283,8 +286,12 @@
                             Généalogie</a>
                         <a href="#genealogie-exemples"
                             onclick="showSection('genealogie-exemples'); toggleMobileMenu()"
-                            class="block text-lg font-serif italic text-emerald-900/60 hover:text-bronze-600">Exemples
-                            d'Arbres</a>
+                            class="block text-lg font-serif italic text-emerald-900/60 hover:text-bronze-600">Maison de
+                            Cardaillac</a>
+                        <a href="#genealogie-rois"
+                            onclick="showSection('genealogie-rois'); toggleMobileMenu()"
+                            class="block text-lg font-serif italic text-emerald-900/60 hover:text-bronze-600">Rois de
+                            France (987–1848)</a>
                     </div>
                 </div>
                 <a href="#association" onclick="showSection('association'); toggleMobileMenu()"
@@ -4507,43 +4514,34 @@
                     </div>
                 </section>
 
-                <!-- PARTIE 2 : FRESQUE DES ROIS DE FRANCE -->
+                <!-- PARTIE 2 : ACCÈS VERS LA PAGE DÉDIÉE DES ROIS DE FRANCE -->
                 <section id="ex-rois" class="mb-20 scroll-mt-24">
                     <div class="border-b border-stone-200 pb-4 mb-8">
                         <span class="text-bronze-600 uppercase tracking-widest text-xs font-bold">2 · Exemple national de référence</span>
-                        <h3 class="font-serif text-3xl text-emerald-950 font-medium italic mt-1">La Fresque des Rois de France (987–1848)</h3>
+                        <h3 class="font-serif text-3xl text-emerald-950 font-medium italic mt-1">Les Rois de France (987–1848)</h3>
                         <p class="text-sm text-stone-600 mt-2 max-w-3xl">
-                            Pour comprendre d'un seul coup d'œil comment une même famille (les Capétiens) donne naissance à plusieurs branches au fil des siècles, rien n'est plus parlant que l'arbre généalogique des rois de France, avec portraits et dates de règne en français.
+                            Pour comprendre facilement comment une même dynastie (les Capétiens) donne naissance à plusieurs branches au fil des siècles, nous avons créé une <strong>page interactive dédiée</strong> sans image illisible : chaque souverain y est présenté avec ses dates, sa filiation et ses jonctions de branches.
                         </p>
                     </div>
 
-                    <div class="bg-white rounded-2xl border border-stone-200 shadow-sm overflow-hidden mb-8">
-                        <div class="p-4 md:p-5 bg-stone-50 border-b border-stone-200 flex flex-wrap items-center justify-between gap-3">
-                            <div class="text-xs text-stone-600">
-                                <strong class="text-stone-900">Arbre complet de Hugues Capet (987) à Louis-Philippe I<sup>er</sup> (1848)</strong> — Faites défiler l'image ou ouvrez-la en plein écran pour lire tous les noms.
+                    <div class="bg-gradient-to-br from-emerald-950 via-emerald-900 to-stone-900 text-white rounded-2xl p-6 md:p-8 shadow-lg border border-bronze-500/40 mb-6 flex flex-col md:flex-row items-center justify-between gap-6">
+                        <div class="flex items-start gap-4 text-center md:text-left">
+                            <div class="hidden sm:flex w-12 h-12 rounded-xl bg-bronze-500/20 border border-bronze-400/40 text-bronze-400 items-center justify-center text-xl flex-shrink-0">
+                                <i class="fas fa-crown"></i>
                             </div>
-                            <div class="flex flex-wrap gap-2.5">
-                                <button type="button"
-                                    onclick="openLightbox('images/arbre-rois-france-shakko.jpg', 'Arbre généalogique des Rois de France (987–1848) — Auteur : shakko (Sofia Bagdasarova), Wikimedia Commons, CC BY-SA 3.0')"
-                                    class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-emerald-950 hover:bg-emerald-900 text-white text-xs font-bold uppercase tracking-wider transition-colors">
-                                    <i class="fas fa-search-plus"></i>
-                                    <span>Agrandir (plein écran)</span>
-                                </button>
-                                <a href="images/arbre-rois-france-shakko.jpg" target="_blank" rel="noopener noreferrer"
-                                    class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-white hover:bg-bronze-50 text-emerald-950 border border-stone-200 text-xs font-bold uppercase tracking-wider transition-colors">
-                                    <i class="fas fa-external-link-alt text-bronze-600"></i>
-                                    <span>Ouvrir l'image HD</span>
-                                </a>
+                            <div>
+                                <span class="text-bronze-400 uppercase tracking-widest text-[11px] font-bold">Nouvel arbre interactif · 100 % lisible</span>
+                                <h4 class="font-serif text-2xl text-white font-medium italic mt-1 mb-2">De Hugues Capet à Louis-Philippe I<sup>er</sup></h4>
+                                <p class="text-sm text-stone-200/90 leading-relaxed max-w-2xl">
+                                    Explorez les 4 grandes maisons royales (Capétiens directs, Valois, Bourbons et Orléans), filtrez par dynastie et cliquez sur chaque roi pour voir sa fiche détaillée.
+                                </p>
                             </div>
                         </div>
-
-                        <!-- Aperçu scrollable de la grande fresque verticale -->
-                        <div class="max-h-[680px] overflow-y-auto bg-[#faf8f4] p-4 md:p-6 flex justify-center cursor-zoom-in"
-                            onclick="openLightbox('images/arbre-rois-france-shakko.jpg', 'Arbre généalogique des Rois de France (987–1848) — Auteur : shakko (Sofia Bagdasarova), Wikimedia Commons, CC BY-SA 3.0')">
-                            <img src="images/arbre-rois-france-shakko.jpg"
-                                alt="Arbre généalogique illustré des Rois de France de 987 à 1848 (Capétiens, Valois, Bourbons, Orléans)"
-                                class="max-w-full md:max-w-2xl h-auto rounded-xl shadow-md border border-stone-200 bg-white">
-                        </div>
+                        <button type="button" onclick="showSection('genealogie-rois')"
+                            class="flex-shrink-0 inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-bronze-500 hover:bg-bronze-400 text-emerald-950 font-bold text-xs uppercase tracking-widest shadow-md transition-all">
+                            <span>Ouvrir l'arbre des Rois de France</span>
+                            <i class="fas fa-arrow-right"></i>
+                        </button>
                     </div>
 
                     <!-- 4 repères dynastiques -->
@@ -4572,9 +4570,8 @@
 
                     <!-- Crédits et Licences Wikimedia Commons -->
                     <div class="bg-stone-100/80 border border-stone-200 rounded-xl p-4 text-xs text-stone-600 leading-relaxed">
-                        <strong>Crédits &amp; Licences libres (Wikimedia Commons) :</strong>
-                        Blason de la Maison de Cardaillac par <em>ByacC</em> (<a href="https://commons.wikimedia.org/wiki/File:Blason_Famille_de_Cardaillac.svg" target="_blank" rel="noopener noreferrer" class="underline text-emerald-900">File:Blason Famille de Cardaillac.svg</a>, licence <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.fr" target="_blank" rel="noopener noreferrer" class="underline">CC BY-SA 3.0</a>) ·
-                        Arbre généalogique des Rois de France (987–1848) par <em>shakko / Sofia Bagdasarova</em> (<a href="https://commons.wikimedia.org/wiki/File:French_kings_(987-1848)_family_tree_(FR)_by_shakko.jpg" target="_blank" rel="noopener noreferrer" class="underline text-emerald-900">Wikimedia Commons</a>, licence <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.fr" target="_blank" rel="noopener noreferrer" class="underline">CC BY-SA 3.0</a>).
+                        <strong>Crédit &amp; Licence libre (Wikimedia Commons) :</strong>
+                        Blason de la Maison de Cardaillac par <em>ByacC</em> (<a href="https://commons.wikimedia.org/wiki/File:Blason_Famille_de_Cardaillac.svg" target="_blank" rel="noopener noreferrer" class="underline text-emerald-900">File:Blason Famille de Cardaillac.svg</a>, licence <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.fr" target="_blank" rel="noopener noreferrer" class="underline">CC BY-SA 3.0</a>).
                     </div>
                 </section>
 
@@ -4617,17 +4614,476 @@
                         <p class="text-sm text-stone-300 max-w-2xl">Consultez notre guide méthodologique pas à pas ou venez échanger lors de notre prochain atelier gratuit d'initiation à la Salle des fêtes de Saint-Hilaire (jeudi 14 janvier 2027 à 14h00).</p>
                     </div>
                     <div class="flex flex-wrap gap-3 flex-shrink-0">
-                        <button type="button" onclick="showSection('genealogie-initiation')"
+                        <button type="button" onclick="showSection('genealogie-rois')"
                             class="px-5 py-3 bg-bronze-500 hover:bg-bronze-400 text-emerald-950 font-bold text-xs uppercase tracking-widest rounded-xl shadow transition-all">
+                            Arbre des Rois de France
+                        </button>
+                        <button type="button" onclick="showSection('genealogie-initiation')"
+                            class="px-5 py-3 bg-white/10 hover:bg-white/20 text-white border border-white/25 font-semibold text-xs uppercase tracking-widest rounded-xl transition-all">
                             Guide du débutant
                         </button>
                         <button type="button" onclick="showSection('genealogie')"
                             class="px-5 py-3 bg-white/10 hover:bg-white/20 text-white border border-white/25 font-semibold text-xs uppercase tracking-widest rounded-xl transition-all">
                             Familles &amp; Archives
                         </button>
-                        <button type="button" onclick="showSection('blog', 'article-genealogie-janvier-2027')"
+                    </div>
+                </section>
+
+            </main>
+        </div>
+
+        <!-- SECTION: ARBRE INTERACTIF DES ROIS DE FRANCE (987–1848) -->
+        <div id="section-genealogie-rois" class="page-section hidden bg-[#fdfbf7] min-h-screen">
+            <!-- Hero -->
+            <header class="min-h-[54vh] py-16 relative flex items-center justify-center bg-stone-900 overflow-hidden">
+                <img src="images/acte-bapteme-1765.jpg"
+                    class="absolute inset-0 w-full h-full object-cover opacity-35 animate-slow-zoom"
+                    alt="Archives royales et histoire généalogique de France">
+                <div class="absolute inset-0 bg-gradient-to-b from-stone-900/80 via-emerald-950/60 to-[#fdfbf7]"></div>
+
+                <div class="relative z-10 text-center px-4 max-w-4xl mx-auto mt-6">
+                    <div class="mb-5 flex flex-wrap items-center justify-center gap-2.5">
+                        <button type="button" onclick="showSection('genealogie')"
+                            class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/15 hover:bg-white/25 backdrop-blur-md border border-white/25 text-stone-100 text-xs font-semibold tracking-wider uppercase transition-all">
+                            <i class="fas fa-arrow-left"></i>
+                            <span>Familles &amp; Archives</span>
+                        </button>
+                        <button type="button" onclick="showSection('genealogie-exemples')"
+                            class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/15 hover:bg-white/25 backdrop-blur-md border border-white/25 text-stone-100 text-xs font-semibold tracking-wider uppercase transition-all">
+                            <i class="fas fa-shield-alt"></i>
+                            <span>Maison de Cardaillac</span>
+                        </button>
+                        <button type="button" onclick="showSection('genealogie-initiation')"
+                            class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-bronze-500/25 hover:bg-bronze-500/40 backdrop-blur-md border border-bronze-400/50 text-amber-100 text-xs font-semibold tracking-wider uppercase transition-all">
+                            <i class="fas fa-seedling"></i>
+                            <span>Guide du débutant</span>
+                        </button>
+                    </div>
+                    <span class="inline-block text-bronze-400 uppercase tracking-[0.2em] text-xs font-semibold mb-3">Arbre Généalogique Interactif · 987–1848</span>
+                    <h2 class="font-serif text-4xl sm:text-5xl md:text-6xl text-stone-100 mb-5 italic font-medium leading-tight drop-shadow-lg">
+                        Les Rois de France
+                    </h2>
+                    <p class="text-base md:text-xl text-amber-100/95 font-light max-w-2xl mx-auto font-serif italic">
+                        « 860 ans d'histoire et quatre grandes dynasties issues d'un même tronc capétien, présentés de façon claire, lisible et interactive. »
+                    </p>
+                </div>
+            </header>
+
+            <main class="max-w-7xl mx-auto px-6 py-10">
+
+                <!-- Barre de recherche & filtres par dynastie -->
+                <div class="bg-white p-5 md:p-6 rounded-2xl shadow-sm border border-stone-200/90 mb-6">
+                    <div class="relative mb-4">
+                        <i class="fas fa-search absolute left-4 top-1/2 -translate-y-1/2 text-stone-400"></i>
+                        <input type="text" id="kings-search" oninput="filterKingsTree()"
+                            placeholder="Rechercher un roi ou un repère (ex : Saint Louis, François Ier, Henri IV, Louis XIV, Capet...)"
+                            class="w-full pl-11 pr-4 py-3 bg-stone-50 rounded-xl border border-stone-200 text-stone-800 focus:outline-none focus:border-bronze-500 focus:bg-white transition-all text-sm">
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span class="text-xs uppercase tracking-wider text-stone-400 font-semibold mr-1">Dynastie :</span>
+                        <button type="button" onclick="setKingsDynasty(this, 'all')"
+                            class="kings-chip active px-4 py-1.5 rounded-full text-xs font-semibold border border-bronze-500 bg-bronze-500 text-white transition-all">Toutes (987–1848)</button>
+                        <button type="button" onclick="setKingsDynasty(this, 'capetiens')"
+                            class="kings-chip px-4 py-1.5 rounded-full text-xs font-medium border border-stone-200 bg-stone-50 text-stone-700 hover:bg-stone-100 transition-all">Capétiens directs (987–1328)</button>
+                        <button type="button" onclick="setKingsDynasty(this, 'valois')"
+                            class="kings-chip px-4 py-1.5 rounded-full text-xs font-medium border border-stone-200 bg-stone-50 text-stone-700 hover:bg-stone-100 transition-all">Valois (1328–1589)</button>
+                        <button type="button" onclick="setKingsDynasty(this, 'bourbons')"
+                            class="kings-chip px-4 py-1.5 rounded-full text-xs font-medium border border-stone-200 bg-stone-50 text-stone-700 hover:bg-stone-100 transition-all">Bourbons (1589–1830)</button>
+                        <button type="button" onclick="setKingsDynasty(this, 'orleans')"
+                            class="kings-chip px-4 py-1.5 rounded-full text-xs font-medium border border-stone-200 bg-stone-50 text-stone-700 hover:bg-stone-100 transition-all">Orléans (1830–1848)</button>
+                        <span id="kings-count-badge" class="ml-auto text-xs text-stone-500 font-medium">37 fiches affichées</span>
+                    </div>
+                </div>
+
+                <!-- Panneau détail du souverain sélectionné -->
+                <div id="king-detail-panel" class="mb-10 bg-white border border-bronze-500/40 border-l-4 border-l-bronze-500 rounded-2xl p-6 shadow-sm">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                        <span class="text-xs uppercase tracking-wider font-bold text-bronze-600">Maison des Capétiens directs · Fondateur</span>
+                        <span class="text-xs font-mono bg-emerald-950 text-bronze-400 px-3 py-1 rounded-full">Règne : 987 — 996</span>
+                    </div>
+                    <h3 class="font-serif text-2xl md:text-3xl font-bold text-stone-900 mb-2">Hugues Capet <span class="text-base font-normal text-stone-500">(v. 941 — 996)</span></h3>
+                    <p class="text-sm text-stone-700 leading-relaxed mb-3">
+                        Élu et sacré roi des Francs en 987 à Senlis/Noyon, il fonde la dynastie capétienne. En faisant sacrer son fils Robert II de son vivant, il installe la continuité héréditaire de la couronne : tous les rois suivants (Valois, Bourbons et Orléans compris) descendent de lui en ligne masculine.
+                    </p>
+                    <div class="flex flex-wrap items-center gap-3 text-xs text-stone-600">
+                        <span class="bg-emerald-50 text-emerald-900 border border-emerald-200 px-3 py-1 rounded-full font-medium">🧬 Filiation : Fils d'Hugues le Grand</span>
+                        <span class="bg-amber-50 text-amber-900 border border-amber-200 px-3 py-1 rounded-full font-medium">💍 Alliance : Adélaïde d'Aquitaine</span>
+                    </div>
+                </div>
+
+                <!-- ARBRE INTERACTIF EN 4 DYNASTIES -->
+                <div class="space-y-10">
+
+                    <!-- 1. CAPÉTIENS DIRECTS -->
+                    <section class="dynasty-block bg-[#fcf9f2] border border-stone-200 rounded-2xl p-5 md:p-8 shadow-sm" data-dynasty="capetiens">
+                        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-stone-200 pb-4 mb-6">
+                            <div>
+                                <span class="text-xs uppercase tracking-widest font-bold text-bronze-600">Dynastie 1 · Le tronc commun</span>
+                                <h3 class="font-serif text-2xl md:text-3xl font-bold text-emerald-950">Les Capétiens directs (987–1328)</h3>
+                                <p class="text-xs md:text-sm text-stone-600 mt-1">Pendant 341 ans, le trône se transmet de père en fils (puis brièvement entre frères) sur 15 règnes successifs.</p>
+                            </div>
+                            <span class="text-xs font-mono font-bold bg-emerald-950 text-bronze-400 px-3 py-1.5 rounded-full">15 rois</span>
+                        </div>
+
+                        <div class="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3.5">
+                            <button type="button" data-king="hugues_capet" data-dynasty="capetiens" data-search="hugues capet 987 996 fondateur" onclick="selectKingNode('hugues_capet')"
+                                class="king-node-btn text-left bg-white hover:bg-amber-50/40 border-2 border-bronze-500 ring-2 ring-bronze-500/20 rounded-xl p-3.5 shadow-sm transition-all">
+                                <div class="text-[11px] font-mono font-bold text-bronze-600">987 — 996</div>
+                                <div class="font-serif font-bold text-stone-900 text-sm mt-0.5">Hugues Capet</div>
+                                <div class="text-[11px] text-stone-500 mt-1">Fondateur de la dynastie</div>
+                            </button>
+
+                            <button type="button" data-king="robert2" data-dynasty="capetiens" data-search="robert ii pieux 996 1031" onclick="selectKingNode('robert2')"
+                                class="king-node-btn text-left bg-white hover:bg-amber-50/40 border border-stone-200 rounded-xl p-3.5 shadow-sm transition-all">
+                                <div class="text-[11px] font-mono font-bold text-stone-500">996 — 1031</div>
+                                <div class="font-serif font-bold text-stone-900 text-sm mt-0.5">Robert II le Pieux</div>
+                                <div class="text-[11px] text-stone-500 mt-1">Fils de Hugues Capet</div>
+                            </button>
+
+                            <button type="button" data-king="henri1" data-dynasty="capetiens" data-search="henri ier 1 1031 1060" onclick="selectKingNode('henri1')"
+                                class="king-node-btn text-left bg-white hover:bg-amber-50/40 border border-stone-200 rounded-xl p-3.5 shadow-sm transition-all">
+                                <div class="text-[11px] font-mono font-bold text-stone-500">1031 — 1060</div>
+                                <div class="font-serif font-bold text-stone-900 text-sm mt-0.5">Henri I<sup>er</sup></div>
+                                <div class="text-[11px] text-stone-500 mt-1">Fils de Robert II</div>
+                            </button>
+
+                            <button type="button" data-king="philippe1" data-dynasty="capetiens" data-search="philippe ier 1 1060 1108" onclick="selectKingNode('philippe1')"
+                                class="king-node-btn text-left bg-white hover:bg-amber-50/40 border border-stone-200 rounded-xl p-3.5 shadow-sm transition-all">
+                                <div class="text-[11px] font-mono font-bold text-stone-500">1060 — 1108</div>
+                                <div class="font-serif font-bold text-stone-900 text-sm mt-0.5">Philippe I<sup>er</sup></div>
+                                <div class="text-[11px] text-stone-500 mt-1">Fils de Henri I<sup>er</sup></div>
+                            </button>
+
+                            <button type="button" data-king="louis6" data-dynasty="capetiens" data-search="louis vi 6 gros 1108 1137" onclick="selectKingNode('louis6')"
+                                class="king-node-btn text-left bg-white hover:bg-amber-50/40 border border-stone-200 rounded-xl p-3.5 shadow-sm transition-all">
+                                <div class="text-[11px] font-mono font-bold text-stone-500">1108 — 1137</div>
+                                <div class="font-serif font-bold text-stone-900 text-sm mt-0.5">Louis VI le Gros</div>
+                                <div class="text-[11px] text-stone-500 mt-1">Fils de Philippe I<sup>er</sup></div>
+                            </button>
+
+                            <button type="button" data-king="louis7" data-dynasty="capetiens" data-search="louis vii 7 jeune 1137 1180 alienor aquitaine" onclick="selectKingNode('louis7')"
+                                class="king-node-btn text-left bg-white hover:bg-amber-50/40 border border-stone-200 rounded-xl p-3.5 shadow-sm transition-all">
+                                <div class="text-[11px] font-mono font-bold text-stone-500">1137 — 1180</div>
+                                <div class="font-serif font-bold text-stone-900 text-sm mt-0.5">Louis VII le Jeune</div>
+                                <div class="text-[11px] text-stone-500 mt-1">Fils de Louis VI</div>
+                            </button>
+
+                            <button type="button" data-king="philippe2" data-dynasty="capetiens" data-search="philippe ii 2 auguste 1180 1223 bouvines" onclick="selectKingNode('philippe2')"
+                                class="king-node-btn text-left bg-white hover:bg-amber-50/40 border border-stone-200 rounded-xl p-3.5 shadow-sm transition-all">
+                                <div class="text-[11px] font-mono font-bold text-stone-500">1180 — 1223</div>
+                                <div class="font-serif font-bold text-stone-900 text-sm mt-0.5">Philippe II Auguste</div>
+                                <div class="text-[11px] text-stone-500 mt-1">Fils de Louis VII</div>
+                            </button>
+
+                            <button type="button" data-king="louis8" data-dynasty="capetiens" data-search="louis viii 8 lion 1223 1226 blanche castille" onclick="selectKingNode('louis8')"
+                                class="king-node-btn text-left bg-white hover:bg-amber-50/40 border border-stone-200 rounded-xl p-3.5 shadow-sm transition-all">
+                                <div class="text-[11px] font-mono font-bold text-stone-500">1223 — 1226</div>
+                                <div class="font-serif font-bold text-stone-900 text-sm mt-0.5">Louis VIII le Lion</div>
+                                <div class="text-[11px] text-stone-500 mt-1">Fils de Philippe Auguste</div>
+                            </button>
+
+                            <button type="button" data-king="louis9" data-dynasty="capetiens" data-search="louis ix 9 saint louis 1226 1270 bourbons robert clermont" onclick="selectKingNode('louis9')"
+                                class="king-node-btn text-left bg-white hover:bg-amber-50/40 border border-emerald-900/30 rounded-xl p-3.5 shadow-sm transition-all">
+                                <div class="text-[11px] font-mono font-bold text-emerald-900">1226 — 1270</div>
+                                <div class="font-serif font-bold text-stone-900 text-sm mt-0.5">Saint Louis (Louis IX)</div>
+                                <div class="text-[10px] font-semibold text-emerald-900 bg-emerald-50 px-2 py-0.5 rounded-full inline-block mt-1.5">🌿 Ancêtre des Bourbons</div>
+                            </button>
+
+                            <button type="button" data-king="philippe3" data-dynasty="capetiens" data-search="philippe iii 3 hardi 1270 1285" onclick="selectKingNode('philippe3')"
+                                class="king-node-btn text-left bg-white hover:bg-amber-50/40 border border-stone-200 rounded-xl p-3.5 shadow-sm transition-all">
+                                <div class="text-[11px] font-mono font-bold text-stone-500">1270 — 1285</div>
+                                <div class="font-serif font-bold text-stone-900 text-sm mt-0.5">Philippe III le Hardi</div>
+                                <div class="text-[11px] text-stone-500 mt-1">Fils de Saint Louis</div>
+                            </button>
+
+                            <button type="button" data-king="philippe4" data-dynasty="capetiens" data-search="philippe iv 4 bel 1285 1314 valois" onclick="selectKingNode('philippe4')"
+                                class="king-node-btn text-left bg-white hover:bg-amber-50/40 border border-amber-500/40 rounded-xl p-3.5 shadow-sm transition-all">
+                                <div class="text-[11px] font-mono font-bold text-bronze-600">1285 — 1314</div>
+                                <div class="font-serif font-bold text-stone-900 text-sm mt-0.5">Philippe IV le Bel</div>
+                                <div class="text-[10px] font-semibold text-amber-900 bg-amber-50 px-2 py-0.5 rounded-full inline-block mt-1.5">🌿 Frère de Charles de Valois</div>
+                            </button>
+
+                            <button type="button" data-king="louis10" data-dynasty="capetiens" data-search="louis x 10 hutin 1314 1316" onclick="selectKingNode('louis10')"
+                                class="king-node-btn text-left bg-white hover:bg-amber-50/40 border border-stone-200 rounded-xl p-3.5 shadow-sm transition-all">
+                                <div class="text-[11px] font-mono font-bold text-stone-500">1314 — 1316</div>
+                                <div class="font-serif font-bold text-stone-900 text-sm mt-0.5">Louis X le Hutin</div>
+                                <div class="text-[11px] text-stone-500 mt-1">1<sup>er</sup> fils de Philippe IV</div>
+                            </button>
+
+                            <button type="button" data-king="jean1" data-dynasty="capetiens" data-search="jean ier 1 posthume 1316" onclick="selectKingNode('jean1')"
+                                class="king-node-btn text-left bg-white hover:bg-amber-50/40 border border-stone-200 rounded-xl p-3.5 shadow-sm transition-all">
+                                <div class="text-[11px] font-mono font-bold text-stone-500">Nov. 1316 (5 jours)</div>
+                                <div class="font-serif font-bold text-stone-900 text-sm mt-0.5">Jean I<sup>er</sup> le Posthume</div>
+                                <div class="text-[11px] text-stone-500 mt-1">Fils de Louis X</div>
+                            </button>
+
+                            <button type="button" data-king="philippe5" data-dynasty="capetiens" data-search="philippe v 5 long 1316 1322" onclick="selectKingNode('philippe5')"
+                                class="king-node-btn text-left bg-white hover:bg-amber-50/40 border border-stone-200 rounded-xl p-3.5 shadow-sm transition-all">
+                                <div class="text-[11px] font-mono font-bold text-stone-500">1316 — 1322</div>
+                                <div class="font-serif font-bold text-stone-900 text-sm mt-0.5">Philippe V le Long</div>
+                                <div class="text-[11px] text-stone-500 mt-1">2<sup>e</sup> fils de Philippe IV</div>
+                            </button>
+
+                            <button type="button" data-king="charles4" data-dynasty="capetiens" data-search="charles iv 4 bel 1322 1328" onclick="selectKingNode('charles4')"
+                                class="king-node-btn text-left bg-white hover:bg-amber-50/40 border border-stone-200 rounded-xl p-3.5 shadow-sm transition-all">
+                                <div class="text-[11px] font-mono font-bold text-stone-500">1322 — 1328</div>
+                                <div class="font-serif font-bold text-stone-900 text-sm mt-0.5">Charles IV le Bel</div>
+                                <div class="text-[11px] text-stone-500 mt-1">3<sup>e</sup> fils de Philippe IV</div>
+                            </button>
+                        </div>
+                    </section>
+
+                    <!-- JONCTION CAPÉTIENS -> VALOIS -->
+                    <div class="dynasty-connector flex justify-center" data-dynasty="valois">
+                        <div class="bg-amber-50 border border-amber-300 text-amber-950 rounded-xl px-5 py-3 text-xs max-w-2xl text-center shadow-sm">
+                            <strong>🔀 Jonction généalogique (1328) :</strong> Les trois fils de Philippe IV le Bel meurent sans héritier mâle. En vertu de la loi salique, la couronne passe à son neveu <strong>Philippe VI</strong>, fils de <strong>Charles de Valois</strong> (frère cadet de Philippe IV).
+                        </div>
+                    </div>
+
+                    <!-- 2. VALOIS -->
+                    <section class="dynasty-block bg-[#fcf9f2] border border-stone-200 rounded-2xl p-5 md:p-8 shadow-sm" data-dynasty="valois">
+                        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-stone-200 pb-4 mb-6">
+                            <div>
+                                <span class="text-xs uppercase tracking-widest font-bold text-bronze-600">Dynastie 2 · Rameau cadet de Philippe III</span>
+                                <h3 class="font-serif text-2xl md:text-3xl font-bold text-emerald-950">La Maison de Valois (1328–1589)</h3>
+                                <p class="text-xs md:text-sm text-stone-600 mt-1">De la guerre de Cent Ans à la Renaissance : branche directe, puis rameaux d'Orléans et d'Angoulême.</p>
+                            </div>
+                            <span class="text-xs font-mono font-bold bg-emerald-950 text-bronze-400 px-3 py-1.5 rounded-full">13 rois</span>
+                        </div>
+
+                        <!-- Sous-branche Valois directs -->
+                        <div class="text-[11px] uppercase tracking-wider font-bold text-stone-500 mb-3">Valois directs (1328–1498)</div>
+                        <div class="grid sm:grid-cols-2 md:grid-cols-4 lg:grid-cols-7 gap-3 mb-6">
+                            <button type="button" data-king="philippe6" data-dynasty="valois" data-search="philippe vi 6 valois 1328 1350" onclick="selectKingNode('philippe6')"
+                                class="king-node-btn text-left bg-white hover:bg-amber-50/40 border border-stone-200 rounded-xl p-3.5 shadow-sm transition-all">
+                                <div class="text-[11px] font-mono font-bold text-bronze-600">1328 — 1350</div>
+                                <div class="font-serif font-bold text-stone-900 text-sm mt-0.5">Philippe VI</div>
+                                <div class="text-[11px] text-stone-500 mt-1">Fils de Ch. de Valois</div>
+                            </button>
+
+                            <button type="button" data-king="jean2" data-dynasty="valois" data-search="jean ii 2 bon 1350 1364" onclick="selectKingNode('jean2')"
+                                class="king-node-btn text-left bg-white hover:bg-amber-50/40 border border-stone-200 rounded-xl p-3.5 shadow-sm transition-all">
+                                <div class="text-[11px] font-mono font-bold text-stone-500">1350 — 1364</div>
+                                <div class="font-serif font-bold text-stone-900 text-sm mt-0.5">Jean II le Bon</div>
+                                <div class="text-[11px] text-stone-500 mt-1">Fils de Philippe VI</div>
+                            </button>
+
+                            <button type="button" data-king="charles5" data-dynasty="valois" data-search="charles v 5 sage 1364 1380" onclick="selectKingNode('charles5')"
+                                class="king-node-btn text-left bg-white hover:bg-amber-50/40 border border-stone-200 rounded-xl p-3.5 shadow-sm transition-all">
+                                <div class="text-[11px] font-mono font-bold text-stone-500">1364 — 1380</div>
+                                <div class="font-serif font-bold text-stone-900 text-sm mt-0.5">Charles V le Sage</div>
+                                <div class="text-[11px] text-stone-500 mt-1">Fils de Jean II</div>
+                            </button>
+
+                            <button type="button" data-king="charles6" data-dynasty="valois" data-search="charles vi 6 fou 1380 1422" onclick="selectKingNode('charles6')"
+                                class="king-node-btn text-left bg-white hover:bg-amber-50/40 border border-stone-200 rounded-xl p-3.5 shadow-sm transition-all">
+                                <div class="text-[11px] font-mono font-bold text-stone-500">1380 — 1422</div>
+                                <div class="font-serif font-bold text-stone-900 text-sm mt-0.5">Charles VI le Fou</div>
+                                <div class="text-[11px] text-stone-500 mt-1">Fils de Charles V</div>
+                            </button>
+
+                            <button type="button" data-king="charles7" data-dynasty="valois" data-search="charles vii 7 victorieux 1422 1461 jeanne arc" onclick="selectKingNode('charles7')"
+                                class="king-node-btn text-left bg-white hover:bg-amber-50/40 border border-stone-200 rounded-xl p-3.5 shadow-sm transition-all">
+                                <div class="text-[11px] font-mono font-bold text-stone-500">1422 — 1461</div>
+                                <div class="font-serif font-bold text-stone-900 text-sm mt-0.5">Charles VII</div>
+                                <div class="text-[11px] text-stone-500 mt-1">Fils de Charles VI</div>
+                            </button>
+
+                            <button type="button" data-king="louis11" data-dynasty="valois" data-search="louis xi 11 prudent 1461 1483" onclick="selectKingNode('louis11')"
+                                class="king-node-btn text-left bg-white hover:bg-amber-50/40 border border-stone-200 rounded-xl p-3.5 shadow-sm transition-all">
+                                <div class="text-[11px] font-mono font-bold text-stone-500">1461 — 1483</div>
+                                <div class="font-serif font-bold text-stone-900 text-sm mt-0.5">Louis XI le Prudent</div>
+                                <div class="text-[11px] text-stone-500 mt-1">Fils de Charles VII</div>
+                            </button>
+
+                            <button type="button" data-king="charles8" data-dynasty="valois" data-search="charles viii 8 affable 1483 1498 anne bretagne" onclick="selectKingNode('charles8')"
+                                class="king-node-btn text-left bg-white hover:bg-amber-50/40 border border-stone-200 rounded-xl p-3.5 shadow-sm transition-all">
+                                <div class="text-[11px] font-mono font-bold text-stone-500">1483 — 1498</div>
+                                <div class="font-serif font-bold text-stone-900 text-sm mt-0.5">Charles VIII</div>
+                                <div class="text-[11px] text-stone-500 mt-1">Fils de Louis XI</div>
+                            </button>
+                        </div>
+
+                        <!-- Sous-branches Valois-Orléans & Valois-Angoulême -->
+                        <div class="grid md:grid-cols-6 gap-3.5">
+                            <div class="md:col-span-1">
+                                <div class="text-[11px] uppercase tracking-wider font-bold text-bronze-600 mb-2">Valois-Orléans</div>
+                                <button type="button" data-king="louis12" data-dynasty="valois" data-search="louis xii 12 pere peuple 1498 1515 orleans" onclick="selectKingNode('louis12')"
+                                    class="king-node-btn w-full text-left bg-white hover:bg-amber-50/40 border border-stone-200 rounded-xl p-3.5 shadow-sm transition-all">
+                                    <div class="text-[11px] font-mono font-bold text-bronze-600">1498 — 1515</div>
+                                    <div class="font-serif font-bold text-stone-900 text-sm mt-0.5">Louis XII</div>
+                                    <div class="text-[11px] text-stone-500 mt-1">Petit-fils de Louis d'Orléans</div>
+                                </button>
+                            </div>
+
+                            <div class="md:col-span-5">
+                                <div class="text-[11px] uppercase tracking-wider font-bold text-bronze-600 mb-2">Valois-Angoulême (1515–1589)</div>
+                                <div class="grid sm:grid-cols-2 lg:grid-cols-5 gap-3">
+                                    <button type="button" data-king="francois1" data-dynasty="valois" data-search="francois ier 1 angouleme 1515 1547 renaissance" onclick="selectKingNode('francois1')"
+                                        class="king-node-btn text-left bg-white hover:bg-amber-50/40 border border-stone-200 rounded-xl p-3.5 shadow-sm transition-all">
+                                        <div class="text-[11px] font-mono font-bold text-bronze-600">1515 — 1547</div>
+                                        <div class="font-serif font-bold text-stone-900 text-sm mt-0.5">François I<sup>er</sup></div>
+                                        <div class="text-[11px] text-stone-500 mt-1">Cousin &amp; gendre de Louis XII</div>
+                                    </button>
+
+                                    <button type="button" data-king="henri2" data-dynasty="valois" data-search="henri ii 2 1547 1559 catherine medicis" onclick="selectKingNode('henri2')"
+                                        class="king-node-btn text-left bg-white hover:bg-amber-50/40 border border-stone-200 rounded-xl p-3.5 shadow-sm transition-all">
+                                        <div class="text-[11px] font-mono font-bold text-stone-500">1547 — 1559</div>
+                                        <div class="font-serif font-bold text-stone-900 text-sm mt-0.5">Henri II</div>
+                                        <div class="text-[11px] text-stone-500 mt-1">Fils de François I<sup>er</sup></div>
+                                    </button>
+
+                                    <button type="button" data-king="francois2" data-dynasty="valois" data-search="francois ii 2 1559 1560 marie stuart" onclick="selectKingNode('francois2')"
+                                        class="king-node-btn text-left bg-white hover:bg-amber-50/40 border border-stone-200 rounded-xl p-3.5 shadow-sm transition-all">
+                                        <div class="text-[11px] font-mono font-bold text-stone-500">1559 — 1560</div>
+                                        <div class="font-serif font-bold text-stone-900 text-sm mt-0.5">François II</div>
+                                        <div class="text-[11px] text-stone-500 mt-1">1<sup>er</sup> fils de Henri II</div>
+                                    </button>
+
+                                    <button type="button" data-king="charles9" data-dynasty="valois" data-search="charles ix 9 1560 1574" onclick="selectKingNode('charles9')"
+                                        class="king-node-btn text-left bg-white hover:bg-amber-50/40 border border-stone-200 rounded-xl p-3.5 shadow-sm transition-all">
+                                        <div class="text-[11px] font-mono font-bold text-stone-500">1560 — 1574</div>
+                                        <div class="font-serif font-bold text-stone-900 text-sm mt-0.5">Charles IX</div>
+                                        <div class="text-[11px] text-stone-500 mt-1">2<sup>e</sup> fils de Henri II</div>
+                                    </button>
+
+                                    <button type="button" data-king="henri3" data-dynasty="valois" data-search="henri iii 3 1574 1589 marguerite valois" onclick="selectKingNode('henri3')"
+                                        class="king-node-btn text-left bg-white hover:bg-amber-50/40 border border-stone-200 rounded-xl p-3.5 shadow-sm transition-all">
+                                        <div class="text-[11px] font-mono font-bold text-stone-500">1574 — 1589</div>
+                                        <div class="font-serif font-bold text-stone-900 text-sm mt-0.5">Henri III</div>
+                                        <div class="text-[11px] text-stone-500 mt-1">3<sup>e</sup> fils de Henri II</div>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- JONCTION VALOIS -> BOURBONS -->
+                    <div class="dynasty-connector flex justify-center" data-dynasty="bourbons">
+                        <div class="bg-emerald-50 border border-emerald-300 text-emerald-950 rounded-xl px-5 py-3 text-xs max-w-3xl text-center shadow-sm">
+                            <strong>🔀 Le grand saut généalogique (1589) :</strong> Les Valois s'éteignant avec Henri III, il faut remonter <strong>9 générations en arrière</strong> jusqu'à <strong>Saint Louis (1226–1270)</strong> ! C'est son descendant en ligne masculine par Robert de Clermont — <strong>Henri de Bourbon, roi de Navarre</strong> — qui monte sur le trône sous le nom d'<strong>Henri IV</strong>.
+                        </div>
+                    </div>
+
+                    <!-- 3. BOURBONS -->
+                    <section class="dynasty-block bg-[#fcf9f2] border border-stone-200 rounded-2xl p-5 md:p-8 shadow-sm" data-dynasty="bourbons">
+                        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-stone-200 pb-4 mb-6">
+                            <div>
+                                <span class="text-xs uppercase tracking-widest font-bold text-bronze-600">Dynastie 3 · Descendants de Saint Louis</span>
+                                <h3 class="font-serif text-2xl md:text-3xl font-bold text-emerald-950">La Maison de Bourbon (1589–1830)</h3>
+                                <p class="text-xs md:text-sm text-stone-600 mt-1">De Henri IV à la Révolution et à la Restauration, avec les dauphins intermédiaires non régnants.</p>
+                            </div>
+                            <span class="text-xs font-mono font-bold bg-emerald-950 text-bronze-400 px-3 py-1.5 rounded-full">6 rois (+ Louis XVII)</span>
+                        </div>
+
+                        <div class="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3.5">
+                            <button type="button" data-king="henri4" data-dynasty="bourbons" data-search="henri iv 4 bourbon 1589 1610 navarre vert galant" onclick="selectKingNode('henri4')"
+                                class="king-node-btn text-left bg-white hover:bg-amber-50/40 border border-stone-200 rounded-xl p-4 shadow-sm transition-all">
+                                <div class="text-[11px] font-mono font-bold text-bronze-600">1589 — 1610</div>
+                                <div class="font-serif font-bold text-stone-900 text-base mt-0.5">Henri IV le Grand</div>
+                                <div class="text-xs text-stone-500 mt-1">Fils d'Antoine de Bourbon &amp; Jeanne d'Albret</div>
+                            </button>
+
+                            <button type="button" data-king="louis13" data-dynasty="bourbons" data-search="louis xiii 13 juste 1610 1643 richelieu" onclick="selectKingNode('louis13')"
+                                class="king-node-btn text-left bg-white hover:bg-amber-50/40 border border-stone-200 rounded-xl p-4 shadow-sm transition-all">
+                                <div class="text-[11px] font-mono font-bold text-stone-500">1610 — 1643</div>
+                                <div class="font-serif font-bold text-stone-900 text-base mt-0.5">Louis XIII le Juste</div>
+                                <div class="text-xs text-stone-500 mt-1">Fils de Henri IV &amp; Marie de Médicis</div>
+                            </button>
+
+                            <button type="button" data-king="louis14" data-dynasty="bourbons" data-search="louis xiv 14 roi soleil 1643 1715 versailles orleans" onclick="selectKingNode('louis14')"
+                                class="king-node-btn text-left bg-white hover:bg-amber-50/40 border border-amber-500/40 rounded-xl p-4 shadow-sm transition-all">
+                                <div class="text-[11px] font-mono font-bold text-bronze-600">1643 — 1715</div>
+                                <div class="font-serif font-bold text-stone-900 text-base mt-0.5">Louis XIV le Roi-Soleil</div>
+                                <div class="text-[10px] font-semibold text-amber-900 bg-amber-50 px-2 py-0.5 rounded-full inline-block mt-1.5">🌿 Frère de Philippe d'Orléans</div>
+                            </button>
+
+                            <button type="button" data-king="louis15" data-dynasty="bourbons" data-search="louis xv 15 bien aime 1715 1774" onclick="selectKingNode('louis15')"
+                                class="king-node-btn text-left bg-white hover:bg-amber-50/40 border border-stone-200 rounded-xl p-4 shadow-sm transition-all">
+                                <div class="text-[11px] font-mono font-bold text-stone-500">1715 — 1774</div>
+                                <div class="font-serif font-bold text-stone-900 text-base mt-0.5">Louis XV le Bien-Aimé</div>
+                                <div class="text-xs text-stone-500 mt-1">Arrière-petit-fils de Louis XIV</div>
+                            </button>
+
+                            <button type="button" data-king="louis16" data-dynasty="bourbons" data-search="louis xvi 16 1774 1792 revolution marie antoinette" onclick="selectKingNode('louis16')"
+                                class="king-node-btn text-left bg-white hover:bg-amber-50/40 border border-stone-200 rounded-xl p-4 shadow-sm transition-all">
+                                <div class="text-[11px] font-mono font-bold text-stone-500">1774 — 1792</div>
+                                <div class="font-serif font-bold text-stone-900 text-base mt-0.5">Louis XVI</div>
+                                <div class="text-xs text-stone-500 mt-1">Petit-fils de Louis XV</div>
+                            </button>
+
+                            <button type="button" data-king="louis17" data-dynasty="bourbons" data-search="louis xvii 17 temple 1785 1795" onclick="selectKingNode('louis17')"
+                                class="king-node-btn text-left bg-stone-50 hover:bg-amber-50/40 border border-dashed border-stone-300 rounded-xl p-4 shadow-sm transition-all">
+                                <div class="text-[11px] font-mono font-bold text-stone-400">Titulaire 1793–1795</div>
+                                <div class="font-serif font-bold text-stone-800 text-base mt-0.5">Louis XVII</div>
+                                <div class="text-xs text-stone-500 mt-1">Fils de Louis XVI (n'a pas régné)</div>
+                            </button>
+
+                            <button type="button" data-king="louis18" data-dynasty="bourbons" data-search="louis xviii 18 1814 1824 restauration" onclick="selectKingNode('louis18')"
+                                class="king-node-btn text-left bg-white hover:bg-amber-50/40 border border-stone-200 rounded-xl p-4 shadow-sm transition-all">
+                                <div class="text-[11px] font-mono font-bold text-stone-500">1814 — 1824</div>
+                                <div class="font-serif font-bold text-stone-900 text-base mt-0.5">Louis XVIII</div>
+                                <div class="text-xs text-stone-500 mt-1">Frère cadet de Louis XVI</div>
+                            </button>
+
+                            <button type="button" data-king="charles10" data-dynasty="bourbons" data-search="charles x 10 1824 1830" onclick="selectKingNode('charles10')"
+                                class="king-node-btn text-left bg-white hover:bg-amber-50/40 border border-stone-200 rounded-xl p-4 shadow-sm transition-all">
+                                <div class="text-[11px] font-mono font-bold text-stone-500">1824 — 1830</div>
+                                <div class="font-serif font-bold text-stone-900 text-base mt-0.5">Charles X</div>
+                                <div class="text-xs text-stone-500 mt-1">Frère de Louis XVI &amp; Louis XVIII</div>
+                            </button>
+                        </div>
+                    </section>
+
+                    <!-- JONCTION BOURBONS -> ORLÉANS -->
+                    <div class="dynasty-connector flex justify-center" data-dynasty="orleans">
+                        <div class="bg-amber-50 border border-amber-300 text-amber-950 rounded-xl px-5 py-3 text-xs max-w-2xl text-center shadow-sm">
+                            <strong>🔀 Jonction généalogique (1830) :</strong> Après la chute de Charles X, la couronne est confiée à la branche cadette d'Orléans, issue de <strong>Philippe d'Orléans</strong> (frère unique de Louis XIV), arrière-arrière-grand-père de <strong>Louis-Philippe I<sup>er</sup></strong>.
+                        </div>
+                    </div>
+
+                    <!-- 4. ORLÉANS -->
+                    <section class="dynasty-block bg-[#fcf9f2] border border-stone-200 rounded-2xl p-5 md:p-8 shadow-sm" data-dynasty="orleans">
+                        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-stone-200 pb-4 mb-6">
+                            <div>
+                                <span class="text-xs uppercase tracking-widest font-bold text-bronze-600">Dynastie 4 · Branche cadette de Bourbon-Orléans</span>
+                                <h3 class="font-serif text-2xl md:text-3xl font-bold text-emerald-950">La Maison d'Orléans (1830–1848)</h3>
+                                <p class="text-xs md:text-sm text-stone-600 mt-1">Dernier roi ayant régné en France (monarchie de Juillet).</p>
+                            </div>
+                            <span class="text-xs font-mono font-bold bg-emerald-950 text-bronze-400 px-3 py-1.5 rounded-full">1 roi</span>
+                        </div>
+
+                        <div class="max-w-md">
+                            <button type="button" data-king="louis_philippe" data-dynasty="orleans" data-search="louis philippe ier 1 orleans 1830 1848 egalite" onclick="selectKingNode('louis_philippe')"
+                                class="king-node-btn w-full text-left bg-white hover:bg-amber-50/40 border border-stone-200 rounded-xl p-4 shadow-sm transition-all">
+                                <div class="text-[11px] font-mono font-bold text-bronze-600">1830 — 1848</div>
+                                <div class="font-serif font-bold text-stone-900 text-lg mt-0.5">Louis-Philippe I<sup>er</sup></div>
+                                <div class="text-xs text-stone-500 mt-1">Fils de Philippe Égalité · Roi des Français (dernier roi de France)</div>
+                            </button>
+                        </div>
+                    </section>
+
+                </div>
+
+                <!-- FOOTER CALLOUT NAVIGATION -->
+                <section class="mt-14 bg-gradient-to-br from-emerald-950 to-stone-900 text-white p-8 md:p-10 rounded-3xl shadow-xl flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
+                    <div>
+                        <span class="text-bronze-400 uppercase tracking-widest text-xs font-semibold">Continuer l'exploration</span>
+                        <h3 class="font-serif text-2xl md:text-3xl text-white font-medium italic mt-1 mb-2">Du royaume de France au Haut-Quercy</h3>
+                        <p class="text-sm text-stone-300 max-w-2xl">Comparez cet arbre royal avec celui de la Maison de Cardaillac (dans le Lot) ou lancez vos propres recherches grâce au guide pratique du débutant.</p>
+                    </div>
+                    <div class="flex flex-wrap gap-3 flex-shrink-0">
+                        <button type="button" onclick="showSection('genealogie-exemples')"
+                            class="px-5 py-3 bg-bronze-500 hover:bg-bronze-400 text-emerald-950 font-bold text-xs uppercase tracking-widest rounded-xl shadow transition-all">
+                            Maison de Cardaillac (Lot)
+                        </button>
+                        <button type="button" onclick="showSection('genealogie-initiation')"
                             class="px-5 py-3 bg-white/10 hover:bg-white/20 text-white border border-white/25 font-semibold text-xs uppercase tracking-widest rounded-xl transition-all">
-                            Atelier 14 janv. 2027
+                            Guide du débutant
+                        </button>
+                        <button type="button" onclick="showSection('genealogie')"
+                            class="px-5 py-3 bg-white/10 hover:bg-white/20 text-white border border-white/25 font-semibold text-xs uppercase tracking-widest rounded-xl transition-all">
+                            Familles &amp; Archives
                         </button>
                     </div>
                 </section>
@@ -6287,6 +6743,124 @@
                     <span>Source : ${info.source}</span>
                 </div>
             `;
+        }
+
+        const KINGS_TREE_DATA = {
+            hugues_capet: { dynasty: "Maison des Capétiens directs · Fondateur", reign: "987 — 996", name: "Hugues Capet", life: "v. 941 — 996", filiation: "Fils d'Hugues le Grand", marriage: "Adélaïde d'Aquitaine", summary: "Élu et sacré roi des Francs en 987, il fonde la dynastie capétienne. En faisant sacrer son fils Robert II de son vivant, il installe la continuité héréditaire de la couronne." },
+            robert2: { dynasty: "Maison des Capétiens directs", reign: "996 — 1031", name: "Robert II le Pieux", life: "972 — 1031", filiation: "Fils d'Hugues Capet", marriage: "Constance d'Arles", summary: "Associé au trône dès 987 par son père, il consolide l'ancrage capétien autour du domaine royal d'Île-de-France et de l'Orléanais." },
+            henri1: { dynasty: "Maison des Capétiens directs", reign: "1031 — 1060", name: "Henri Ier", life: "1008 — 1060", filiation: "Fils de Robert II le Pieux", marriage: "Anne de Kiev", summary: "Il préserve l'unité du royaume face aux grands féodaux et épouse Anne de Kiev, offrant une alliance prestigieuse aux premiers Capétiens." },
+            philippe1: { dynasty: "Maison des Capétiens directs", reign: "1060 — 1108", name: "Philippe Ier", life: "1052 — 1108", filiation: "Fils d'Henri Ier", marriage: "Berthe de Hollande", summary: "Son long règne de 48 ans permet d'agrandir le domaine royal (Gâtinais, Vexin, Bourges) à l'époque de la Première Croisade." },
+            louis6: { dynasty: "Maison des Capétiens directs", reign: "1108 — 1137", name: "Louis VI le Gros", life: "1081 — 1137", filiation: "Fils de Philippe Ier", marriage: "Adélaïde de Maurienne", summary: "Surnommé le « père des communes », il soumet les seigneurs pillards autour de Paris avec l'aide de l'abbé Suger." },
+            louis7: { dynasty: "Maison des Capétiens directs", reign: "1137 — 1180", name: "Louis VII le Jeune", life: "1120 — 1180", filiation: "Fils de Louis VI le Gros", marriage: "Aliénor d'Aquitaine, puis Adèle de Champagne", summary: "Il conduit la Deuxième Croisade et donne au royaume le futur Philippe Auguste avec sa troisième épouse Adèle de Champagne." },
+            philippe2: { dynasty: "Maison des Capétiens directs", reign: "1180 — 1223", name: "Philippe II Auguste", life: "1165 — 1223", filiation: "Fils de Louis VII le Jeune", marriage: "Isabelle de Hainaut", summary: "Vainqueur à Bouvines (1214), il multiplie par quatre le domaine royal et est le premier à porter le titre de « roi de France »." },
+            louis8: { dynasty: "Maison des Capétiens directs", reign: "1223 — 1226", name: "Louis VIII le Lion", life: "1187 — 1226", filiation: "Fils de Philippe II Auguste", marriage: "Blanche de Castille", summary: "Court mais décisif, son règne marque l'avancée royale dans le Midi et laisse une forte régence à Blanche de Castille." },
+            louis9: { dynasty: "Maison des Capétiens directs · Souche des Bourbons", reign: "1226 — 1270", name: "Saint Louis (Louis IX)", life: "1214 — 1270", filiation: "Fils de Louis VIII le Lion", marriage: "Marguerite de Provence", summary: "Roi canonisé en 1297, célèbre pour sa justice et ses réformes. Son sixième fils, Robert de Clermont, épouse Béatrice de Bourbon : c'est par lui que descendra Henri IV neuf générations plus tard." },
+            philippe3: { dynasty: "Maison des Capétiens directs", reign: "1270 — 1285", name: "Philippe III le Hardi", life: "1245 — 1285", filiation: "Fils aîné survivant de Saint Louis", marriage: "Isabelle d'Aragon", summary: "Il réunit le comté de Toulouse (Languedoc et Quercy) à la Couronne. Son fils cadet Charles reçoit le comté de Valois, origine de la branche des Valois." },
+            philippe4: { dynasty: "Maison des Capétiens directs", reign: "1285 — 1314", name: "Philippe IV le Bel", life: "1268 — 1314", filiation: "Fils de Philippe III le Hardi", marriage: "Jeanne Ire de Navarre", summary: "Roi puissant et centralisateur, né à Fontainebleau (tout comme le futur Saint Louis). Ses trois fils régneront tour à tour sans laisser d'héritier mâle survivant." },
+            louis10: { dynasty: "Maison des Capétiens directs", reign: "1314 — 1316", name: "Louis X le Hutin", life: "1289 — 1316", filiation: "1er fils de Philippe IV le Bel", marriage: "Marguerite de Bourgogne, puis Clémence de Hongrie", summary: "Meurt jeune en laissant un fils posthume qui ne vivra que cinq jours." },
+            jean1: { dynasty: "Maison des Capétiens directs", reign: "15–19 nov. 1316", name: "Jean Ier le Posthume", life: "1316 — 1316", filiation: "Fils posthume de Louis X", marriage: "—", summary: "Né roi après la mort de son père Louis X, il ne vit que cinq jours. Son oncle Philippe V lui succède." },
+            philippe5: { dynasty: "Maison des Capétiens directs", reign: "1316 — 1322", name: "Philippe V le Long", life: "v. 1293 — 1322", filiation: "2e fils de Philippe IV le Bel", marriage: "Jeanne II de Bourgogne", summary: "Il fait adopter le principe d'exclusion des femmes de la succession au trône (future loi salique) avant de mourir sans fils." },
+            charles4: { dynasty: "Maison des Capétiens directs · Dernier Capétien direct", reign: "1322 — 1328", name: "Charles IV le Bel", life: "1294 — 1328", filiation: "3e fils de Philippe IV le Bel", marriage: "Jeanne d'Évreux", summary: "Avec sa mort sans descendance mâle en 1328 s'éteint la branche des Capétiens directs. La couronne passe à son cousin Philippe de Valois." },
+            philippe6: { dynasty: "Maison de Valois · Fondateur de la branche", reign: "1328 — 1350", name: "Philippe VI de Valois", life: "1293 — 1350", filiation: "Fils de Charles de Valois (frère de Philippe IV)", marriage: "Jeanne de Bourgogne", summary: "Neveu de Philippe IV le Bel, il est préféré à Édouard III d'Angleterre, ce qui déclenche la guerre de Cent Ans." },
+            jean2: { dynasty: "Maison de Valois", reign: "1350 — 1364", name: "Jean II le Bon", life: "1319 — 1364", filiation: "Fils de Philippe VI", marriage: "Bonne de Luxembourg", summary: "Fait prisonnier à Poitiers en 1356, il crée le franc pour financer sa rançon." },
+            charles5: { dynasty: "Maison de Valois", reign: "1364 — 1380", name: "Charles V le Sage", life: "1338 — 1380", filiation: "Fils de Jean II le Bon", marriage: "Jeanne de Bourbon", summary: "Souverain cultivé et organisateur, il reconquiert avec Du Guesclin la quasi-totalité des terres cédées aux Anglais." },
+            charles6: { dynasty: "Maison de Valois", reign: "1380 — 1422", name: "Charles VI le Fou", life: "1368 — 1422", filiation: "Fils de Charles V le Sage", marriage: "Isabeau de Bavière", summary: "Frappé de crises de folie dès 1392, son règne est marqué par la rivalité entre Armagnacs et Bourguignons." },
+            charles7: { dynasty: "Maison de Valois", reign: "1422 — 1461", name: "Charles VII le Victorieux", life: "1403 — 1461", filiation: "Fils de Charles VI", marriage: "Marie d'Anjou", summary: "Sacré à Reims grâce à Jeanne d'Arc (1429), il met fin à la guerre de Cent Ans en 1453 et réorganise l'armée et l'impôt." },
+            louis11: { dynasty: "Maison de Valois", reign: "1461 — 1483", name: "Louis XI le Prudent", life: "1423 — 1483", filiation: "Fils de Charles VII", marriage: "Charlotte de Savoie", summary: "Grand diplomate et centralisateur, il agrandit durablement le royaume (Bourgogne, Anjou, Provence)." },
+            charles8: { dynasty: "Maison de Valois · Dernier Valois direct", reign: "1483 — 1498", name: "Charles VIII l'Affable", life: "1470 — 1498", filiation: "Fils de Louis XI", marriage: "Anne de Bretagne", summary: "Lance les guerres d'Italie et prépare le rattachement de la Bretagne. Mort sans enfant survivant, il laisse le trône à son cousin Louis XII." },
+            louis12: { dynasty: "Maison de Valois-Orléans", reign: "1498 — 1515", name: "Louis XII le Père du Peuple", life: "1462 — 1515", filiation: "Petit-fils de Louis d'Orléans (fils de Charles V)", marriage: "Anne de Bretagne (veuve de Charles VIII)", summary: "Unique roi de la branche Valois-Orléans, il épouse sa cousine Anne de Bretagne puis marie sa fille Claude à son cousin François d'Angoulême." },
+            francois1: { dynasty: "Maison de Valois-Angoulême", reign: "1515 — 1547", name: "François Ier", life: "1494 — 1547", filiation: "Cousin et gendre de Louis XII (descendant de Charles V)", marriage: "Claude de France", summary: "Roi emblématique de la Renaissance française (Chambord, Léonard de Vinci) et signataire de l'ordonnance de Villers-Cotterêts (1539), qui rend obligatoires les registres de baptêmes en français !" },
+            henri2: { dynasty: "Maison de Valois-Angoulême", reign: "1547 — 1559", name: "Henri II", life: "1519 — 1559", filiation: "Fils de François Ier", marriage: "Catherine de Médicis", summary: "Reprise de Calais aux Anglais (1558), mort accidentellement lors d'un tournoi. Trois de ses fils régneront successivement." },
+            francois2: { dynasty: "Maison de Valois-Angoulême", reign: "1559 — 1560", name: "François II", life: "1544 — 1560", filiation: "1er fils d'Henri II", marriage: "Marie Stuart", summary: "Roi à 15 ans, meurt prématurément après 17 mois de règne." },
+            charles9: { dynasty: "Maison de Valois-Angoulême", reign: "1560 — 1574", name: "Charles IX", life: "1550 — 1574", filiation: "2e fils d'Henri II", marriage: "Élisabeth d'Autriche", summary: "Règne marqué par le début des guerres de Religion et l'édit de Roussillon fixant le début de l'année au 1er janvier (1564)." },
+            henri3: { dynasty: "Maison de Valois-Angoulême · Dernier Valois", reign: "1574 — 1589", name: "Henri III", life: "1551 — 1589", filiation: "3e fils d'Henri II", marriage: "Louise de Lorraine", summary: "Assassiné en 1589 sans descendance, il désigne son cousin protestant Henri de Navarre (futur Henri IV) comme héritier légitime." },
+            henri4: { dynasty: "Maison de Bourbon · Fondateur de la branche royale", reign: "1589 — 1610", name: "Henri IV le Grand", life: "1553 — 1610", filiation: "Fils d'Antoine de Bourbon & Jeanne d'Albret (descendant direct de Saint Louis)", marriage: "Marguerite de Valois, puis Marie de Médicis", summary: "Restaure la paix religieuse avec l'édit de Nantes (1598) et réconcilie le royaume. Son accession illustre un saut généalogique de 9 générations jusqu'à Saint Louis." },
+            louis13: { dynasty: "Maison de Bourbon", reign: "1610 — 1643", name: "Louis XIII le Juste", life: "1601 — 1643", filiation: "Fils d'Henri IV & Marie de Médicis", marriage: "Anne d'Autriche", summary: "Avec son ministre le cardinal de Richelieu, il renforce l'autorité royale et le prestige de la France en Europe." },
+            louis14: { dynasty: "Maison de Bourbon", reign: "1643 — 1715", name: "Louis XIV le Roi-Soleil", life: "1638 — 1715", filiation: "Fils de Louis XIII & Anne d'Autriche", marriage: "Marie-Thérèse d'Autriche", summary: "Plus long règne de l'histoire de France (72 ans). Il fait bâtir Versailles. Son frère Philippe, duc d'Orléans, est l'ancêtre direct de Louis-Philippe Ier." },
+            louis15: { dynasty: "Maison de Bourbon", reign: "1715 — 1774", name: "Louis XV le Bien-Aimé", life: "1710 — 1774", filiation: "Arrière-petit-fils de Louis XIV (via le Grand Dauphin et le duc de Bourgogne)", marriage: "Marie Leszczynska", summary: "Succède à son arrière-grand-père à l'âge de 5 ans après la disparition de son grand-père et de son père. Sous son règne s'épanouit le siècle des Lumières." },
+            louis16: { dynasty: "Maison de Bourbon", reign: "1774 — 1792", name: "Louis XVI", life: "1754 — 1793", filiation: "Petit-fils de Louis XV (fils du dauphin Louis)", marriage: "Marie-Antoinette d'Autriche", summary: "Dernier roi de l'Ancien Régime avant la proclamation de la République en septembre 1792 — date à laquelle l'état civil communal remplace les registres paroissiaux." },
+            louis17: { dynasty: "Maison de Bourbon · Roi titulaire", reign: "Titulaire 1793–1795", name: "Louis XVII", life: "1785 — 1795", filiation: "Fils de Louis XVI & Marie-Antoinette", marriage: "—", summary: "Reconnu roi de droit par les royalistes à la mort de son père en 1793, mais emprisonné à la tour du Temple où il meurt à 10 ans sans avoir régné." },
+            louis18: { dynasty: "Maison de Bourbon · Restauration", reign: "1814 — 1824", name: "Louis XVIII", life: "1755 — 1824", filiation: "Frère cadet de Louis XVI", marriage: "Marie-Joséphine de Savoie", summary: "Monte sur le trône après la chute de Napoléon Ier, octroie la Charte constitutionnelle de 1814 et meurt sans enfant." },
+            charles10: { dynasty: "Maison de Bourbon · Dernier Bourbon régnant", reign: "1824 — 1830", name: "Charles X", life: "1757 — 1836", filiation: "Frère de Louis XVI et de Louis XVIII", marriage: "Marie-Thérèse de Savoie", summary: "Renversé par la révolution des Trois Glorieuses en juillet 1830." },
+            louis_philippe: { dynasty: "Maison d'Orléans · Monarchie de Juillet", reign: "1830 — 1848", name: "Louis-Philippe Ier", life: "1773 — 1850", filiation: "Fils de Philippe Égalité (descendant de Philippe d'Orléans, frère de Louis XIV)", marriage: "Marie-Amélie de Bourbon-Siciles", summary: "Dernier roi ayant régné en France, sous le titre de « roi des Français », jusqu'à la révolution de février 1848." }
+        };
+
+        let currentKingsDynasty = 'all';
+
+        function selectKingNode(kingId) {
+            const info = KINGS_TREE_DATA[kingId];
+            if (!info) return;
+
+            document.querySelectorAll('.king-node-btn').forEach(btn => {
+                const isSelected = btn.getAttribute('data-king') === kingId;
+                btn.classList.toggle('border-2', isSelected);
+                btn.classList.toggle('border-bronze-500', isSelected);
+                btn.classList.toggle('ring-2', isSelected);
+                btn.classList.toggle('ring-bronze-500/20', isSelected);
+            });
+
+            const panel = document.getElementById('king-detail-panel');
+            if (!panel) return;
+            panel.innerHTML = `
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                    <span class="text-xs uppercase tracking-wider font-bold text-bronze-600">${info.dynasty}</span>
+                    <span class="text-xs font-mono bg-emerald-950 text-bronze-400 px-3 py-1 rounded-full">Règne : ${info.reign}</span>
+                </div>
+                <h3 class="font-serif text-2xl md:text-3xl font-bold text-stone-900 mb-2">${info.name} <span class="text-base font-normal text-stone-500">(${info.life})</span></h3>
+                <p class="text-sm text-stone-700 leading-relaxed mb-3">${info.summary}</p>
+                <div class="flex flex-wrap items-center gap-3 text-xs text-stone-600">
+                    <span class="bg-emerald-50 text-emerald-900 border border-emerald-200 px-3 py-1 rounded-full font-medium">🧬 Filiation : ${info.filiation}</span>
+                    <span class="bg-amber-50 text-amber-900 border border-amber-200 px-3 py-1 rounded-full font-medium">💍 Alliance : ${info.marriage}</span>
+                </div>
+            `;
+
+            const rect = panel.getBoundingClientRect();
+            if (rect.top < 80 || rect.top > window.innerHeight * 0.75) {
+                panel.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+        }
+
+        function setKingsDynasty(btn, dynasty) {
+            document.querySelectorAll('.kings-chip').forEach(c => {
+                c.classList.remove('active', 'bg-bronze-500', 'text-white', 'border-bronze-500', 'font-semibold');
+                c.classList.add('bg-stone-50', 'text-stone-700', 'border-stone-200', 'font-medium');
+            });
+            btn.classList.add('active', 'bg-bronze-500', 'text-white', 'border-bronze-500', 'font-semibold');
+            btn.classList.remove('bg-stone-50', 'text-stone-700', 'border-stone-200', 'font-medium');
+            currentKingsDynasty = dynasty;
+            filterKingsTree();
+        }
+
+        function filterKingsTree() {
+            const query = (document.getElementById('kings-search')?.value || '').toLowerCase().trim();
+            let visibleCount = 0;
+
+            document.querySelectorAll('.dynasty-block').forEach(block => {
+                const blockDynasty = block.getAttribute('data-dynasty');
+                const dynastyAllowed = currentKingsDynasty === 'all' || currentKingsDynasty === blockDynasty;
+                let blockVisibleCards = 0;
+
+                block.querySelectorAll('.king-node-btn').forEach(card => {
+                    const searchMeta = (card.getAttribute('data-search') || '') + ' ' + card.innerText.toLowerCase();
+                    const matches = dynastyAllowed && (!query || searchMeta.includes(query));
+                    card.classList.toggle('hidden', !matches);
+                    if (matches) {
+                        visibleCount++;
+                        blockVisibleCards++;
+                    }
+                });
+
+                block.classList.toggle('hidden', blockVisibleCards === 0);
+            });
+
+            document.querySelectorAll('.dynasty-connector').forEach(conn => {
+                const connDynasty = conn.getAttribute('data-dynasty');
+                const showConn = !query && (currentKingsDynasty === 'all' || currentKingsDynasty === connDynasty);
+                conn.classList.toggle('hidden', !showConn);
+            });
+
+            const badge = document.getElementById('kings-count-badge');
+            if (badge) badge.innerText = `${visibleCount} fiche${visibleCount > 1 ? 's' : ''} affichée${visibleCount > 1 ? 's' : ''}`;
         }
     </script>
 
