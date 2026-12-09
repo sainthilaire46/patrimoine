@@ -586,12 +586,14 @@
     user-select: none;
     will-change: transform;
   }
-  .tree-viewport:not(.is-dragging) .node-card:hover {
-    transform: scale(var(--hover-zoom, 1.45));
-    box-shadow: 0 18px 42px rgba(41, 32, 24, 0.28), 0 0 0 2.5px rgba(154, 118, 72, 0.55);
-    border-color: var(--gold);
-    z-index: 60;
-    opacity: 1 !important;
+  @media (hover: hover) and (pointer: fine) {
+    .tree-viewport:not(.is-dragging) .node-card:hover {
+      transform: scale(var(--hover-zoom, 1.45));
+      box-shadow: 0 18px 42px rgba(41, 32, 24, 0.28), 0 0 0 2.5px rgba(154, 118, 72, 0.55);
+      border-color: var(--gold);
+      z-index: 60;
+      opacity: 1 !important;
+    }
   }
   .node-card.selected {
     box-shadow: 0 0 0 3px rgba(154, 118, 72, 0.4), 0 8px 20px rgba(41, 32, 24, 0.16);
@@ -2244,6 +2246,80 @@ viewport.addEventListener("wheel", e => {
   }
 }, { passive: false });
 
+// Native Touch Pan (1 finger) & Pinch-to-Zoom (2 fingers) for iPad / iPhone / Touch PC
+let t2dMode = null, t2dStartX = 0, t2dStartY = 0, t2dDownX = 0, t2dDownY = 0;
+let t2dPinchDist = 0, t2dPinchScale = 1, t2dPinchMidX = 0, t2dPinchMidY = 0, t2dPinchPanX = 0, t2dPinchPanY = 0;
+
+viewport.addEventListener("touchstart", e => {
+  if (e.target.closest(".expand-btn, .step-up-btn, .sib-chip")) return;
+  if (animFrame) { cancelAnimationFrame(animFrame); animFrame = null; }
+  targetScale = scale;
+  targetPanX = panX;
+  targetPanY = panY;
+  if (e.touches.length === 1) {
+    t2dMode = "pan";
+    dragMoved = false;
+    t2dDownX = e.touches[0].clientX;
+    t2dDownY = e.touches[0].clientY;
+    t2dStartX = t2dDownX - panX;
+    t2dStartY = t2dDownY - panY;
+  } else if (e.touches.length === 2) {
+    e.preventDefault();
+    t2dMode = "pinch";
+    dragMoved = true;
+    const [a, b] = e.touches;
+    t2dPinchDist = Math.hypot(b.clientX - a.clientX, b.clientY - a.clientY) || 1;
+    t2dPinchScale = scale;
+    const rect = viewport.getBoundingClientRect();
+    t2dPinchMidX = (a.clientX + b.clientX) / 2 - rect.left;
+    t2dPinchMidY = (a.clientY + b.clientY) / 2 - rect.top;
+    t2dPinchPanX = panX;
+    t2dPinchPanY = panY;
+  }
+}, { passive: false });
+
+viewport.addEventListener("touchmove", e => {
+  if (t2dMode === "pan" && e.touches.length === 1) {
+    const cx = e.touches[0].clientX;
+    const cy = e.touches[0].clientY;
+    if (Math.hypot(cx - t2dDownX, cy - t2dDownY) > 7) {
+      dragMoved = true;
+      viewport.classList.add("is-dragging");
+    }
+    if (dragMoved) {
+      e.preventDefault();
+      panX = targetPanX = cx - t2dStartX;
+      panY = targetPanY = cy - t2dStartY;
+      applyTransform();
+    }
+  } else if (t2dMode === "pinch" && e.touches.length === 2) {
+    e.preventDefault();
+    const [a, b] = e.touches;
+    const dist = Math.hypot(b.clientX - a.clientX, b.clientY - a.clientY) || 1;
+    const rect = viewport.getBoundingClientRect();
+    const midX = (a.clientX + b.clientX) / 2 - rect.left;
+    const midY = (a.clientY + b.clientY) / 2 - rect.top;
+    const next = Math.min(MAX_SCALE, Math.max(MIN_SCALE, t2dPinchScale * (dist / t2dPinchDist)));
+    const ratio = next / t2dPinchScale;
+    scale = targetScale = next;
+    panX = targetPanX = midX - (t2dPinchMidX - t2dPinchPanX) * ratio;
+    panY = targetPanY = midY - (t2dPinchMidY - t2dPinchPanY) * ratio;
+    applyTransform();
+  }
+}, { passive: false });
+
+viewport.addEventListener("touchend", e => {
+  if (e.touches.length === 0) {
+    t2dMode = null;
+    viewport.classList.remove("is-dragging");
+    setTimeout(() => { dragMoved = false; }, 40);
+  } else if (e.touches.length === 1) {
+    t2dMode = "pan";
+    t2dStartX = e.touches[0].clientX - panX;
+    t2dStartY = e.touches[0].clientY - panY;
+  }
+});
+
 function zoomCenter(factor) {
   const rect = viewport.getBoundingClientRect();
   zoomAt(factor, rect.left + rect.width / 2, rect.top + rect.height / 2);
@@ -3205,6 +3281,64 @@ stage3dWrap.addEventListener("wheel", e => {
   dy = Math.max(-60, Math.min(60, dy));
   cam3d.targetDist = Math.max(360, Math.min(2000, cam3d.targetDist * Math.exp(dy * 0.0022)));
 }, { passive: false });
+
+// Native Touch Orbit (1 finger), Pinch Zoom (2 fingers) & Tap for 3D View on iPad / iPhone
+let t3dMode = null, t3dX = 0, t3dY = 0, t3dDownX = 0, t3dDownY = 0, t3dMoved = false;
+let t3dPinchDist = 0, t3dPinchStartDist = 1220;
+
+stage3dWrap.addEventListener("touchstart", e => {
+  autoRotate3d = false;
+  document.getElementById("cam3dAuto").textContent = "▶ Rotation";
+  if (e.touches.length === 1) {
+    t3dMode = "orbit";
+    t3dMoved = false;
+    t3dX = t3dDownX = e.touches[0].clientX;
+    t3dY = t3dDownY = e.touches[0].clientY;
+  } else if (e.touches.length === 2) {
+    e.preventDefault();
+    t3dMode = "pinch";
+    t3dMoved = true;
+    const [a, b] = e.touches;
+    t3dPinchDist = Math.hypot(b.clientX - a.clientX, b.clientY - a.clientY) || 1;
+    t3dPinchStartDist = cam3d.targetDist;
+  }
+}, { passive: false });
+
+stage3dWrap.addEventListener("touchmove", e => {
+  if (t3dMode === "orbit" && e.touches.length === 1) {
+    e.preventDefault();
+    const cx = e.touches[0].clientX;
+    const cy = e.touches[0].clientY;
+    const dx = cx - t3dX;
+    const dy = cy - t3dY;
+    if (Math.hypot(cx - t3dDownX, cy - t3dDownY) > 7) t3dMoved = true;
+    t3dX = cx;
+    t3dY = cy;
+    cam3d.targetYaw += dx * 0.0065;
+    cam3d.targetPitch = Math.max(-0.25, Math.min(1.42, cam3d.targetPitch + dy * 0.0055));
+  } else if (t3dMode === "pinch" && e.touches.length === 2) {
+    e.preventDefault();
+    const [a, b] = e.touches;
+    const dist = Math.hypot(b.clientX - a.clientX, b.clientY - a.clientY) || 1;
+    cam3d.targetDist = Math.max(360, Math.min(2000, t3dPinchStartDist * (t3dPinchDist / dist)));
+  }
+}, { passive: false });
+
+stage3dWrap.addEventListener("touchend", e => {
+  if (e.touches.length === 0) {
+    if (!t3dMoved && activeViewName === "tree3d") {
+      const hit = hitTest3D(t3dDownX, t3dDownY);
+      if (hit) {
+        cam3d.targetLookX = hit.x * 0.65;
+        cam3d.targetLookY = hit.y;
+        cam3d.targetLookZ = hit.z * 0.65;
+        cam3d.targetDist = Math.min(cam3d.targetDist, 760);
+        openDrawer(hit.sosa);
+      }
+    }
+    t3dMode = null;
+  }
+});
 
 function set3DOverviewCamera() {
   if (mode3d === "oak") {
