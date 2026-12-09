@@ -1319,7 +1319,7 @@
     <h1>Carnet d'Archives Familial</h1>
     <p>Espace privé réservé à la famille. Saisissez le mot de passe pour déchiffrer et consulter l'arbre généalogique interactif.</p>
     <form id="authForm" class="auth-form">
-      <input id="authPassword" class="auth-input" type="password" placeholder="Mot de passe" autocomplete="current-password" required autofocus>
+      <input id="authPassword" class="auth-input" type="password" placeholder="Mot de passe" autocomplete="current-password" autocapitalize="none" autocorrect="off" spellcheck="false" required autofocus>
       <button type="submit" class="auth-btn">Ouvrir le carnet d'archives</button>
       <div id="authErr" class="auth-err"></div>
     </form>
@@ -1525,8 +1525,86 @@
   <div id="lightboxCap" class="lightbox-cap"></div>
 </div>
 
-<script src="data/tree_data.js?v=5"></script>
+<script src="data/tree_data.enc.js?v=2"></script>
 <script>
+async function decryptArbreBundle(password) {
+  const enc = window.ARBRE_ENCRYPTED;
+  if (!enc) throw new Error("Données chiffrées introuvables");
+  const fromB64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+  const tryPwd = async (p) => {
+    const keyMat = await crypto.subtle.importKey(
+      "raw",
+      new TextEncoder().encode(p),
+      "PBKDF2",
+      false,
+      ["deriveKey"]
+    );
+    const aesKey = await crypto.subtle.deriveKey(
+      { name: "PBKDF2", salt: fromB64(enc.salt), iterations: enc.iter, hash: "SHA-256" },
+      keyMat,
+      { name: "AES-GCM", length: 256 },
+      false,
+      ["decrypt"]
+    );
+    const plainBuf = await crypto.subtle.decrypt(
+      { name: "AES-GCM", iv: fromB64(enc.iv) },
+      aesKey,
+      fromB64(enc.ct)
+    );
+    return JSON.parse(new TextDecoder().decode(plainBuf));
+  };
+  const clean = password.trim();
+  const candidates = [clean, clean.toLowerCase()];
+  if (!clean.endsWith("!")) candidates.push(clean.toLowerCase() + "!");
+  for (const cand of [...new Set(candidates)]) {
+    try { return await tryPwd(cand); } catch {}
+  }
+  throw new Error("Mot de passe incorrect");
+}
+
+function bootWithBundle(bundle) {
+  window.ARBRE_DATA = bundle.data;
+  window.ARBRE_RELATIVES = bundle.relatives;
+  window.ARBRE_GALLERY = bundle.gallery;
+  document.body.classList.remove("locked");
+  initArbreApp();
+}
+
+document.getElementById("authForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  const pwd = document.getElementById("authPassword").value;
+  const errEl = document.getElementById("authErr");
+  errEl.textContent = "Déchiffrement en cours…";
+  try {
+    const bundle = await decryptArbreBundle(pwd);
+    sessionStorage.setItem("arbre_pwd_ok", pwd);
+    errEl.textContent = "";
+    bootWithBundle(bundle);
+  } catch (err) {
+    errEl.textContent = "Mot de passe incorrect.";
+    document.getElementById("authPassword").select();
+  }
+});
+
+document.getElementById("lockNowBtn").addEventListener("click", () => {
+  sessionStorage.removeItem("arbre_pwd_ok");
+  location.reload();
+});
+
+// Auto-unlock within the same browser tab session
+(async () => {
+  const saved = sessionStorage.getItem("arbre_pwd_ok");
+  if (saved) {
+    try {
+      const bundle = await decryptArbreBundle(saved);
+      bootWithBundle(bundle);
+    } catch {
+      sessionStorage.removeItem("arbre_pwd_ok");
+    }
+  }
+})();
+
+function initArbreApp() {
 const DATA = window.ARBRE_DATA || [];
 const RELATIVES = window.ARBRE_RELATIVES || [];
 const BY_SOSA = new Map(DATA.map(p => [p.sosa, p]));
