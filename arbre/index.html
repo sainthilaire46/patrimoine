@@ -1,0 +1,3268 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Carnet d'Archives — Généalogie de Marie Guillemant</title>
+<style>
+  :root {
+    --parchment: #F5EFE2;
+    --paper: #FCF9F2;
+    --paper-soft: #F1E9D8;
+    --ink: #292018;
+    --ink-soft: #5E4E3D;
+    --ink-muted: #887660;
+    --gold: #9A7648;
+    --border: #D9CCB4;
+    --border-strong: #BFA986;
+
+    --c-root: #7A542E;
+    --c-pdc: #8E3B2E;
+    --c-lot: #375E45;
+    --c-cm: #2C5574;
+
+    --shadow: 0 10px 30px rgba(41, 32, 24, 0.08);
+    --radius: 10px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--parchment);
+    background-image:
+      radial-gradient(circle at 20% 0%, rgba(154, 118, 72, 0.08), transparent 45%),
+      radial-gradient(circle at 85% 100%, rgba(55, 94, 69, 0.06), transparent 45%);
+    color: var(--ink);
+    font-family: "Georgia", "Times New Roman", serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* HEADER */
+  header {
+    background: var(--paper);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    box-shadow: 0 2px 14px rgba(41, 32, 24, 0.05);
+  }
+  .header-inner {
+    max-width: 1480px;
+    margin: 0 auto;
+    padding: 8px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .seal {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 2px solid var(--gold);
+    background: linear-gradient(135deg, #FBF6EA, #E8DAC0);
+    display: grid;
+    place-items: center;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--c-root);
+    box-shadow: inset 0 0 0 3px var(--paper);
+    flex-shrink: 0;
+  }
+  .brand-title {
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+    color: var(--ink);
+  }
+  .brand-sub {
+    font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+    font-size: 12px;
+    color: var(--ink-muted);
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    margin-top: 2px;
+  }
+
+  nav.tabs {
+    display: flex;
+    gap: 6px;
+    background: var(--paper-soft);
+    padding: 4px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+  }
+  nav.tabs button {
+    border: none;
+    background: transparent;
+    padding: 8px 16px;
+    border-radius: 999px;
+    font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--ink-soft);
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+  nav.tabs button:hover {
+    color: var(--ink);
+  }
+  nav.tabs button.active {
+    background: var(--paper);
+    color: var(--ink);
+    box-shadow: 0 2px 6px rgba(41, 32, 24, 0.1);
+  }
+
+  .search-wrap {
+    position: relative;
+    min-width: 240px;
+  }
+  .search-wrap input {
+    width: 100%;
+    padding: 8px 14px 8px 34px;
+    border-radius: 999px;
+    border: 1px solid var(--border-strong);
+    background: #FFFDF8;
+    font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+    font-size: 13.5px;
+    color: var(--ink);
+    outline: none;
+  }
+  .search-wrap input:focus {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px rgba(154, 118, 72, 0.15);
+  }
+  .search-icon {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--ink-muted);
+    font-size: 13px;
+    pointer-events: none;
+  }
+  .search-results {
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 0;
+    right: 0;
+    background: var(--paper);
+    border: 1px solid var(--border-strong);
+    border-radius: 10px;
+    box-shadow: var(--shadow);
+    max-height: 320px;
+    overflow-y: auto;
+    display: none;
+    z-index: 60;
+  }
+  .search-results.open { display: block; }
+  .search-item {
+    padding: 9px 14px;
+    border-bottom: 1px solid var(--paper-soft);
+    cursor: pointer;
+    font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+  }
+  .search-item:hover { background: var(--paper-soft); }
+  .search-item .si-name { font-size: 13.5px; font-weight: 600; color: var(--ink); }
+  .search-item .si-meta { font-size: 11.5px; color: var(--ink-muted); margin-top: 2px; }
+
+  /* HERO BANNER */
+  .hero {
+    max-width: 1440px;
+    margin: 12px auto 0;
+    padding: 0 24px;
+  }
+  .hero-card {
+    background: var(--paper);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 13px 22px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    box-shadow: var(--shadow);
+  }
+  .hero-left h1 {
+    font-size: 20px;
+    color: var(--ink);
+    margin-bottom: 2px;
+  }
+  .hero-left p {
+    font-size: 13.5px;
+    color: var(--ink-soft);
+    font-style: italic;
+  }
+  .hero-stats {
+    display: flex;
+    gap: 22px;
+    flex-wrap: wrap;
+  }
+  .stat {
+    text-align: center;
+    padding: 6px 14px;
+    background: var(--paper-soft);
+    border-radius: 8px;
+    border: 1px solid var(--border);
+  }
+  .stat-val {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--c-root);
+  }
+  .stat-lbl {
+    font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.7px;
+    color: var(--ink-muted);
+  }
+
+  /* MAIN CONTAINER */
+  main {
+    max-width: 1480px;
+    margin: 10px auto 20px;
+    padding: 0 16px;
+  }
+  .view { display: none; }
+  .view.active { display: block; }
+
+  /* CONTROLS BAR */
+  .controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 8px;
+    padding: 7px 12px;
+    background: var(--paper);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+    font-size: 12.5px;
+  }
+  .filter-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .pill {
+    border: 1px solid var(--border-strong);
+    background: #FFFDF8;
+    color: var(--ink-soft);
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.15s;
+  }
+  .pill:hover { background: var(--paper-soft); }
+  .pill.active {
+    background: var(--ink);
+    color: var(--paper);
+    border-color: var(--ink);
+  }
+  .dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    display: inline-block;
+  }
+  .dot-pdc { background: var(--c-pdc); }
+  .dot-lot { background: var(--c-lot); }
+  .dot-cm { background: var(--c-cm); }
+
+  .zoom-controls {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .zoom-controls button, .zoom-controls select {
+    border: 1px solid var(--border-strong);
+    background: #FFFDF8;
+    color: var(--ink);
+    padding: 5px 10px;
+    border-radius: 6px;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .zoom-controls button:hover { background: var(--paper-soft); }
+  .zoom-slider {
+    width: 82px;
+    accent-color: var(--c-root);
+    cursor: pointer;
+  }
+  .zoom-pct {
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--ink-muted);
+    min-width: 36px;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* TREE CANVAS */
+  .tree-viewport {
+    position: relative;
+    height: calc(100vh - 150px);
+    min-height: 580px;
+    background: var(--paper);
+    background-image:
+      linear-gradient(rgba(154, 118, 72, 0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(154, 118, 72, 0.05) 1px, transparent 1px);
+    background-size: 32px 32px;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius);
+    overflow: hidden;
+    cursor: grab;
+    box-shadow: inset 0 0 36px rgba(130, 102, 62, 0.08);
+    touch-action: none;
+  }
+  .tree-viewport:active { cursor: grabbing; }
+  .gen-bar {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 36px;
+    background: linear-gradient(180deg, rgba(252, 249, 242, 0.96) 70%, rgba(252, 249, 242, 0));
+    z-index: 20;
+    pointer-events: none;
+    overflow: hidden;
+  }
+  .gen-bar.vertical {
+    right: auto;
+    bottom: 0;
+    height: auto;
+    width: 150px;
+    background: none;
+  }
+  .gen-bar-inner {
+    position: absolute;
+    top: 0;
+    left: 0;
+    transform-origin: 0 0;
+  }
+  .gen-bar.vertical .gen-header {
+    white-space: nowrap;
+  }
+  .tree-viewport.is-vertical .node-card {
+    width: 216px;
+  }
+  .tree-viewport.is-down .expand-btn {
+    right: auto;
+    top: auto;
+    left: 50%;
+    bottom: -14px;
+    transform: translateX(-50%);
+  }
+  .tree-viewport.is-down .expand-btn:hover {
+    transform: translateX(-50%) scale(1.08);
+  }
+  .tree-viewport.is-up .expand-btn {
+    right: auto;
+    bottom: auto;
+    left: 50%;
+    top: -15px;
+    transform: translateX(-50%);
+  }
+  .tree-viewport.is-up .expand-btn:hover {
+    transform: translateX(-50%) scale(1.08);
+  }
+  .tree-viewport.is-up .step-up-btn {
+    top: auto;
+    bottom: -32px;
+  }
+  .nav-hint {
+    position: absolute;
+    bottom: 10px;
+    left: 12px;
+    z-index: 20;
+    font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+    font-size: 11px;
+    color: var(--ink-muted);
+    background: rgba(252, 249, 242, 0.92);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 4px 12px;
+    pointer-events: none;
+    box-shadow: 0 2px 8px rgba(41, 32, 24, 0.06);
+  }
+  .expand-btn {
+    position: absolute;
+    right: -13px;
+    top: 50%;
+    transform: translateY(-50%);
+    height: 24px;
+    min-width: 24px;
+    padding: 0 7px;
+    border-radius: 999px;
+    border: 1.5px solid var(--gold);
+    background: #FFFDF8;
+    color: var(--c-root);
+    font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    white-space: nowrap;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(41, 32, 24, 0.16);
+    z-index: 15;
+    transition: transform 0.15s ease, background 0.15s ease, color 0.15s ease;
+  }
+  .expand-btn:hover {
+    background: var(--c-root);
+    color: #FFFDF8;
+    border-color: var(--c-root);
+    transform: translateY(-50%) scale(1.08);
+  }
+  .expand-btn.is-open {
+    width: 22px;
+    min-width: 22px;
+    padding: 0;
+    background: var(--paper-soft);
+    border-color: var(--border-strong);
+    color: var(--ink-soft);
+    font-size: 13px;
+  }
+  .expand-btn.is-open:hover {
+    background: var(--ink-soft);
+    color: #FFFDF8;
+    border-color: var(--ink-soft);
+  }
+  .step-up-btn {
+    position: absolute;
+    left: 50%;
+    top: -32px;
+    transform: translateX(-50%);
+    height: 24px;
+    padding: 0 10px;
+    border-radius: 999px;
+    border: 1.5px solid var(--gold);
+    background: #FBF4E4;
+    color: var(--c-root);
+    font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(41, 32, 24, 0.14);
+    z-index: 16;
+  }
+  .step-up-btn:hover {
+    background: var(--c-root);
+    color: #FFFDF8;
+  }
+  .tree-breadcrumb {
+    display: none;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+    padding: 8px 14px;
+    background: #FBF6EA;
+    border: 1px solid var(--gold);
+    border-radius: 8px;
+    font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+    font-size: 12.5px;
+    color: var(--ink-soft);
+  }
+  .tree-breadcrumb.show { display: flex; }
+  .bc-trail {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .bc-item {
+    background: none;
+    border: none;
+    color: var(--c-root);
+    font-weight: 600;
+    cursor: pointer;
+    padding: 2px 6px;
+    border-radius: 5px;
+    font-size: 12.5px;
+  }
+  .bc-item:hover { background: var(--paper-soft); text-decoration: underline; }
+  .bc-current {
+    font-weight: 700;
+    color: var(--ink);
+    padding: 2px 8px;
+    background: var(--paper);
+    border: 1px solid var(--border-strong);
+    border-radius: 999px;
+  }
+  .bc-back {
+    border: 1px solid var(--gold);
+    background: #FFFDF8;
+    color: var(--c-root);
+    font-weight: 700;
+    font-size: 12px;
+    padding: 4px 10px;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+  .bc-back:hover { background: var(--c-root); color: #FFFDF8; }
+  .drawer-root-btn {
+    width: 100%;
+    margin: 0 0 14px;
+    padding: 10px 14px;
+    border-radius: 8px;
+    border: 1.5px solid var(--gold);
+    background: linear-gradient(135deg, #FBF5E6, #F1E4C8);
+    color: var(--c-root);
+    font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .drawer-root-btn:hover {
+    background: var(--c-root);
+    color: #FFFDF8;
+  }
+  .tree-stage {
+    position: absolute;
+    top: 0;
+    left: 0;
+    transform-origin: 0 0;
+  }
+  .tree-svg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+  }
+  .gen-header {
+    position: absolute;
+    top: 12px;
+    font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    background: rgba(252, 249, 242, 0.9);
+    padding: 4px 10px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+  }
+
+  .node-card {
+    position: absolute;
+    width: 248px;
+    background: #FFFDF8;
+    border: 1.5px solid var(--border-strong);
+    border-left-width: 6px;
+    border-radius: 9px;
+    padding: 10px 12px 12px;
+    cursor: pointer;
+    box-shadow: 0 3px 10px rgba(41, 32, 24, 0.08);
+    transform-origin: center center;
+    transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, border-color 0.2s ease, opacity 0.2s ease;
+    user-select: none;
+    will-change: transform;
+  }
+  .tree-viewport:not(.is-dragging) .node-card:hover {
+    transform: scale(var(--hover-zoom, 1.45));
+    box-shadow: 0 18px 42px rgba(41, 32, 24, 0.28), 0 0 0 2.5px rgba(154, 118, 72, 0.55);
+    border-color: var(--gold);
+    z-index: 60;
+    opacity: 1 !important;
+  }
+  .node-card.selected {
+    box-shadow: 0 0 0 3px rgba(154, 118, 72, 0.4), 0 8px 20px rgba(41, 32, 24, 0.16);
+    z-index: 12;
+  }
+  .node-card.dimmed { opacity: 0.22; }
+  .node-card.branch-root { border-left-color: var(--c-root); background: linear-gradient(135deg, #FFFDF7, #F7EFE0); }
+  .node-card.branch-pas_de_calais { border-left-color: var(--c-pdc); }
+  .node-card.branch-lot_cantal { border-left-color: var(--c-lot); }
+  .node-card.branch-charente_maritime { border-left-color: var(--c-cm); }
+
+  .node-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    margin-bottom: 3px;
+  }
+  .sosa-tag {
+    font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--ink-muted);
+    letter-spacing: 0.4px;
+  }
+  .badges {
+    display: flex;
+    gap: 4px;
+  }
+  .badge {
+    font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+    font-size: 10.5px;
+    font-weight: 700;
+    padding: 1.5px 7px;
+    border-radius: 999px;
+  }
+  .badge-act { background: #EFE3CE; color: #6E4F26; }
+  .badge-story { background: #E3EDE6; color: #2D523B; }
+  .badge-imp { background: #F4DFDC; color: #8A2E22; }
+
+  .node-name {
+    font-size: 17px;
+    font-weight: 700;
+    color: #1D150E;
+    line-height: 1.2;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .node-dates {
+    font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: #4A3C2E;
+    margin-top: 4px;
+  }
+  .node-place {
+    font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+    font-size: 12.5px;
+    color: var(--ink-soft);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    margin-top: 2px;
+  }
+  .sibling-strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-top: 6px;
+    padding-top: 5px;
+    border-top: 1px dashed var(--border);
+  }
+  .sib-chip {
+    font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--ink-soft);
+    background: var(--paper-soft);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 1.5px 7px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .sib-chip:hover {
+    background: var(--c-root);
+    color: #FFFDF8;
+    border-color: var(--c-root);
+  }
+  .node-card.is-sibling {
+    border-style: dashed;
+    background: linear-gradient(135deg, #FFFDF8, #F4ECDD);
+  }
+
+  /* 3D AMPHITHEATER VIEW */
+  .stage3d-wrap {
+    position: relative;
+    height: calc(100vh - 150px);
+    min-height: 580px;
+    border-radius: var(--radius);
+    overflow: hidden;
+    border: 1.5px solid var(--border-strong);
+    background: radial-gradient(ellipse at 50% 62%, #2E2217 0%, #1B140E 58%, #110C08 100%);
+    box-shadow: 0 14px 36px rgba(41, 32, 24, 0.24), inset 0 0 80px rgba(0, 0, 0, 0.55);
+    cursor: grab;
+    user-select: none;
+    touch-action: none;
+  }
+  .stage3d-wrap:active { cursor: grabbing; }
+  #canvas3d {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+  .hud3d-tooltip {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    max-width: 300px;
+    background: rgba(252, 249, 242, 0.96);
+    border: 1px solid var(--gold);
+    border-left: 5px solid var(--c-root);
+    border-radius: 10px;
+    padding: 11px 14px;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+    pointer-events: none;
+    opacity: 0;
+    transform: translateY(-6px);
+    transition: opacity 0.18s ease, transform 0.18s ease;
+    z-index: 15;
+  }
+  .hud3d-tooltip.show {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .hud3d-tooltip .tt-sosa {
+    font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+    font-size: 10.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.7px;
+    color: var(--ink-muted);
+  }
+  .hud3d-tooltip .tt-name {
+    font-size: 15.5px;
+    font-weight: 700;
+    color: var(--ink);
+    margin: 2px 0;
+  }
+  .hud3d-tooltip .tt-meta {
+    font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+    font-size: 12px;
+    color: var(--ink-soft);
+    line-height: 1.45;
+  }
+  .hud3d-legend {
+    position: absolute;
+    top: 16px;
+    left: 16px;
+    background: rgba(24, 18, 12, 0.72);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(212, 165, 89, 0.3);
+    border-radius: 10px;
+    padding: 10px 14px;
+    color: #EFE5D3;
+    font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+    font-size: 11.5px;
+    pointer-events: none;
+    z-index: 10;
+  }
+  .hud3d-legend h4 {
+    font-family: "Georgia", serif;
+    font-size: 13px;
+    color: #E5C180;
+    margin-bottom: 6px;
+    letter-spacing: 0.3px;
+  }
+  .hud3d-legend .leg-row {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    margin: 3px 0;
+    color: rgba(245, 239, 226, 0.86);
+  }
+  .hud3d-hint {
+    position: absolute;
+    bottom: 12px;
+    left: 16px;
+    background: rgba(24, 18, 12, 0.76);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(212, 165, 89, 0.28);
+    border-radius: 999px;
+    padding: 5px 14px;
+    color: rgba(245, 239, 226, 0.85);
+    font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+    font-size: 11.5px;
+    pointer-events: none;
+    z-index: 10;
+  }
+  .pill-3d.active, .pill-3d-mode.active {
+    background: var(--c-root);
+    color: #FFFDF8;
+    border-color: var(--c-root);
+  }
+
+  /* MAP VIEW */
+  .map-layout {
+    display: grid;
+    grid-template-columns: 1.45fr 1fr;
+    gap: 20px;
+  }
+  @media (max-width: 960px) { .map-layout { grid-template-columns: 1fr; } }
+  .map-card {
+    background: var(--paper);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius);
+    padding: 20px;
+    box-shadow: var(--shadow);
+  }
+  .map-card h2 {
+    font-size: 20px;
+    margin-bottom: 6px;
+  }
+  .map-card .lead {
+    font-size: 13.5px;
+    color: var(--ink-soft);
+    font-style: italic;
+    margin-bottom: 16px;
+  }
+  .france-map-wrap {
+    position: relative;
+    background: #F1E9D7;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  .france-map-wrap svg {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+  .map-list {
+    max-height: 540px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .commune-card {
+    background: #FFFDF8;
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--gold);
+    border-radius: 8px;
+    padding: 12px 14px;
+  }
+  .commune-card h4 {
+    font-size: 15px;
+    color: var(--ink);
+    margin-bottom: 6px;
+    display: flex;
+    justify-content: space-between;
+  }
+  .commune-card .c-count {
+    font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+    font-size: 11px;
+    background: var(--paper-soft);
+    padding: 2px 8px;
+    border-radius: 999px;
+    color: var(--ink-soft);
+  }
+  .commune-people {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .commune-chip {
+    font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+    font-size: 12px;
+    background: var(--paper-soft);
+    border: 1px solid var(--border);
+    padding: 3px 9px;
+    border-radius: 999px;
+    cursor: pointer;
+    color: var(--ink);
+  }
+  .commune-chip:hover { background: #E7DAC2; }
+
+  /* TIMELINE & STORIES VIEW */
+  .regions-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-bottom: 24px;
+  }
+  @media (max-width: 900px) { .regions-grid { grid-template-columns: 1fr; } }
+  .region-card {
+    background: var(--paper);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+  }
+  .region-card img {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+    display: block;
+    border-bottom: 1px solid var(--border);
+  }
+  .region-body {
+    padding: 16px 18px;
+  }
+  .region-body h3 {
+    font-size: 18px;
+    margin-bottom: 6px;
+  }
+  .region-body p {
+    font-size: 13.5px;
+    color: var(--ink-soft);
+    line-height: 1.55;
+  }
+
+  .timeline-list {
+    position: relative;
+    padding-left: 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .timeline-list::before {
+    content: "";
+    position: absolute;
+    left: 10px;
+    top: 8px;
+    bottom: 8px;
+    width: 2px;
+    background: var(--border-strong);
+  }
+  .tl-item {
+    position: relative;
+    background: var(--paper);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px 18px;
+    cursor: pointer;
+    transition: transform 0.15s;
+  }
+  .tl-item:hover { transform: translateX(4px); border-color: var(--gold); }
+  .tl-item::before {
+    content: "";
+    position: absolute;
+    left: -23px;
+    top: 18px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--gold);
+    border: 2px solid var(--paper);
+    box-shadow: 0 0 0 2px var(--border-strong);
+  }
+  .tl-year {
+    font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--gold);
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+  }
+  .tl-title { font-size: 16px; font-weight: 700; margin: 2px 0 4px; }
+  .tl-desc { font-size: 14px; color: var(--ink-soft); line-height: 1.5; }
+
+  /* GALLERY VIEW */
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+    gap: 18px;
+  }
+  .media-card {
+    background: var(--paper);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    cursor: pointer;
+    transition: transform 0.15s;
+  }
+  .media-card:hover { transform: translateY(-3px); }
+  .media-card img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    display: block;
+    background: #EAE1CE;
+  }
+  .media-caption {
+    padding: 12px 14px;
+  }
+  .media-caption h4 { font-size: 14.5px; color: var(--ink); margin-bottom: 4px; }
+  .media-caption p {
+    font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+    font-size: 12px;
+    color: var(--ink-muted);
+  }
+
+  /* DRAWER (DOSSIER ANCÊTRE) */
+  .drawer-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(28, 21, 14, 0.45);
+    z-index: 80;
+    display: none;
+  }
+  .drawer-backdrop.open { display: block; }
+  .drawer {
+    position: fixed;
+    top: 0;
+    right: -480px;
+    width: 460px;
+    max-width: 94vw;
+    height: 100vh;
+    background: var(--paper);
+    border-left: 2px solid var(--border-strong);
+    z-index: 90;
+    overflow-y: auto;
+    transition: right 0.25s ease;
+    box-shadow: -12px 0 40px rgba(28, 21, 14, 0.2);
+  }
+  .drawer.open { right: 0; }
+  .drawer-hero {
+    position: relative;
+    height: 165px;
+    background-size: cover;
+    background-position: center;
+    border-bottom: 1px solid var(--border);
+  }
+  .drawer-hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(41, 32, 24, 0.78), rgba(41, 32, 24, 0.15));
+  }
+  .drawer-close {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    z-index: 2;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: none;
+    background: rgba(252, 249, 242, 0.92);
+    color: var(--ink);
+    font-size: 18px;
+    cursor: pointer;
+  }
+  .drawer-hero-text {
+    position: absolute;
+    bottom: 14px;
+    left: 20px;
+    right: 20px;
+    z-index: 2;
+    color: #FFFDF8;
+  }
+  .drawer-sosa {
+    font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    opacity: 0.9;
+  }
+  .drawer-name {
+    font-size: 23px;
+    font-weight: 700;
+    margin-top: 2px;
+  }
+  .drawer-body {
+    padding: 20px 22px 32px;
+  }
+  .info-block {
+    background: #FFFDF8;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px 16px;
+    margin-bottom: 16px;
+    font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+    font-size: 13.5px;
+    line-height: 1.6;
+  }
+  .info-row { margin-bottom: 6px; }
+  .info-row:last-child { margin-bottom: 0; }
+  .info-row strong { color: var(--ink-soft); }
+
+  .story-box {
+    background: #F4EDE0;
+    border-left: 4px solid var(--gold);
+    border-radius: 6px;
+    padding: 14px 16px;
+    font-size: 14.5px;
+    line-height: 1.6;
+    color: var(--ink);
+    margin-bottom: 16px;
+  }
+  .drawer-section-title {
+    font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    margin: 16px 0 8px;
+  }
+  .nav-links {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .rel-btn {
+    border: 1px solid var(--border-strong);
+    background: #FFFDF8;
+    border-radius: 8px;
+    padding: 9px 11px;
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .rel-btn:hover { background: var(--paper-soft); border-color: var(--gold); }
+  .rel-btn .rl-lbl {
+    font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+    font-size: 10.5px;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+  }
+  .rel-btn .rl-name {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-top: 2px;
+  }
+  .drawer-media-thumb {
+    width: 100%;
+    border-radius: 8px;
+    border: 1px solid var(--border-strong);
+    cursor: pointer;
+    margin-bottom: 8px;
+    display: block;
+  }
+  .ext-link {
+    display: inline-block;
+    margin-top: 8px;
+    font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--c-cm);
+    text-decoration: none;
+  }
+  .ext-link:hover { text-decoration: underline; }
+
+  /* LIGHTBOX */
+  .lightbox {
+    position: fixed;
+    inset: 0;
+    background: rgba(20, 15, 10, 0.88);
+    z-index: 120;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    padding: 24px;
+  }
+  .lightbox.open { display: flex; }
+  .lightbox img {
+    max-width: 92vw;
+    max-height: 82vh;
+    border-radius: 6px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+  }
+  .lightbox-cap {
+    color: #F5EFE2;
+    font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+    font-size: 14px;
+    margin-top: 14px;
+    text-align: center;
+  }
+  .lightbox-close {
+    position: absolute;
+    top: 20px;
+    right: 24px;
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.3);
+    color: #fff;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    font-size: 22px;
+    cursor: pointer;
+  }
+
+  /* FAMILY ACCESS GATE */
+  body.locked header,
+  body.locked main { display: none !important; }
+  .auth-gate {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background:
+      radial-gradient(circle at 20% 20%, rgba(154, 118, 72, 0.14), transparent 50%),
+      radial-gradient(circle at 80% 80%, rgba(55, 94, 69, 0.10), transparent 50%),
+      var(--parchment);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+  body:not(.locked) .auth-gate { display: none; }
+  .auth-card {
+    width: 100%;
+    max-width: 430px;
+    background: var(--paper);
+    border: 1.5px solid var(--border-strong);
+    border-radius: 14px;
+    padding: 34px 30px 28px;
+    box-shadow: 0 22px 55px rgba(41, 32, 24, 0.15);
+    text-align: center;
+  }
+  .auth-seal {
+    width: 58px;
+    height: 58px;
+    margin: 0 auto 14px;
+    border-radius: 50%;
+    border: 2px solid var(--gold);
+    background: linear-gradient(135deg, #FBF6EA, #E8DAC0);
+    display: grid;
+    place-items: center;
+    font-size: 22px;
+    color: var(--c-root);
+    box-shadow: inset 0 0 0 3px var(--paper);
+  }
+  .auth-card h1 {
+    font-size: 22px;
+    color: var(--ink);
+    margin-bottom: 6px;
+  }
+  .auth-card p {
+    font-size: 13.5px;
+    color: var(--ink-soft);
+    line-height: 1.55;
+    margin-bottom: 20px;
+    font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+  }
+  .auth-form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .auth-input {
+    width: 100%;
+    padding: 12px 14px;
+    border-radius: 8px;
+    border: 1.5px solid var(--border-strong);
+    background: #FFFDF8;
+    font-size: 15px;
+    color: var(--ink);
+    text-align: center;
+    letter-spacing: 1px;
+    outline: none;
+  }
+  .auth-input:focus {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px rgba(154, 118, 72, 0.18);
+  }
+  .auth-btn {
+    padding: 11px 16px;
+    border-radius: 8px;
+    border: none;
+    background: var(--c-root);
+    color: #FFFDF8;
+    font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: opacity 0.15s ease;
+  }
+  .auth-btn:hover { opacity: 0.92; }
+  .auth-err {
+    min-height: 18px;
+    font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+    font-size: 12.5px;
+    color: #A12B20;
+    font-weight: 600;
+  }
+  .auth-back {
+    display: inline-block;
+    margin-top: 12px;
+    font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+    font-size: 12.5px;
+    color: var(--ink-muted);
+    text-decoration: none;
+  }
+  .auth-back:hover { color: var(--c-root); text-decoration: underline; }
+  .lock-btn {
+    border: 1px solid var(--border-strong);
+    background: #FFFDF8;
+    color: var(--ink-soft);
+    padding: 6px 10px;
+    border-radius: 999px;
+    font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+    font-size: 11.5px;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .lock-btn:hover { background: var(--paper-soft); color: var(--c-root); }
+</style>
+</head>
+<body class="locked">
+
+<div id="authGate" class="auth-gate">
+  <div class="auth-card">
+    <div class="auth-seal">🔒</div>
+    <h1>Carnet d'Archives Familial</h1>
+    <p>Espace privé réservé à la famille. Saisissez le mot de passe pour déchiffrer et consulter l'arbre généalogique interactif.</p>
+    <form id="authForm" class="auth-form">
+      <input id="authPassword" class="auth-input" type="password" placeholder="Mot de passe" autocomplete="current-password" required autofocus>
+      <button type="submit" class="auth-btn">Ouvrir le carnet d'archives</button>
+      <div id="authErr" class="auth-err"></div>
+    </form>
+    <a class="auth-back" href="../">← Retour sur sainthilaire46.fr</a>
+  </div>
+</div>
+
+
+<header>
+  <div class="header-inner">
+    <div class="brand">
+      <div class="seal">MG</div>
+      <div>
+        <div class="brand-title">Carnet d'Archives — Marie &amp; Thibaut Guillemant</div>
+        <div class="brand-sub"><span id="statCount">120</span> personnes · 8 générations · 1735 – 2008 · 4 régions</div>
+      </div>
+    </div>
+
+    <nav class="tabs">
+      <button class="active" data-view="tree">Arbre 2D</button>
+      <button data-view="tree3d">✦ Vue 3D</button>
+      <button data-view="map">Carte des origines</button>
+      <button data-view="stories">Frise &amp; Histoires</button>
+      <button data-view="gallery">Actes &amp; Illustrations</button>
+    </nav>
+
+    <div class="search-wrap">
+      <span class="search-icon">🔍</span>
+      <input id="searchInput" type="text" placeholder="Rechercher un ancêtre, un village…">
+      <div id="searchResults" class="search-results"></div>
+    </div>
+    <div style="display:flex;gap:6px;align-items:center;"><a class="lock-btn" href="../">← Saint-Hilaire</a><button class="lock-btn" id="lockNowBtn" title="Verrouiller l'accès">🔒</button></div>
+  </div>
+</header>
+
+<main>
+  <!-- VIEW 1: INTERACTIVE TREE -->
+  <section id="view-tree" class="view active">
+    <div class="controls">
+      <div class="filter-group">
+        <span style="color:var(--ink-muted);font-weight:600;">Branches :</span>
+        <button class="pill active" data-branch="all">Toutes</button>
+        <button class="pill" data-branch="pas_de_calais"><span class="dot dot-pdc"></span>Pas-de-Calais / Nord</button>
+        <button class="pill" data-branch="lot_cantal"><span class="dot dot-lot"></span>Lot &amp; Cantal</button>
+        <button class="pill" data-branch="charente_maritime"><span class="dot dot-cm"></span>Charente-Maritime</button>
+      </div>
+      <div class="zoom-controls">
+        <label style="color:var(--ink-muted);">Vue :</label>
+        <select id="genDepth" title="Nombre de générations ouvertes">
+          <option value="3">3 générations</option>
+          <option value="4" selected>4 générations (confort)</option>
+          <option value="5">5 générations</option>
+          <option value="6">6 générations</option>
+          <option value="7">7 générations</option>
+          <option value="8">8 générations (complet)</option>
+        </select>
+        <button id="zoomOut" title="Dézoomer">−</button>
+        <input id="zoomSlider" class="zoom-slider" type="range" min="35" max="150" value="95" title="Niveau de zoom">
+        <span id="zoomPct" class="zoom-pct">95%</span>
+        <button id="zoomIn" title="Zoomer">+</button>
+        <button id="toggleDir" title="Changer le sens de lecture de l'arbre">↑ Bas → Haut</button>
+        <button id="zoomFit" title="Adapter tout l'arbre visible à l'écran">Tout cadrer</button>
+        <button id="zoomReset" title="Recentrer sur Marie Guillemant">Marie (Sosa 1)</button>
+      </div>
+    </div>
+
+    <div id="treeBreadcrumb" class="tree-breadcrumb"></div>
+
+    <div id="treeViewport" class="tree-viewport">
+      <div id="genBar" class="gen-bar"><div id="genBarInner" class="gen-bar-inner"></div></div>
+      <div id="treeStage" class="tree-stage">
+        <svg id="treeSvg" class="tree-svg"></svg>
+        <div id="treeNodes"></div>
+      </div>
+      <div class="nav-hint">2 doigts / cliquer-glisser : déplacer · Pincer ou curseur : zoomer · Bouton <strong>↑ Suite</strong> en haut d'une fiche : remonter aux 4 générations suivantes</div>
+    </div>
+  </section>
+
+  <!-- VIEW 1B: 3D VIEW (OAK TREE & AMPHITHEATER) -->
+  <section id="view-tree3d" class="view">
+    <div class="controls">
+      <div class="filter-group">
+        <span style="color:var(--ink-muted);font-weight:600;">Mode 3D :</span>
+        <button class="pill pill-3d-mode active" data-mode3d="amphitheater">🏛 Amphithéâtre</button>
+        <button class="pill pill-3d-mode" data-mode3d="oak">🌳 Chêne</button>
+        <span style="color:var(--border-strong);margin:0 2px;">|</span>
+        <button class="pill pill-3d active" data-branch3d="all">Toutes</button>
+        <button class="pill pill-3d" data-branch3d="pas_de_calais"><span class="dot dot-pdc"></span>Pas-de-Calais</button>
+        <button class="pill pill-3d" data-branch3d="lot_cantal"><span class="dot dot-lot"></span>Lot &amp; Cantal</button>
+        <button class="pill pill-3d" data-branch3d="charente_maritime"><span class="dot dot-cm"></span>Charente-M.</button>
+      </div>
+      <div class="zoom-controls">
+        <button id="cam3dAuto" title="Activer/arrêter la rotation douce">⏸ Rotation</button>
+        <button id="cam3dAmph" title="Vue d'ensemble">Ensemble</button>
+        <button id="cam3dTop" title="Vue plongeante (canopée / cercles)">Vue de dessus</button>
+        <button id="cam3dMarie" title="Plonger vers Marie Guillemant">Depuis Marie</button>
+        <button id="cam3dOut" title="Éloigner la caméra">−</button>
+        <button id="cam3dIn" title="Approcher la caméra">+</button>
+      </div>
+    </div>
+
+    <div id="stage3dWrap" class="stage3d-wrap">
+      <canvas id="canvas3d"></canvas>
+      <div class="hud3d-legend">
+        <h4 id="hud3dTitle">Amphithéâtre du Temps (1735 – 2008)</h4>
+        <div class="leg-row"><span class="dot" style="background:#E0B262;"></span>Marie &amp; Souche (centre bas)</div>
+        <div class="leg-row"><span class="dot" style="background:#D96B57;"></span>Pas-de-Calais / Nord</div>
+        <div class="leg-row"><span class="dot" style="background:#63B583;"></span>Lot &amp; Cantal</div>
+        <div class="leg-row"><span class="dot" style="background:#5CA0D1;"></span>Charente-Maritime</div>
+      </div>
+      <div id="hud3dTooltip" class="hud3d-tooltip"></div>
+      <div class="hud3d-hint">Cliquer-glisser : tourner à 360° · Molette / 2 doigts : zoomer · Survoler : illuminer la lignée · Cliquer : ouvrir la fiche</div>
+    </div>
+  </section>
+
+  <!-- VIEW 2: MAP OF ORIGINS -->
+  <section id="view-map" class="view">
+    <div class="map-layout">
+      <div class="map-card">
+        <h2>Carte des berceaux familiaux</h2>
+        <p class="lead">Cliquez sur un point ou une commune pour explorer les ancêtres qui y ont vécu.</p>
+        <div class="france-map-wrap">
+          <svg id="franceSvg" viewBox="0 0 640 620"></svg>
+        </div>
+      </div>
+      <div class="map-card">
+        <h2>Communes de l'arbre</h2>
+        <p class="lead" id="mapSubtitle">Classées par nombre d'ancêtres rattachés.</p>
+        <div id="communeList" class="map-list"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VIEW 3: TIMELINE & STORIES -->
+  <section id="view-stories" class="view">
+    <div class="regions-grid">
+      <div class="region-card">
+        <img src="assets/illus_pas_de_calais.jpg" alt="Pas-de-Calais" onclick="openLightbox(this.src, 'Terres d\'Artois & Bassin minier — Lillers, Auchel, Busnes, Saint-Venant')">
+        <div class="region-body">
+          <h3 style="color:var(--c-pdc);">Artois &amp; Pas-de-Calais</h3>
+          <p>Lignées Guillemant, Delerue, Nourtire, Delmaire, Caboche, Cattez et Lecointe : mineurs, chefs porions, cultivateurs et fileuses autour de Lillers, Auchel, Busnes et Saint-Venant depuis 1735.</p>
+        </div>
+      </div>
+      <div class="region-card">
+        <img src="assets/illus_lot_cantal.jpg" alt="Lot et Cantal" onclick="openLightbox(this.src, 'Ségala lotois & Cantal — Lauresses, Lalaubie, Pers, Pierrefort')">
+        <div class="region-body">
+          <h3 style="color:var(--c-lot);">Ségala du Lot &amp; Cantal</h3>
+          <p>Lignées Lherm, Moissinac, Barrès et Carvaniac : cultivateurs et carriers de Massanguiral (Lauresses), Lalaubie (Saint-Hilaire-et-Bessonies), Pers et Pierrefort.</p>
+        </div>
+      </div>
+      <div class="region-card">
+        <img src="assets/illus_charente_maritime.jpg" alt="Charente-Maritime" onclick="openLightbox(this.src, 'Saintonge — Corme-Écluse, Saint-Romain-de-Benet, Arces, Meursac')">
+        <div class="region-body">
+          <h3 style="color:var(--c-cm);">Saintonge &amp; Charente-Maritime</h3>
+          <p>Lignées Morin, Augereau, Roux, Beneteau, Boisnard et Brisson : agriculteurs, tisserands et jardiniers de Saint-Romain-de-Benet, Corme-Écluse, Arces et Meursac.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="map-card">
+      <h2>Chronique familiale (1735 – 2008)</h2>
+      <p class="lead">Les repères marquants et anecdotes vérifiées dans les archives.</p>
+      <div id="timelineList" class="timeline-list"></div>
+    </div>
+  </section>
+
+  <!-- VIEW 4: GALLERY OF ACTS & ILLUSTRATIONS -->
+  <section id="view-gallery" class="view">
+    <div class="map-card" style="margin-bottom:20px;">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:8px;">
+        <h2 style="margin:0;">Actes originaux numérisés &amp; Fiches d'archives</h2>
+        <div class="filter-group" id="galleryFilters">
+          <button class="pill active" data-gcat="all">Tous</button>
+          <button class="pill" data-gcat="lot_cantal"><span class="dot dot-lot"></span>Lot &amp; Cantal</button>
+          <button class="pill" data-gcat="pas_de_calais"><span class="dot dot-pdc"></span>Pas-de-Calais</button>
+          <button class="pill" data-gcat="illus">Illustrations</button>
+        </div>
+      </div>
+      <p class="lead">Cliquez sur un document pour l'afficher en plein écran. Tous les actes sont aussi reliés directement sur la fiche de chaque ancêtre (<span class="badge badge-act">📜 Acte</span>).</p>
+      <div id="actsGallery" class="gallery-grid"></div>
+    </div>
+  </section>
+</main>
+
+<!-- ANCESTOR DOSSIER DRAWER -->
+<div id="drawerBackdrop" class="drawer-backdrop"></div>
+<aside id="drawer" class="drawer">
+  <div id="drawerHero" class="drawer-hero">
+    <button id="drawerClose" class="drawer-close" title="Fermer">×</button>
+    <div class="drawer-hero-text">
+      <div id="drawerSosa" class="drawer-sosa"></div>
+      <div id="drawerName" class="drawer-name"></div>
+    </div>
+  </div>
+  <div id="drawerBody" class="drawer-body"></div>
+</aside>
+
+<!-- LIGHTBOX -->
+<div id="lightbox" class="lightbox" onclick="closeLightbox()">
+  <button class="lightbox-close" onclick="closeLightbox()">×</button>
+  <img id="lightboxImg" src="" alt="" onclick="event.stopPropagation()">
+  <div id="lightboxCap" class="lightbox-cap"></div>
+</div>
+
+<script src="data/tree_data.enc.js?v=1"></script>
+<script>
+async function decryptArbreBundle(password) {
+  const enc = window.ARBRE_ENCRYPTED;
+  const fromB64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+  const keyMat = await crypto.subtle.importKey(
+    "raw",
+    new TextEncoder().encode(password),
+    "PBKDF2",
+    false,
+    ["deriveKey"]
+  );
+  const aesKey = await crypto.subtle.deriveKey(
+    { name: "PBKDF2", salt: fromB64(enc.salt), iterations: enc.iter, hash: "SHA-256" },
+    keyMat,
+    { name: "AES-GCM", length: 256 },
+    false,
+    ["decrypt"]
+  );
+  const plainBuf = await crypto.subtle.decrypt(
+    { name: "AES-GCM", iv: fromB64(enc.iv) },
+    aesKey,
+    fromB64(enc.ct)
+  );
+  return JSON.parse(new TextDecoder().decode(plainBuf));
+}
+
+function bootWithBundle(bundle) {
+  window.ARBRE_DATA = bundle.data;
+  window.ARBRE_RELATIVES = bundle.relatives;
+  window.ARBRE_GALLERY = bundle.gallery;
+  document.body.classList.remove("locked");
+  initArbreApp();
+}
+
+document.getElementById("authForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  const pwd = document.getElementById("authPassword").value;
+  const errEl = document.getElementById("authErr");
+  errEl.textContent = "Déchiffrement en cours…";
+  try {
+    const bundle = await decryptArbreBundle(pwd);
+    sessionStorage.setItem("arbre_pwd_ok", pwd);
+    errEl.textContent = "";
+    bootWithBundle(bundle);
+  } catch (err) {
+    errEl.textContent = "Mot de passe incorrect.";
+    document.getElementById("authPassword").select();
+  }
+});
+
+document.getElementById("lockNowBtn").addEventListener("click", () => {
+  sessionStorage.removeItem("arbre_pwd_ok");
+  location.reload();
+});
+
+// Auto-unlock within the same browser tab session
+(async () => {
+  const saved = sessionStorage.getItem("arbre_pwd_ok");
+  if (saved) {
+    try {
+      const bundle = await decryptArbreBundle(saved);
+      bootWithBundle(bundle);
+    } catch {
+      sessionStorage.removeItem("arbre_pwd_ok");
+    }
+  }
+})();
+
+function initArbreApp() {
+const DATA = window.ARBRE_DATA || [];
+const RELATIVES = window.ARBRE_RELATIVES || [];
+const BY_SOSA = new Map(DATA.map(p => [p.sosa, p]));
+const REL_BY_ID = new Map(RELATIVES.map(r => [r.id, r]));
+const SIBLINGS_BY_SOSA = new Map();
+const CHILDREN_REL_BY_PARENT = new Map();
+for (const r of RELATIVES) {
+  if (r.siblingOfSosa) {
+    if (!SIBLINGS_BY_SOSA.has(r.siblingOfSosa)) SIBLINGS_BY_SOSA.set(r.siblingOfSosa, []);
+    SIBLINGS_BY_SOSA.get(r.siblingOfSosa).push(r);
+  }
+  for (const ps of [r.fatherSosa, r.motherSosa]) {
+    if (ps) {
+      if (!CHILDREN_REL_BY_PARENT.has(ps)) CHILDREN_REL_BY_PARENT.set(ps, []);
+      CHILDREN_REL_BY_PARENT.get(ps).push(r);
+    }
+  }
+}
+
+const BRANCH_ILLUS = {
+  root: "assets/illus_lot_cantal.jpg",
+  pas_de_calais: "assets/illus_pas_de_calais.jpg",
+  lot_cantal: "assets/illus_lot_cantal.jpg",
+  charente_maritime: "assets/illus_charente_maritime.jpg"
+};
+const BRANCH_LABEL = {
+  root: "Souche",
+  pas_de_calais: "Pas-de-Calais / Nord",
+  lot_cantal: "Lot & Cantal",
+  charente_maritime: "Charente-Maritime"
+};
+const BRANCH_COLOR = {
+  root: "#7A542E",
+  pas_de_calais: "#8E3B2E",
+  lot_cantal: "#375E45",
+  charente_maritime: "#2C5574"
+};
+
+document.getElementById("statCount").textContent = DATA.filter(p => !p.implexe).length + RELATIVES.length;
+
+// --- NAVIGATION TABS ---
+let activeViewName = "tree";
+document.querySelectorAll("nav.tabs button").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll("nav.tabs button").forEach(b => b.classList.remove("active"));
+    document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+    btn.classList.add("active");
+    activeViewName = btn.dataset.view;
+    document.getElementById("view-" + activeViewName).classList.add("active");
+    if (activeViewName === "tree3d") start3DLoop();
+    else stop3DLoop();
+  });
+});
+
+// --- SEARCH ---
+const searchInput = document.getElementById("searchInput");
+const searchResults = document.getElementById("searchResults");
+searchInput.addEventListener("input", () => {
+  const q = searchInput.value.trim().toLowerCase();
+  if (q.length < 2) { searchResults.classList.remove("open"); return; }
+  const sosaMatches = DATA.filter(p => !p.implexe && (
+    p.name.toLowerCase().includes(q) ||
+    (p.birthPlace || "").toLowerCase().includes(q) ||
+    (p.occupation || "").toLowerCase().includes(q)
+  )).map(p => ({ kind: "sosa", key: String(p.sosa), name: p.name, tag: `Sosa ${p.sosa}`, meta: `${p.birthDate || "?"} — ${shortPlace(p.birthPlace)}` }));
+  const relMatches = RELATIVES.filter(r => (
+    r.name.toLowerCase().includes(q) ||
+    (r.birthPlace || "").toLowerCase().includes(q) ||
+    (r.occupation || "").toLowerCase().includes(q)
+  )).map(r => ({ kind: "rel", key: r.id, name: r.name, tag: r.relation, meta: `${r.birthDate || "?"} — ${shortPlace(r.birthPlace)}` }));
+  const matches = [...relMatches, ...sosaMatches].slice(0, 12);
+  if (!matches.length) {
+    searchResults.innerHTML = `<div class="search-item"><div class="si-meta">Aucun résultat</div></div>`;
+  } else {
+    searchResults.innerHTML = matches.map(m => `
+      <div class="search-item" data-kind="${m.kind}" data-key="${m.key}">
+        <div class="si-name">${m.name} <span style="color:var(--ink-muted);font-weight:400;">· ${m.tag}</span></div>
+        <div class="si-meta">${m.meta}</div>
+      </div>
+    `).join("");
+    searchResults.querySelectorAll(".search-item").forEach(el => {
+      el.addEventListener("click", () => {
+        const kind = el.dataset.kind;
+        const key = el.dataset.key;
+        searchResults.classList.remove("open");
+        searchInput.value = "";
+        if (kind === "rel") openRelativeDrawer(key);
+        else focusAncestor(Number(key), true);
+      });
+    });
+  }
+  searchResults.classList.add("open");
+});
+document.addEventListener("click", e => {
+  if (!e.target.closest(".search-wrap")) searchResults.classList.remove("open");
+});
+
+function shortPlace(place) {
+  if (!place) return "";
+  return place.split(",")[0].trim();
+}
+function lifeSpan(p) {
+  const b = p.birthDate ? p.birthDate : "";
+  const d = p.deathDate ? p.deathDate : "";
+  if (b && d) return `${b} — ${d}`;
+  if (b) return `° ${b}`;
+  if (d) return `† ${d}`;
+  return "Dates à préciser";
+}
+
+// --- TREE LAYOUT (4-GEN SLIDING WINDOW FROM ANY ANCESTOR, DEFAULT: BOTTOM-TO-TOP ASCENDANCY) ---
+let currentBranch = "all";
+let treeDir = "up"; // "up" (Bas -> Haut, norme) | "down" (Haut -> Bas) | "right" (Gauche -> Droite)
+let rootSosa = 1;
+let maxGen = 4;
+let scale = 0.95;
+let panX = 36;
+let panY = 24;
+let selectedSosa = 1;
+let lastPositions = new Map();
+let lastBounds = { w: 1200, h: 700 };
+
+// Per-node expand/collapse state relative to rootSosa (starts compact at 4 generations!)
+const expandedNodes = new Set();
+function resetExpandedToDepth(depth, startSosa = rootSosa) {
+  expandedNodes.clear();
+  const rootObj = BY_SOSA.get(startSosa);
+  const startGen = rootObj ? rootObj.gen : 1;
+  const queue = [{ sosa: startSosa, relGen: 1 }];
+  while (queue.length) {
+    const { sosa, relGen } = queue.shift();
+    const p = BY_SOSA.get(sosa);
+    if (!p || p.implexe) continue;
+    if (relGen < depth) {
+      expandedNodes.add(sosa);
+      if (BY_SOSA.has(sosa * 2)) queue.push({ sosa: sosa * 2, relGen: relGen + 1 });
+      if (BY_SOSA.has(sosa * 2 + 1)) queue.push({ sosa: sosa * 2 + 1, relGen: relGen + 1 });
+    }
+  }
+}
+resetExpandedToDepth(maxGen, rootSosa);
+
+const viewport = document.getElementById("treeViewport");
+const stage = document.getElementById("treeStage");
+const svgEl = document.getElementById("treeSvg");
+const nodesEl = document.getElementById("treeNodes");
+const genBar = document.getElementById("genBar");
+const genBarInner = document.getElementById("genBarInner");
+const breadcrumbEl = document.getElementById("treeBreadcrumb");
+const zoomSlider = document.getElementById("zoomSlider");
+const zoomPct = document.getElementById("zoomPct");
+const toggleDirBtn = document.getElementById("toggleDir");
+
+function updateBreadcrumb(visibleMaxRelGen) {
+  if (rootSosa === 1) {
+    breadcrumbEl.classList.remove("show");
+    breadcrumbEl.innerHTML = "";
+    return;
+  }
+  const chain = [];
+  let cur = rootSosa;
+  while (cur >= 1) {
+    const p = BY_SOSA.get(cur);
+    if (p) chain.unshift(p);
+    cur = Math.floor(cur / 2);
+  }
+  const rootP = BY_SOSA.get(rootSosa);
+  const gStart = rootP ? rootP.gen : 1;
+  const gEnd = gStart + visibleMaxRelGen - 1;
+  const parentStep = Math.max(1, Math.floor(rootSosa / 2));
+
+  const trailHtml = chain.map((p, idx) => {
+    if (idx === chain.length - 1) {
+      return `<span class="bc-current">${p.name} (Gén. ${gStart} → ${gEnd})</span>`;
+    }
+    return `<button class="bc-item" onclick="setTreeRoot(${p.sosa})">${p.name}</button><span style="color:var(--ink-muted);">›</span>`;
+  }).join("");
+
+  breadcrumbEl.innerHTML = `
+    <div class="bc-trail">${trailHtml}</div>
+    <div style="display:flex;gap:6px;">
+      <button class="bc-back" onclick="setTreeRoot(${parentStep})">↑ Reculer d'1 gén.</button>
+      <button class="bc-back" onclick="setTreeRoot(1)">⌂ Marie (Gén. 1–4)</button>
+    </div>
+  `;
+  breadcrumbEl.classList.add("show");
+}
+
+function setTreeRoot(sosa, closePanel = false) {
+  const target = BY_SOSA.get(sosa);
+  if (!target) return;
+  const resolved = target.implexe ? target.implexe : sosa;
+  rootSosa = resolved;
+  selectedSosa = resolved;
+  resetExpandedToDepth(maxGen, rootSosa);
+  renderTree({ fit: true });
+  if (closePanel) closeDrawer();
+}
+
+function renderTree(options = {}) {
+  const isUp = treeDir === "up";
+  const isDown = treeDir === "down";
+  const isV = isUp || isDown;
+  viewport.classList.toggle("is-vertical", isV);
+  viewport.classList.toggle("is-up", isUp);
+  viewport.classList.toggle("is-down", isDown);
+  genBar.classList.toggle("vertical", isV);
+  if (toggleDirBtn) {
+    toggleDirBtn.textContent = isUp ? "↑ Bas → Haut" : (isDown ? "↓ Haut → Bas" : "→ Gauche → Droite");
+  }
+
+  const rootObj = BY_SOSA.get(rootSosa) || BY_SOSA.get(1);
+  const baseGen = rootObj ? rootObj.gen : 1;
+
+  const nodeW = isV ? 216 : 248;
+  const nodeH = isV ? 116 : 112;
+  const colW = 308;
+  const rowH = 180;
+  const gapX = 16;
+  const gapY = 20;
+  const leftPad = isV ? 102 : 28;
+  const topPad = isUp ? 42 : (isDown ? (rootSosa > 1 ? 48 : 26) : 56);
+
+  // Build visible binary tree from rootSosa following expandedNodes
+  const positions = new Map();
+  let leafCursor = isV ? leftPad : topPad;
+  let visibleMaxRelGen = 1;
+
+  function hasAnyParent(sosa, person) {
+    return !person.implexe && (BY_SOSA.has(sosa * 2) || BY_SOSA.has(sosa * 2 + 1));
+  }
+
+  function layout(sosa, relGen) {
+    const person = BY_SOSA.get(sosa);
+    if (!person) return null;
+    if (relGen > visibleMaxRelGen) visibleMaxRelGen = relGen;
+
+    const isExpanded = expandedNodes.has(sosa);
+    const hasFather = isExpanded && BY_SOSA.has(sosa * 2) && !person.implexe;
+    const hasMother = isExpanded && BY_SOSA.has(sosa * 2 + 1) && !person.implexe;
+
+    let mainCoord;
+    if (!hasFather && !hasMother) {
+      mainCoord = leafCursor;
+      leafCursor += (isV ? nodeW + gapX : nodeH + gapY);
+    } else {
+      const fCoord = hasFather ? layout(sosa * 2, relGen + 1) : null;
+      const mCoord = hasMother ? layout(sosa * 2 + 1, relGen + 1) : null;
+      if (fCoord !== null && mCoord !== null) mainCoord = (fCoord + mCoord) / 2;
+      else mainCoord = fCoord !== null ? fCoord : mCoord;
+    }
+
+    const x = isV ? mainCoord : (leftPad + (relGen - 1) * colW);
+    const y = isV ? (topPad + (relGen - 1) * rowH) : mainCoord;
+    positions.set(sosa, { x, y, person, relGen });
+    return mainCoord;
+  }
+
+  layout(rootSosa, 1);
+
+  // For Bottom-to-Top ("up") ascendancy standard, flip vertical rows so Sosa 1 is at bottom and ancestors rise upward!
+  if (isUp) {
+    for (const pos of positions.values()) {
+      pos.y = topPad + (visibleMaxRelGen - pos.relGen) * rowH;
+    }
+  }
+
+  updateBreadcrumb(visibleMaxRelGen);
+
+  const totalW = isV ? Math.max(leafCursor + 48, 860) : (80 + visibleMaxRelGen * colW);
+  const totalH = isV ? Math.max(topPad + visibleMaxRelGen * rowH + (rootSosa > 1 && isUp ? 54 : 36), 560) : Math.max(leafCursor + 60, 520);
+  lastPositions = positions;
+  lastBounds = { w: totalW, h: totalH };
+
+  svgEl.setAttribute("width", totalW);
+  svgEl.setAttribute("height", totalH);
+
+  // Sticky generation headers showing TRUE generation numbers (Gén. 1..8)
+  const genLabels = ["Gén. 1 · Souche", "Gén. 2 · Parents", "Gén. 3 · Grands-parents", "Gén. 4 · Arrière-GP", "Gén. 5 · Trisaïeuls", "Gén. 6", "Gén. 7", "Gén. 8"];
+  const genShort = ["Gén. 1", "Gén. 2", "Gén. 3", "Gén. 4", "Gén. 5", "Gén. 6", "Gén. 7", "Gén. 8"];
+  let genBarHtml = "";
+  for (let rg = 1; rg <= visibleMaxRelGen; rg++) {
+    const absGen = baseGen + rg - 1;
+    const lbl = isV ? (genShort[absGen - 1] || `Gén. ${absGen}`) : (genLabels[absGen - 1] || `Gén. ${absGen}`);
+    if (isV) {
+      const rowIdx = isUp ? (visibleMaxRelGen - rg) : (rg - 1);
+      const gy = topPad + rowIdx * rowH + nodeH / 2 - 11;
+      genBarHtml += `<div class="gen-header" style="left:10px; top:${gy}px;">${lbl}</div>`;
+    } else {
+      genBarHtml += `<div class="gen-header" style="left:${leftPad + (rg - 1) * colW}px; top:7px;">${lbl}</div>`;
+    }
+  }
+  genBarInner.innerHTML = genBarHtml;
+
+  // Curves & cards
+  let nodesHtml = "";
+  let pathsHtml = "";
+  for (const [sosa, pos] of positions.entries()) {
+    const p = pos.person;
+    const dimmed = currentBranch !== "all" && p.branch !== currentBranch && p.branch !== "root";
+
+    // Connect to visible parents
+    for (const parentSosa of [sosa * 2, sosa * 2 + 1]) {
+      if (!p.implexe && positions.has(parentSosa)) {
+        const pPos = positions.get(parentSosa);
+        const stroke = BRANCH_COLOR[pPos.person.branch] || "#BFA986";
+        const op = dimmed ? 0.15 : 0.48;
+        if (isUp) {
+          const x1 = pos.x + nodeW / 2;
+          const y1 = pos.y;
+          const x2 = pPos.x + nodeW / 2;
+          const y2 = pPos.y + nodeH;
+          const my = (y1 + y2) / 2;
+          pathsHtml += `<path d="M ${x1} ${y1} C ${x1} ${my}, ${x2} ${my}, ${x2} ${y2}" fill="none" stroke="${stroke}" stroke-width="1.8" stroke-opacity="${op}"/>`;
+        } else if (isDown) {
+          const x1 = pos.x + nodeW / 2;
+          const y1 = pos.y + nodeH;
+          const x2 = pPos.x + nodeW / 2;
+          const y2 = pPos.y;
+          const my = (y1 + y2) / 2;
+          pathsHtml += `<path d="M ${x1} ${y1} C ${x1} ${my}, ${x2} ${my}, ${x2} ${y2}" fill="none" stroke="${stroke}" stroke-width="1.8" stroke-opacity="${op}"/>`;
+        } else {
+          const x1 = pos.x + nodeW;
+          const y1 = pos.y + nodeH / 2;
+          const x2 = pPos.x;
+          const y2 = pPos.y + nodeH / 2;
+          const mx = (x1 + x2) / 2;
+          pathsHtml += `<path d="M ${x1} ${y1} C ${mx} ${y1}, ${mx} ${y2}, ${x2} ${y2}" fill="none" stroke="${stroke}" stroke-width="1.8" stroke-opacity="${op}"/>`;
+        }
+      }
+    }
+
+    const badges = [];
+    if (p.implexe) badges.push(`<span class="badge badge-imp">Implexe → ${p.implexe}</span>`);
+    if ((p.localMedia && p.localMedia.length) || (p.geneanetActs && p.geneanetActs.length)) badges.push(`<span class="badge badge-act">📜 Acte</span>`);
+    if (p.story && !p.implexe) badges.push(`<span class="badge badge-story">✦</span>`);
+
+    const canExpand = hasAnyParent(sosa, p);
+    const isOpen = expandedNodes.has(sosa);
+    const arrow = isUp ? "↑" : (isDown ? "↓" : "→");
+    const toggleBtn = canExpand
+      ? (isOpen
+          ? `<button class="expand-btn is-open" data-collapse="${sosa}" title="Replier cette branche">−</button>`
+          : `<button class="expand-btn" data-advance="${sosa}" title="Remonter aux ${maxGen} générations suivantes à partir de ${p.name}">${arrow} Suite</button>`)
+      : "";
+
+    // If this is the current root and rootSosa > 1, add a step-back button toward child
+    let stepUpBtn = "";
+    if (sosa === rootSosa && rootSosa > 1) {
+      const childObj = BY_SOSA.get(Math.floor(rootSosa / 2));
+      const childLabel = childObj ? childObj.name.split(" ")[0] : "parent";
+      const backArrow = isUp ? "↓" : "↑";
+      stepUpBtn = `<button class="step-up-btn" data-stepup="${Math.floor(rootSosa / 2)}" title="Revenir vers ${childObj ? childObj.name : "Marie"}">${backArrow} ${childLabel}</button>`;
+    }
+
+    // Clickable brothers & sisters strip inside cards (except Thibaut who gets his own card right next to Marie!)
+    const sibs = (SIBLINGS_BY_SOSA.get(sosa) || []).filter(r => !(sosa === 1 && rootSosa === 1 && r.id === "rel_thibaut_guillemant"));
+    const sibStripHtml = sibs.length
+      ? `<div class="sibling-strip">${sibs.map(r => `<button class="sib-chip" data-rel="${r.id}" title="${r.relation} : ${r.name}${r.birthYear ? " (" + r.birthYear + (r.deathYear ? "–" + r.deathYear : "") + ")" : ""}">👥 ${r.shortName}</button>`).join("")}</div>`
+      : "";
+
+    nodesHtml += `
+      <div class="node-card branch-${p.branch} ${dimmed ? "dimmed" : ""} ${selectedSosa === sosa ? "selected" : ""}"
+           style="left:${pos.x}px; top:${pos.y}px;"
+           data-sosa="${sosa}">
+        ${stepUpBtn}
+        <div class="node-top">
+          <span class="sosa-tag">SOSA ${sosa}</span>
+          <div class="badges">${badges.join("")}</div>
+        </div>
+        <div class="node-name" title="${p.name}">${p.name}</div>
+        <div class="node-dates">${lifeSpan(p)}</div>
+        <div class="node-place">${shortPlace(p.birthPlace || p.marriagePlace || p.deathPlace) || (p.occupation || "")}</div>
+        ${sibStripHtml}
+        ${toggleBtn}
+      </div>
+    `;
+  }
+
+  // Dedicated twin-root card for Thibaut Guillemant right next to Marie Guillemant (Sosa 1)
+  if (rootSosa === 1 && positions.has(1) && REL_BY_ID.has("rel_thibaut_guillemant")) {
+    const mPos = positions.get(1);
+    const th = REL_BY_ID.get("rel_thibaut_guillemant");
+    const tx = isV ? (mPos.x + nodeW + 26) : mPos.x;
+    const ty = isV ? mPos.y : (mPos.y + nodeH + 20);
+    if (isV) {
+      pathsHtml += `<line x1="${mPos.x + nodeW}" y1="${mPos.y + nodeH / 2}" x2="${tx}" y2="${ty + nodeH / 2}" stroke="#9A7648" stroke-width="1.8" stroke-dasharray="4 4" stroke-opacity="0.7"/>`;
+    } else {
+      pathsHtml += `<line x1="${mPos.x + nodeW / 2}" y1="${mPos.y + nodeH}" x2="${tx + nodeW / 2}" y2="${ty}" stroke="#9A7648" stroke-width="1.8" stroke-dasharray="4 4" stroke-opacity="0.7"/>`;
+    }
+    nodesHtml += `
+      <div class="node-card branch-root is-sibling" style="left:${tx}px; top:${ty}px;" data-rel="${th.id}">
+        <div class="node-top">
+          <span class="sosa-tag">FRÈRE · CO-SOUCHE</span>
+          <div class="badges"><span class="badge badge-story">👥</span></div>
+        </div>
+        <div class="node-name" title="${th.name}">${th.name}</div>
+        <div class="node-dates">${lifeSpan(th)}</div>
+        <div class="node-place">${shortPlace(th.birthPlace)} · ${th.occupation}</div>
+      </div>
+    `;
+  }
+
+  svgEl.innerHTML = pathsHtml;
+  nodesEl.innerHTML = nodesHtml;
+
+  nodesEl.querySelectorAll(".sib-chip[data-rel], .node-card[data-rel]").forEach(el => {
+    el.addEventListener("mousedown", e => e.stopPropagation());
+    el.addEventListener("click", e => {
+      if (dragMoved) return;
+      e.stopPropagation();
+      openRelativeDrawer(el.dataset.rel);
+    });
+  });
+
+  nodesEl.querySelectorAll(".expand-btn[data-advance]").forEach(btn => {
+    btn.addEventListener("mousedown", e => e.stopPropagation());
+    btn.addEventListener("click", e => {
+      e.stopPropagation();
+      setTreeRoot(Number(btn.dataset.advance));
+    });
+  });
+
+  nodesEl.querySelectorAll(".step-up-btn[data-stepup]").forEach(btn => {
+    btn.addEventListener("mousedown", e => e.stopPropagation());
+    btn.addEventListener("click", e => {
+      e.stopPropagation();
+      setTreeRoot(Number(btn.dataset.stepup));
+    });
+  });
+
+  nodesEl.querySelectorAll(".expand-btn[data-collapse]").forEach(btn => {
+    btn.addEventListener("mousedown", e => e.stopPropagation());
+    btn.addEventListener("click", e => {
+      e.stopPropagation();
+      const sosa = Number(btn.dataset.collapse);
+      const before = lastPositions.get(sosa);
+      const beforeScreenX = before ? panX + before.x * scale : null;
+      const beforeScreenY = before ? panY + before.y * scale : null;
+
+      const stack = [sosa];
+      while (stack.length) {
+        const cur = stack.pop();
+        expandedNodes.delete(cur);
+        if (expandedNodes.has(cur * 2)) stack.push(cur * 2);
+        if (expandedNodes.has(cur * 2 + 1)) stack.push(cur * 2 + 1);
+      }
+
+      renderTree({ anchorSosa: sosa, anchorScreenX: beforeScreenX, anchorScreenY: beforeScreenY });
+    });
+  });
+
+  nodesEl.querySelectorAll(".node-card[data-sosa]").forEach(card => {
+    card.addEventListener("click", e => {
+      if (dragMoved) return;
+      e.stopPropagation();
+      const sosa = Number(card.dataset.sosa);
+      const p = BY_SOSA.get(sosa);
+      openDrawer(p && p.implexe ? p.implexe : sosa);
+    });
+  });
+
+  if (options.anchorSosa && positions.has(options.anchorSosa) && options.anchorScreenY !== null) {
+    const after = positions.get(options.anchorSosa);
+    panX = targetPanX = options.anchorScreenX - after.x * scale;
+    panY = targetPanY = options.anchorScreenY - after.y * scale;
+    applyTransform();
+  } else if (options.fit) {
+    fitTree(false);
+  } else if (!options.keepView) {
+    if (visibleMaxRelGen <= 4) fitTree(false);
+    else centerOnMarie(positions);
+  } else {
+    applyTransform();
+  }
+}
+
+function centerOnMarie(positions) {
+  const m = (positions || lastPositions).get(rootSosa);
+  const vw = viewport.clientWidth || 1000;
+  const vh = viewport.clientHeight || 600;
+  if (m) {
+    if (treeDir === "up") {
+      panX = targetPanX = Math.round(vw / 2 - (m.x + 108) * scale);
+      panY = targetPanY = Math.round(vh - (m.y + 130) * scale);
+    } else if (treeDir === "down") {
+      panX = targetPanX = Math.round(vw / 2 - (m.x + 108) * scale);
+      panY = targetPanY = 24;
+    } else {
+      panX = targetPanX = 28;
+      panY = targetPanY = Math.round(vh / 2 - (m.y + 56) * scale);
+    }
+  }
+  targetScale = scale;
+  applyTransform();
+}
+
+function fitTree(animate = true) {
+  const vw = viewport.clientWidth || 1000;
+  const vh = viewport.clientHeight || 600;
+  const padX = 28;
+  const padY = 36;
+  const fitScale = Math.min(1.05, Math.max(MIN_SCALE, Math.min((vw - padX * 2) / lastBounds.w, (vh - padY) / lastBounds.h)));
+  const nx = Math.max(12, (vw - lastBounds.w * fitScale) / 2);
+  const ny = (treeDir === "up" || treeDir === "down") ? Math.max(12, (vh - lastBounds.h * fitScale) / 2) : Math.max(8, (vh - lastBounds.h * fitScale) / 2);
+  targetScale = fitScale;
+  targetPanX = nx;
+  targetPanY = ny;
+  if (animate) {
+    scheduleSmoothTransform();
+  } else {
+    scale = targetScale;
+    panX = targetPanX;
+    panY = targetPanY;
+    applyTransform();
+  }
+}
+
+function focusAncestor(sosa, openPanel = false) {
+  const p = BY_SOSA.get(sosa);
+  if (!p) return;
+  const resolved = p.implexe ? p.implexe : sosa;
+  // If ancestor isn't in current 4-gen window, smoothly shift the window so they're clearly visible!
+  if (!lastPositions.has(resolved)) {
+    const newRoot = resolved >= 8 ? Math.floor(resolved / 4) : 1;
+    rootSosa = BY_SOSA.has(newRoot) ? newRoot : 1;
+    resetExpandedToDepth(maxGen, rootSosa);
+    renderTree({ fit: true });
+  }
+  const pos = lastPositions.get(resolved);
+  if (pos) {
+    const vw = viewport.clientWidth || 1000;
+    const vh = viewport.clientHeight || 600;
+    const halfW = (treeDir === "up" || treeDir === "down") ? 108 : 124;
+    targetScale = Math.max(scale, 0.78);
+    targetPanX = Math.round(vw * 0.45 - (pos.x + halfW) * targetScale);
+    targetPanY = Math.round(vh * 0.45 - (pos.y + 56) * targetScale);
+    scheduleSmoothTransform();
+  }
+  if (openPanel) openDrawer(resolved);
+}
+
+function applyTransform() {
+  stage.style.transform = `translate(${panX}px, ${panY}px) scale(${scale})`;
+  // Adaptive magnifying glass ("effet loupe") so hovered cards always bloom up to crisp readable size!
+  const hoverZoom = Math.max(1.12, Math.min(2.15, 0.94 / Math.max(0.35, scale)));
+  viewport.style.setProperty("--hover-zoom", hoverZoom.toFixed(3));
+  if (treeDir === "up" || treeDir === "down") {
+    genBarInner.style.transform = `translateY(${panY}px) scale(${scale})`;
+  } else {
+    genBarInner.style.transform = `translateX(${panX}px) scale(${scale})`;
+  }
+  const pct = Math.round(scale * 100);
+  if (zoomSlider) zoomSlider.value = String(Math.min(150, Math.max(35, pct)));
+  if (zoomPct) zoomPct.textContent = pct + "%";
+}
+
+// Smooth Pan & Zoom (Mac trackpad-native: 2-finger scroll = pan, pinch / Cmd+scroll / slider = zoom)
+const MIN_SCALE = 0.35;
+const MAX_SCALE = 1.5;
+let targetScale = scale;
+let targetPanX = panX;
+let targetPanY = panY;
+let animFrame = null;
+
+function scheduleSmoothTransform() {
+  if (animFrame) return;
+  const step = () => {
+    const ease = 0.22;
+    const ds = targetScale - scale;
+    const dx = targetPanX - panX;
+    const dy = targetPanY - panY;
+    if (Math.abs(ds) < 0.0005 && Math.abs(dx) < 0.25 && Math.abs(dy) < 0.25) {
+      scale = targetScale;
+      panX = targetPanX;
+      panY = targetPanY;
+      applyTransform();
+      animFrame = null;
+      return;
+    }
+    scale += ds * ease;
+    panX += dx * ease;
+    panY += dy * ease;
+    applyTransform();
+    animFrame = requestAnimationFrame(step);
+  };
+  animFrame = requestAnimationFrame(step);
+}
+
+function zoomAt(factor, clientX, clientY) {
+  const rect = viewport.getBoundingClientRect();
+  const mx = clientX - rect.left;
+  const my = clientY - rect.top;
+  const next = Math.min(MAX_SCALE, Math.max(MIN_SCALE, targetScale * factor));
+  const ratio = next / targetScale;
+  targetPanX = mx - (mx - targetPanX) * ratio;
+  targetPanY = my - (my - targetPanY) * ratio;
+  targetScale = next;
+  scheduleSmoothTransform();
+}
+
+let dragging = false, dragMoved = false, startX = 0, startY = 0, downX = 0, downY = 0;
+viewport.addEventListener("mousedown", e => {
+  if (e.target.closest(".expand-btn")) return;
+  if (animFrame) { cancelAnimationFrame(animFrame); animFrame = null; }
+  dragging = true;
+  dragMoved = false;
+  targetScale = scale;
+  targetPanX = panX;
+  targetPanY = panY;
+  downX = e.clientX;
+  downY = e.clientY;
+  startX = e.clientX - panX;
+  startY = e.clientY - panY;
+});
+window.addEventListener("mousemove", e => {
+  if (!dragging) return;
+  if (Math.hypot(e.clientX - downX, e.clientY - downY) > 5) {
+    dragMoved = true;
+    viewport.classList.add("is-dragging");
+  }
+  if (!dragMoved) return;
+  panX = targetPanX = e.clientX - startX;
+  panY = targetPanY = e.clientY - startY;
+  applyTransform();
+});
+window.addEventListener("mouseup", () => {
+  dragging = false;
+  viewport.classList.remove("is-dragging");
+  setTimeout(() => { dragMoved = false; }, 20);
+});
+
+viewport.addEventListener("wheel", e => {
+  e.preventDefault();
+  let dx = e.deltaX;
+  let dy = e.deltaY;
+  if (e.deltaMode === 1) { dx *= 16; dy *= 16; }
+  else if (e.deltaMode === 2) { dx *= 240; dy *= 240; }
+
+  // Pinch on Mac trackpad (ctrlKey) or Cmd+wheel => smooth zoom
+  if (e.ctrlKey || e.metaKey) {
+    const clamped = Math.max(-50, Math.min(50, dy));
+    const factor = Math.exp(-clamped * 0.0055);
+    zoomAt(factor, e.clientX, e.clientY);
+  } else {
+    // 2-finger scroll / mouse wheel => smooth natural pan!
+    targetPanX -= dx;
+    targetPanY -= dy;
+    scheduleSmoothTransform();
+  }
+}, { passive: false });
+
+function zoomCenter(factor) {
+  const rect = viewport.getBoundingClientRect();
+  zoomAt(factor, rect.left + rect.width / 2, rect.top + rect.height / 2);
+}
+
+document.getElementById("zoomIn").onclick = () => zoomCenter(1.12);
+document.getElementById("zoomOut").onclick = () => zoomCenter(1 / 1.12);
+zoomSlider.addEventListener("input", () => {
+  const next = Number(zoomSlider.value) / 100;
+  const rect = viewport.getBoundingClientRect();
+  zoomAt(next / targetScale, rect.left + rect.width / 2, rect.top + rect.height / 2);
+});
+toggleDirBtn.onclick = () => {
+  treeDir = treeDir === "up" ? "down" : (treeDir === "down" ? "right" : "up");
+  renderTree({ fit: true });
+};
+document.getElementById("zoomFit").onclick = () => fitTree(true);
+document.getElementById("zoomReset").onclick = () => {
+  rootSosa = 1;
+  maxGen = 4;
+  document.getElementById("genDepth").value = "4";
+  resetExpandedToDepth(4, 1);
+  renderTree({ fit: true });
+};
+document.getElementById("genDepth").onchange = e => {
+  maxGen = Number(e.target.value);
+  resetExpandedToDepth(maxGen, rootSosa);
+  renderTree({ fit: maxGen <= 5 });
+};
+
+document.querySelectorAll(".pill[data-branch]").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".pill[data-branch]").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    currentBranch = btn.dataset.branch;
+    renderTree();
+  });
+});
+
+// --- DRAWER (ANCESTOR DOSSIER) ---
+const drawer = document.getElementById("drawer");
+const backdrop = document.getElementById("drawerBackdrop");
+
+function openDrawer(sosa) {
+  const p = BY_SOSA.get(sosa);
+  if (!p) return;
+  selectedSosa = sosa;
+  document.querySelectorAll(".node-card").forEach(c => c.classList.toggle("selected", Number(c.dataset.sosa) === sosa));
+
+  document.getElementById("drawerHero").style.backgroundImage = `url('${BRANCH_ILLUS[p.branch] || BRANCH_ILLUS.root}')`;
+  document.getElementById("drawerSosa").textContent = `Sosa ${p.sosa} · Génération ${p.gen} · ${BRANCH_LABEL[p.branch]}`;
+  document.getElementById("drawerName").textContent = p.name;
+
+  let html = "";
+  const hasParentsInTree = !p.implexe && (BY_SOSA.has(sosa * 2) || BY_SOSA.has(sosa * 2 + 1));
+  if (hasParentsInTree && sosa !== rootSosa) {
+    html += `<button class="drawer-root-btn" onclick="setTreeRoot(${sosa}, true)">↓ Voir les ${maxGen} générations à partir de ${p.name}</button>`;
+  }
+  html += `<div class="info-block">`;
+  if (p.occupation) html += `<div class="info-row"><strong>Profession :</strong> ${p.occupation}</div>`;
+  if (p.birthDate || p.birthPlace) html += `<div class="info-row"><strong>Naissance :</strong> ${p.birthDate || "?"}${p.birthPlace ? " — " + p.birthPlace : ""}</div>`;
+  if (p.spouse) html += `<div class="info-row"><strong>Union :</strong> ${p.spouse}${p.marriageDate ? " le " + p.marriageDate : ""}${p.marriagePlace ? " (" + shortPlace(p.marriagePlace) + ")" : ""}</div>`;
+  if (p.deathDate || p.deathPlace) html += `<div class="info-row"><strong>Décès :</strong> ${p.deathDate || "?"}${p.deathPlace ? " — " + p.deathPlace : ""}</div>`;
+  html += `</div>`;
+
+  if (p.story) {
+    html += `<div class="story-box">✦ ${p.story}</div>`;
+  }
+
+  // Family navigation
+  const father = BY_SOSA.get(sosa * 2);
+  const mother = BY_SOSA.get(sosa * 2 + 1);
+  const child = sosa > 1 ? BY_SOSA.get(Math.floor(sosa / 2)) : null;
+  const spouseSosa = sosa > 1 ? (sosa % 2 === 0 ? sosa + 1 : sosa - 1) : null;
+  const spouseObj = spouseSosa ? BY_SOSA.get(spouseSosa) : null;
+
+  const rels = [];
+  if (father) rels.push({ lbl: "Père", obj: father });
+  if (mother) rels.push({ lbl: "Mère", obj: mother });
+  if (spouseObj) rels.push({ lbl: "Conjoint", obj: spouseObj });
+  if (child) rels.push({ lbl: "Enfant (Sosa " + child.sosa + ")", obj: child });
+
+  if (rels.length) {
+    html += `<div class="drawer-section-title">Navigation familiale</div><div class="nav-links">`;
+    for (const r of rels) {
+      const targetSosa = r.obj.implexe || r.obj.sosa;
+      html += `<button class="rel-btn" onclick="focusAncestor(${targetSosa}, true)"><div class="rl-lbl">${r.lbl}</div><div class="rl-name">${r.obj.name}</div></button>`;
+    }
+    html += `</div>`;
+  }
+
+  // Brothers & sisters (fratrie)
+  const siblings = SIBLINGS_BY_SOSA.get(sosa) || [];
+  if (siblings.length) {
+    html += `<div class="drawer-section-title">Frères et sœurs (${siblings.length})</div><div class="nav-links">`;
+    for (const sib of siblings) {
+      const yrs = sib.birthYear ? ` (${sib.birthYear}${sib.deathYear ? "–" + sib.deathYear : ""})` : "";
+      html += `<button class="rel-btn" onclick="openRelativeDrawer('${sib.id}')"><div class="rl-lbl">${sib.relation}</div><div class="rl-name">${sib.name}${yrs}</div></button>`;
+    }
+    html += `</div>`;
+  }
+
+  // Other non-Sosa children of this parent
+  const extraChildren = CHILDREN_REL_BY_PARENT.get(sosa) || [];
+  if (extraChildren.length) {
+    html += `<div class="drawer-section-title">Autres enfants (${extraChildren.length})</div><div class="nav-links">`;
+    for (const ch of extraChildren) {
+      const yrs = ch.birthYear ? ` (${ch.birthYear}${ch.deathYear ? "–" + ch.deathYear : ""})` : "";
+      html += `<button class="rel-btn" onclick="openRelativeDrawer('${ch.id}')"><div class="rl-lbl">Enfant</div><div class="rl-name">${ch.name}${yrs}</div></button>`;
+    }
+    html += `</div>`;
+  }
+
+  if (p.localMedia && p.localMedia.length) {
+    html += `<div class="drawer-section-title">Actes &amp; Documents numérisés</div>`;
+    for (const m of p.localMedia) {
+      html += `<img class="drawer-media-thumb" src="${m.src}" alt="${m.title}" onclick="openLightbox('${m.src}', '${m.title.replace(/'/g, "\\'")}')">`;
+    }
+  }
+
+  if (p.geneanetActs && p.geneanetActs.length) {
+    html += `<div class="drawer-section-title">Archives en ligne</div>`;
+    for (const a of p.geneanetActs) {
+      html += `<div><a class="ext-link" href="${a.url}" target="_blank" rel="noopener">📜 ${a.label} ↗</a></div>`;
+    }
+  }
+
+  if (p.profileUrl) {
+    html += `<div style="margin-top:16px;padding-top:12px;border-top:1px solid var(--border);"><a class="ext-link" href="${p.profileUrl}" target="_blank" rel="noopener">Ouvrir la fiche complète sur Geneanet ↗</a></div>`;
+  }
+
+  document.getElementById("drawerBody").innerHTML = html;
+  drawer.classList.add("open");
+  backdrop.classList.add("open");
+}
+
+function openRelativeDrawer(relId) {
+  const r = REL_BY_ID.get(relId);
+  if (!r) return;
+  document.getElementById("drawerHero").style.backgroundImage = `url('${BRANCH_ILLUS[r.branch] || BRANCH_ILLUS.root}')`;
+  document.getElementById("drawerSosa").textContent = `${r.relation} · Génération ${r.gen} · ${BRANCH_LABEL[r.branch]}`;
+  document.getElementById("drawerName").textContent = r.name;
+
+  let html = `<div class="info-block">`;
+  if (r.occupation) html += `<div class="info-row"><strong>Profession :</strong> ${r.occupation}</div>`;
+  if (r.birthDate || r.birthPlace) html += `<div class="info-row"><strong>Naissance :</strong> ${r.birthDate || "?"}${r.birthPlace ? " — " + r.birthPlace : ""}</div>`;
+  if (r.spouse) html += `<div class="info-row"><strong>Union :</strong> ${r.spouse}${r.marriageDate ? " le " + r.marriageDate : ""}${r.marriagePlace ? " (" + shortPlace(r.marriagePlace) + ")" : ""}</div>`;
+  if (r.deathDate || r.deathPlace) html += `<div class="info-row"><strong>Décès :</strong> ${r.deathDate || "?"}${r.deathPlace ? " — " + r.deathPlace : ""}</div>`;
+  html += `</div>`;
+
+  if (r.story) html += `<div class="story-box">✦ ${r.story}</div>`;
+
+  const navBtns = [];
+  if (r.fatherSosa && BY_SOSA.has(r.fatherSosa)) {
+    const f = BY_SOSA.get(r.fatherSosa);
+    navBtns.push(`<button class="rel-btn" onclick="focusAncestor(${f.sosa}, true)"><div class="rl-lbl">Père</div><div class="rl-name">${f.name}</div></button>`);
+  }
+  if (r.motherSosa && BY_SOSA.has(r.motherSosa)) {
+    const m = BY_SOSA.get(r.motherSosa);
+    navBtns.push(`<button class="rel-btn" onclick="focusAncestor(${m.sosa}, true)"><div class="rl-lbl">Mère</div><div class="rl-name">${m.name}</div></button>`);
+  }
+  if (r.spouseId && REL_BY_ID.has(r.spouseId)) {
+    const sp = REL_BY_ID.get(r.spouseId);
+    navBtns.push(`<button class="rel-btn" onclick="openRelativeDrawer('${sp.id}')"><div class="rl-lbl">Conjoint</div><div class="rl-name">${sp.name}</div></button>`);
+  }
+  if (r.siblingOfSosa && BY_SOSA.has(r.siblingOfSosa)) {
+    const s = BY_SOSA.get(r.siblingOfSosa);
+    navBtns.push(`<button class="rel-btn" onclick="focusAncestor(${s.sosa}, true)"><div class="rl-lbl">Frère / Sœur (Sosa ${s.sosa})</div><div class="rl-name">${s.name}</div></button>`);
+    for (const other of (SIBLINGS_BY_SOSA.get(r.siblingOfSosa) || [])) {
+      if (other.id !== r.id) {
+        navBtns.push(`<button class="rel-btn" onclick="openRelativeDrawer('${other.id}')"><div class="rl-lbl">${other.relation}</div><div class="rl-name">${other.name}</div></button>`);
+      }
+    }
+  }
+  if (navBtns.length) {
+    html += `<div class="drawer-section-title">Famille proche</div><div class="nav-links">${navBtns.join("")}</div>`;
+  }
+  if (r.profileUrl) {
+    html += `<div style="margin-top:16px;padding-top:12px;border-top:1px solid var(--border);"><a class="ext-link" href="${r.profileUrl}" target="_blank" rel="noopener">Ouvrir la fiche complète sur Geneanet ↗</a></div>`;
+  }
+
+  document.getElementById("drawerBody").innerHTML = html;
+  drawer.classList.add("open");
+  backdrop.classList.add("open");
+}
+
+function closeDrawer() {
+  drawer.classList.remove("open");
+  backdrop.classList.remove("open");
+}
+document.getElementById("drawerClose").onclick = closeDrawer;
+backdrop.onclick = closeDrawer;
+
+// --- LIGHTBOX ---
+function openLightbox(src, caption) {
+  document.getElementById("lightboxImg").src = src;
+  document.getElementById("lightboxCap").textContent = caption || "";
+  document.getElementById("lightbox").classList.add("open");
+}
+function closeLightbox() {
+  document.getElementById("lightbox").classList.remove("open");
+}
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape") { closeLightbox(); closeDrawer(); }
+});
+
+// --- MAP OF FRANCE (OFFLINE ARCHIVAL SVG) ---
+function renderMap() {
+  // Project lat [42.0 .. 51.5], lng [-5.2 .. 8.5] to 640x620
+  const proj = (lat, lng) => {
+    const x = 40 + ((lng - (-5.2)) / (8.5 - (-5.2))) * 560;
+    const y = 580 - ((lat - 42.0) / (51.5 - 42.0)) * 540;
+    return [Math.round(x), Math.round(y)];
+  };
+
+  // Simplified authentic silhouette of metropolitan France
+  const francePoly = [
+    [51.08, 2.54], [50.95, 1.85], [50.15, 1.55], [49.70, 0.20], [49.65, -1.60],
+    [48.65, -1.60], [48.75, -3.50], [48.35, -4.75], [47.75, -4.35], [47.25, -2.50],
+    [46.30, -1.35], [45.60, -1.15], [44.65, -1.25], [43.38, -1.78], [42.80, -0.50],
+    [42.45, 1.75], [42.45, 3.15], [43.30, 3.55], [43.30, 5.40], [43.10, 6.45],
+    [43.75, 7.50], [44.75, 6.75], [45.90, 6.90], [46.40, 6.15], [47.55, 7.55],
+    [48.98, 8.20], [49.45, 6.35], [50.15, 4.75], [50.75, 3.25], [51.08, 2.54]
+  ].map(([la, lo]) => proj(la, lo).join(",")).join(" ");
+
+  const grouped = new Map();
+  for (const p of DATA) {
+    if (p.implexe || !p.coords) continue;
+    const key = p.coords.commune;
+    if (!grouped.has(key)) grouped.set(key, { ...p.coords, branch: p.branch, people: [] });
+    grouped.get(key).people.push(p);
+  }
+
+  let svg = `
+    <rect width="640" height="620" fill="#EFE7D5"/>
+    <polygon points="${francePoly}" fill="#FCF8EE" stroke="#BFA986" stroke-width="2.2" stroke-linejoin="round"/>
+  `;
+
+  // Migration arcs (visually telling the family story!)
+  const arcs = [
+    { from: [48.1558, -0.4028], to: [50.6225, 2.5447], color: "#8E3B2E" }, // Mayenne -> Saint-Venant
+    { from: [44.8039, 2.1414], to: [44.8886, 2.2386], color: "#375E45" }, // Lalaubie -> Pers
+    { from: [45.6308, -0.8511], to: [44.9222, 2.8383], color: "#2C5574" }, // Corme-Écluse -> Cantal
+    { from: [50.5081, 2.4733], to: [48.6972, 2.1873], color: "#8E3B2E" }, // Auchel -> Orsay
+    { from: [44.9261, 2.4406], to: [48.6972, 2.1873], color: "#375E45" }  // Aurillac -> Orsay
+  ];
+  for (const a of arcs) {
+    const [x1, y1] = proj(a.from[0], a.from[1]);
+    const [x2, y2] = proj(a.to[0], a.to[1]);
+    const cx = (x1 + x2) / 2 - 18;
+    const cy = (y1 + y2) / 2 - 18;
+    svg += `<path d="M ${x1} ${y1} Q ${cx} ${cy} ${x2} ${y2}" fill="none" stroke="${a.color}" stroke-width="1.5" stroke-dasharray="4 4" stroke-opacity="0.55"/>`;
+  }
+
+  // Regional callouts
+  const regions = [
+    { label: "Pas-de-Calais", lat: 50.95, lng: 3.6, color: "#8E3B2E" },
+    { label: "Île-de-France (Orsay)", lat: 49.08, lng: 3.45, color: "#7A542E" },
+    { label: "Charente-Maritime", lat: 45.75, lng: -2.4, color: "#2C5574" },
+    { label: "Lot & Cantal", lat: 44.35, lng: 2.3, color: "#375E45" }
+  ];
+  for (const r of regions) {
+    const [x, y] = proj(r.lat, r.lng);
+    svg += `<text x="${x}" y="${y}" font-family="-apple-system, sans-serif" font-size="11.5" font-weight="700" fill="${r.color}" text-anchor="middle">${r.label}</text>`;
+  }
+
+  // Pins
+  for (const [commune, info] of grouped.entries()) {
+    const [x, y] = proj(info.lat, info.lng);
+    const rad = Math.min(13, 4.5 + Math.sqrt(info.people.length) * 2.2);
+    const col = BRANCH_COLOR[info.branch] || "#7A542E";
+    svg += `
+      <g style="cursor:pointer;" onclick="highlightCommune('${commune.replace(/'/g, "\\'")}')">
+        <circle cx="${x}" cy="${y}" r="${rad}" fill="${col}" fill-opacity="0.82" stroke="#FCF9F2" stroke-width="1.8"/>
+        <title>${commune} (${info.people.length} ancêtre${info.people.length > 1 ? "s" : ""})</title>
+      </g>
+    `;
+  }
+  document.getElementById("franceSvg").innerHTML = svg;
+
+  // Commune list
+  const sorted = [...grouped.values()].sort((a, b) => b.people.length - a.people.length);
+  document.getElementById("communeList").innerHTML = sorted.map(c => `
+    <div class="commune-card" id="commune-${cssId(c.commune)}" style="border-left-color:${BRANCH_COLOR[c.branch]};">
+      <h4><span>${c.commune}</span><span class="c-count">${c.people.length} ancêtre${c.people.length > 1 ? "s" : ""}</span></h4>
+      <div class="commune-people">
+        ${c.people.map(p => `<button class="commune-chip" onclick="openDrawer(${p.sosa})">${p.name} (${p.birthYear || "?"})</button>`).join("")}
+      </div>
+    </div>
+  `).join("");
+}
+
+function cssId(str) { return str.toLowerCase().replace(/[^a-z0-9]/g, "-"); }
+function highlightCommune(name) {
+  const el = document.getElementById("commune-" + cssId(name));
+  if (el) {
+    el.scrollIntoView({ behavior: "smooth", block: "center" });
+    el.style.boxShadow = "0 0 0 3px rgba(154,118,72,0.5)";
+    setTimeout(() => { el.style.boxShadow = ""; }, 1800);
+  }
+}
+
+// --- TIMELINE & STORIES ---
+function renderTimeline() {
+  const milestones = DATA.filter(p => !p.implexe && p.story).sort((a, b) => (a.birthYear || 9999) - (b.birthYear || 9999));
+  document.getElementById("timelineList").innerHTML = milestones.map(p => `
+    <div class="tl-item" onclick="openDrawer(${p.sosa})">
+      <div class="tl-year">${p.birthDate || p.birthYear || ""} · ${shortPlace(p.birthPlace)} · Sosa ${p.sosa}</div>
+      <div class="tl-title">${p.name}</div>
+      <div class="tl-desc">${p.story}</div>
+    </div>
+  `).join("");
+}
+
+// --- GALLERY (DYNAMIC WITH LAZY LOADING & REGION FILTERS) ---
+let galleryCat = "all";
+function renderGallery() {
+  const allItems = window.ARBRE_GALLERY || [];
+  const items = galleryCat === "all" ? allItems : allItems.filter(it => it.cat === galleryCat);
+  document.getElementById("actsGallery").innerHTML = items.map(it => `
+    <div class="media-card" onclick="openLightbox('${it.src}', '${it.title.replace(/'/g, "\\'")}')">
+      <img src="${it.src}" alt="${it.title}" loading="lazy">
+      <div class="media-caption">
+        <h4>${it.title}</h4>
+        <p>${it.sub}</p>
+      </div>
+    </div>
+  `).join("");
+}
+document.querySelectorAll("#galleryFilters .pill").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll("#galleryFilters .pill").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    galleryCat = btn.dataset.gcat;
+    renderGallery();
+  });
+});
+
+// --- 3D VIEW ENGINE: ORGANIC OAK TREE & AMPHITHEATER OF TIME (100% OFFLINE RETINA) ---
+const stage3dWrap = document.getElementById("stage3dWrap");
+const canvas3d = document.getElementById("canvas3d");
+const ctx3d = canvas3d.getContext("2d");
+const tooltip3d = document.getElementById("hud3dTooltip");
+const hud3dTitle = document.getElementById("hud3dTitle");
+
+const BRANCH_3D = {
+  root: { main: "#E0B262", glow: "rgba(224,178,98,0.65)", card: "#FDF7EA", leaf: "rgba(218, 178, 92, 0.22)" },
+  pas_de_calais: { main: "#D96B57", glow: "rgba(217,107,87,0.58)", card: "#FDF5F2", leaf: "rgba(186, 92, 66, 0.24)" },
+  lot_cantal: { main: "#63B583", glow: "rgba(99,181,131,0.58)", card: "#F3FAF5", leaf: "rgba(74, 148, 96, 0.26)" },
+  charente_maritime: { main: "#5CA0D1", glow: "rgba(92,160,209,0.58)", card: "#F2F8FC", leaf: "rgba(72, 136, 170, 0.24)" }
+};
+
+const GEN_RADII = [0, 0, 128, 226, 330, 442, 560, 680, 800];
+const GEN_Y = [0, 0, 62, 128, 198, 272, 348, 426, 506];
+const GEN_ERA = ["", "Gén. 1 · 2008", "Gén. 2 · ~1965", "Gén. 3 · ~1935", "Gén. 4 · ~1900", "Gén. 5 · ~1865", "Gén. 6 · ~1830", "Gén. 7 · ~1795", "Gén. 8 · ~1760"];
+
+let mode3d = "amphitheater"; // "amphitheater" (Amphithéâtre) | "oak" (Chêne familial)
+const nodes3d = [];
+const node3dBySosa = new Map();
+const edges3d = [];
+const oakRoots3d = [];
+const oakFoliage3d = [];
+
+function hash01(seed) {
+  const x = Math.sin(seed * 127.1 + 311.7) * 43758.5453;
+  return x - Math.floor(x);
+}
+
+function build3DGraph() {
+  nodes3d.length = 0;
+  node3dBySosa.clear();
+  edges3d.length = 0;
+  oakRoots3d.length = 0;
+  oakFoliage3d.length = 0;
+
+  if (mode3d === "oak") {
+    // Organic 3D Oak Tree: Marie at trunk heart, branches spreading in a 360° dome crown
+    const oakR = [0, 0, 92, 190, 290, 385, 465, 520, 560];
+    const oakY = [0, 86, 168, 248, 326, 396, 452, 488, 512];
+
+    for (const p of DATA) {
+      if (p.implexe) continue;
+      const g = p.gen;
+      let x = 0, y = oakY[g] || 500, z = 0, angle = 0, r = oakR[g] || 550;
+      if (g > 1) {
+        const countInGen = Math.pow(2, g - 1);
+        const idx = p.sosa - countInGen;
+        // Full 360-degree organic canopy distribution with subtle deterministic wobble
+        const jitterA = (hash01(p.sosa * 3.1) - 0.5) * (0.28 / Math.sqrt(g));
+        const jitterR = 1 + (hash01(p.sosa * 7.3) - 0.5) * 0.16;
+        const jitterY = (hash01(p.sosa * 11.7) - 0.5) * 34;
+        angle = -Math.PI + ((idx + 0.5) / countInGen) * Math.PI * 2 + jitterA;
+        r = (oakR[g] || 550) * jitterR;
+        x = Math.sin(angle) * r;
+        z = -Math.cos(angle) * r;
+        // Natural dome crown arch (slight lift near upper inner crown, gentle droop on far rim)
+        y = (oakY[g] || 500) + jitterY - (g >= 7 ? 18 : 0);
+      }
+      const n = { sosa: p.sosa, gen: g, person: p, x, y, z, angle, r };
+      nodes3d.push(n);
+      node3dBySosa.set(p.sosa, n);
+
+      // Add painterly foliage clusters around canopy branches (gen >= 4)
+      if (g >= 4) {
+        const puffs = g >= 6 ? 2 : 1;
+        for (let k = 0; k < puffs; k++) {
+          const ox = (hash01(p.sosa * 13 + k * 5) - 0.5) * 58;
+          const oy = 14 + (hash01(p.sosa * 17 + k * 7) - 0.5) * 38;
+          const oz = (hash01(p.sosa * 19 + k * 3) - 0.5) * 58;
+          oakFoliage3d.push({
+            x: x + ox, y: y + oy, z: z + oz,
+            rad: 34 + hash01(p.sosa * 23 + k) * 34,
+            branch: p.branch,
+            sosa: p.sosa
+          });
+        }
+      }
+    }
+
+    // Sculpted ground roots radiating from base of trunk (0, 0, 0)
+    for (let i = 0; i < 8; i++) {
+      const a = (i / 8) * Math.PI * 2 + 0.25;
+      const len = 115 + (i % 3) * 32;
+      oakRoots3d.push({
+        x1: Math.sin(a) * 14, y1: 24, z1: -Math.cos(a) * 14,
+        cx: Math.sin(a + 0.14) * (len * 0.55), cy: 4, cz: -Math.cos(a + 0.14) * (len * 0.55),
+        x2: Math.sin(a - 0.08) * len, y2: -14, z2: -Math.cos(a - 0.08) * len,
+        w: 9 - (i % 2) * 2
+      });
+    }
+  } else {
+    // Grand 305-degree Amphitheater of Time
+    const spanRad = (305 * Math.PI) / 180;
+    for (const p of DATA) {
+      if (p.implexe) continue;
+      const g = p.gen;
+      const r = GEN_RADII[g] || 800;
+      const y = GEN_Y[g] || 500;
+      let x = 0, z = 0, angle = 0;
+      if (g > 1) {
+        const countInGen = Math.pow(2, g - 1);
+        const idx = p.sosa - countInGen;
+        const frac = (idx + 0.5) / countInGen;
+        angle = -spanRad / 2 + frac * spanRad;
+        x = Math.sin(angle) * r;
+        z = -Math.cos(angle) * r;
+      }
+      const n = { sosa: p.sosa, gen: g, person: p, x, y, z, angle, r };
+      nodes3d.push(n);
+      node3dBySosa.set(p.sosa, n);
+    }
+  }
+
+  for (const n of nodes3d) {
+    for (const parentSosa of [n.sosa * 2, n.sosa * 2 + 1]) {
+      const target = BY_SOSA.get(parentSosa);
+      const resolvedSosa = target && target.implexe ? target.implexe : parentSosa;
+      const pn = node3dBySosa.get(resolvedSosa);
+      if (pn) {
+        edges3d.push({ from: n, to: pn, branch: pn.person.branch, isImplexe: !!(target && target.implexe) });
+      }
+    }
+  }
+}
+build3DGraph();
+
+// Subtle golden archival dust particles
+const dust3d = Array.from({ length: 70 }, (_, i) => {
+  const a = (i * 2.39996) % (Math.PI * 2);
+  const rad = 80 + ((i * 73) % 760);
+  return {
+    x: Math.cos(a) * rad,
+    y: -40 + ((i * 59) % 580),
+    z: Math.sin(a) * rad,
+    size: 1 + (i % 3) * 0.65,
+    phase: i * 0.7
+  };
+});
+
+// 3D Camera state
+let cam3d = {
+  yaw: 0.0, targetYaw: 0.0,
+  pitch: 0.42, targetPitch: 0.42,
+  dist: 1220, targetDist: 1220,
+  lookX: 0, targetLookX: 0,
+  lookY: 200, targetLookY: 200,
+  lookZ: -120, targetLookZ: -120
+};
+let autoRotate3d = true;
+let branch3dFilter = "all";
+let hoveredSosa3d = null;
+let raf3d = null;
+let lastScreenNodes3d = [];
+
+function getLineageSet(sosa) {
+  const set = new Set();
+  if (!sosa) return set;
+  // Down to Marie (Sosa 1)
+  let cur = sosa;
+  while (cur >= 1) {
+    set.add(cur);
+    cur = Math.floor(cur / 2);
+  }
+  // Up to ancestors
+  const stack = [sosa * 2, sosa * 2 + 1];
+  while (stack.length) {
+    const a = stack.pop();
+    if (node3dBySosa.has(a) && !set.has(a)) {
+      set.add(a);
+      stack.push(a * 2, a * 2 + 1);
+    }
+  }
+  return set;
+}
+
+function resize3DCanvas() {
+  const rect = stage3dWrap.getBoundingClientRect();
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const w = Math.max(320, Math.round(rect.width));
+  const h = Math.max(320, Math.round(rect.height));
+  if (canvas3d.width !== w * dpr || canvas3d.height !== h * dpr) {
+    canvas3d.width = w * dpr;
+    canvas3d.height = h * dpr;
+  }
+  return { w, h, dpr };
+}
+
+function project3D(px, py, pz, w, h, cosY, sinY, cosP, sinP, fov) {
+  // Translate relative to look target
+  const dx = px - cam3d.lookX;
+  const dy = py - cam3d.lookY;
+  const dz = pz - cam3d.lookZ;
+  // Rotate yaw (around Y)
+  const rx = dx * cosY - dz * sinY;
+  const rz1 = dx * sinY + dz * cosY;
+  // Rotate pitch (around X)
+  const ry = dy * cosP - rz1 * sinP;
+  const rz = dy * sinP + rz1 * cosP;
+  // Camera distance along +Z
+  const depth = cam3d.dist - rz;
+  if (depth < 40) return null;
+  const k = fov / depth;
+  return {
+    sx: w / 2 + rx * k,
+    sy: h / 2 - ry * k,
+    scale: k,
+    depth
+  };
+}
+
+function drawRoundedRect(ctx, x, y, w, h, r) {
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.arcTo(x + w, y, x + w, y + h, r);
+  ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r);
+  ctx.arcTo(x, y, x + w, y, r);
+  ctx.closePath();
+}
+
+function render3DFrame(time) {
+  const { w, h, dpr } = resize3DCanvas();
+  ctx3d.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx3d.clearRect(0, 0, w, h);
+
+  if (autoRotate3d && !drag3d) {
+    cam3d.targetYaw += 0.0022;
+  }
+
+  // Smooth inertial camera interpolation
+  const ease = 0.12;
+  cam3d.yaw += (cam3d.targetYaw - cam3d.yaw) * ease;
+  cam3d.pitch += (cam3d.targetPitch - cam3d.pitch) * ease;
+  cam3d.dist += (cam3d.targetDist - cam3d.dist) * ease;
+  cam3d.lookX += (cam3d.targetLookX - cam3d.lookX) * ease;
+  cam3d.lookY += (cam3d.targetLookY - cam3d.lookY) * ease;
+  cam3d.lookZ += (cam3d.targetLookZ - cam3d.lookZ) * ease;
+
+  const cosY = Math.cos(cam3d.yaw), sinY = Math.sin(cam3d.yaw);
+  const cosP = Math.cos(cam3d.pitch), sinP = Math.sin(cam3d.pitch);
+  const fov = Math.min(w, h) * 1.15;
+
+  // 1. Floating golden dust motes
+  for (const d of dust3d) {
+    const yy = d.y + Math.sin(time * 0.0006 + d.phase) * 8;
+    const pr = project3D(d.x, yy, d.z, w, h, cosY, sinY, cosP, sinP, fov);
+    if (!pr) continue;
+    const alpha = Math.max(0.05, Math.min(0.45, 380 / pr.depth));
+    ctx3d.fillStyle = `rgba(229, 193, 128, ${alpha.toFixed(2)})`;
+    ctx3d.beginPath();
+    ctx3d.arc(pr.sx, pr.sy, Math.max(0.8, d.size * pr.scale * 1.1), 0, Math.PI * 2);
+    ctx3d.fill();
+  }
+
+  // 2. Backdrop Structure: Oak Trunk/Roots/Canopy OR Amphitheater Rings
+  const lineageSet = hoveredSosa3d ? getLineageSet(hoveredSosa3d) : null;
+
+  if (mode3d === "oak") {
+    // Soft mossy earth disc under the oak
+    const gnd = project3D(0, -14, 0, w, h, cosY, sinY, cosP, sinP, fov);
+    if (gnd) {
+      const rx = 210 * gnd.scale;
+      const ry = Math.max(18, rx * (0.28 + Math.abs(sinP) * 0.55));
+      const gr = ctx3d.createRadialGradient(gnd.sx, gnd.sy, 4, gnd.sx, gnd.sy, rx);
+      gr.addColorStop(0, "rgba(138, 102, 56, 0.34)");
+      gr.addColorStop(0.55, "rgba(76, 92, 62, 0.16)");
+      gr.addColorStop(1, "rgba(24, 18, 12, 0)");
+      ctx3d.save();
+      ctx3d.translate(gnd.sx, gnd.sy);
+      ctx3d.scale(1, ry / Math.max(1, rx));
+      ctx3d.fillStyle = gr;
+      ctx3d.beginPath();
+      ctx3d.arc(0, 0, rx, 0, Math.PI * 2);
+      ctx3d.fill();
+      ctx3d.restore();
+    }
+
+    // Organic roots radiating into the ground
+    for (const rt of oakRoots3d) {
+      const p0 = project3D(rt.x1, rt.y1, rt.z1, w, h, cosY, sinY, cosP, sinP, fov);
+      const pc = project3D(rt.cx, rt.cy, rt.cz, w, h, cosY, sinY, cosP, sinP, fov);
+      const p2 = project3D(rt.x2, rt.y2, rt.z2, w, h, cosY, sinY, cosP, sinP, fov);
+      if (!p0 || !pc || !p2) continue;
+      ctx3d.beginPath();
+      ctx3d.moveTo(p0.sx, p0.sy);
+      ctx3d.quadraticCurveTo(pc.sx, pc.sy, p2.sx, p2.sy);
+      ctx3d.strokeStyle = "#6B492D";
+      ctx3d.lineWidth = Math.max(2, rt.w * p0.scale * 1.15);
+      ctx3d.lineCap = "round";
+      ctx3d.stroke();
+    }
+
+    // Sculpted tapering oak trunk from ground (0,-8,0) to Marie (0,86,0)
+    const tBase = project3D(0, -10, 0, w, h, cosY, sinY, cosP, sinP, fov);
+    const tMid = project3D(0, 38, 0, w, h, cosY, sinY, cosP, sinP, fov);
+    const tTop = project3D(0, 92, 0, w, h, cosY, sinY, cosP, sinP, fov);
+    if (tBase && tMid && tTop) {
+      const wBase = Math.max(10, 30 * tBase.scale);
+      const wMid = Math.max(8, 22 * tMid.scale);
+      const wTop = Math.max(7, 17 * tTop.scale);
+      const tGrad = ctx3d.createLinearGradient(tBase.sx - wBase, tBase.sy, tBase.sx + wBase, tBase.sy);
+      tGrad.addColorStop(0, "#3D2717");
+      tGrad.addColorStop(0.42, "#7A5434");
+      tGrad.addColorStop(0.75, "#5A3C23");
+      tGrad.addColorStop(1, "#2D1C10");
+      ctx3d.beginPath();
+      ctx3d.moveTo(tBase.sx - wBase, tBase.sy);
+      ctx3d.quadraticCurveTo(tMid.sx - wMid, tMid.sy, tTop.sx - wTop, tTop.sy);
+      ctx3d.lineTo(tTop.sx + wTop, tTop.sy);
+      ctx3d.quadraticCurveTo(tMid.sx + wMid, tMid.sy, tBase.sx + wBase, tBase.sy);
+      ctx3d.closePath();
+      ctx3d.fillStyle = tGrad;
+      ctx3d.fill();
+      if (lineageSet) {
+        // Golden sap glow climbing the trunk when hovering an ancestor
+        ctx3d.beginPath();
+        ctx3d.moveTo(tBase.sx, tBase.sy);
+        ctx3d.lineTo(tTop.sx, tTop.sy);
+        ctx3d.strokeStyle = "rgba(245, 208, 138, 0.72)";
+        ctx3d.lineWidth = Math.max(2.5, 5 * tMid.scale);
+        ctx3d.stroke();
+      }
+    }
+
+    // Soft translucent painterly canopy foliage clouds (z-sorted)
+    const folProj = [];
+    for (const f of oakFoliage3d) {
+      const pr = project3D(f.x, f.y, f.z, w, h, cosY, sinY, cosP, sinP, fov);
+      if (pr) folProj.push({ f, pr });
+    }
+    folProj.sort((a, b) => b.pr.depth - a.pr.depth);
+    for (const { f, pr } of folProj) {
+      const inBranch = branch3dFilter === "all" || f.branch === branch3dFilter;
+      const rad = Math.max(10, f.rad * pr.scale);
+      const pal = BRANCH_3D[f.branch] || BRANCH_3D.lot_cantal;
+      ctx3d.save();
+      ctx3d.globalAlpha = lineageSet ? (lineageSet.has(f.sosa) ? 0.9 : 0.25) : (inBranch ? 0.85 : 0.16);
+      const fg = ctx3d.createRadialGradient(pr.sx, pr.sy, 2, pr.sx, pr.sy, rad);
+      fg.addColorStop(0, pal.leaf);
+      fg.addColorStop(1, "rgba(24, 18, 12, 0)");
+      ctx3d.fillStyle = fg;
+      ctx3d.beginPath();
+      ctx3d.arc(pr.sx, pr.sy, rad, 0, Math.PI * 2);
+      ctx3d.fill();
+      ctx3d.restore();
+    }
+  } else {
+    // Concentric Amphitheater Generation Rings
+    const spanRad = (305 * Math.PI) / 180;
+    for (let g = 2; g <= 8; g++) {
+      const r = GEN_RADII[g];
+      const y = GEN_Y[g];
+      ctx3d.beginPath();
+      let started = false;
+      const segs = 64;
+      for (let i = 0; i <= segs; i++) {
+        const a = -spanRad / 2 + (i / segs) * spanRad;
+        const pr = project3D(Math.sin(a) * r, y, -Math.cos(a) * r, w, h, cosY, sinY, cosP, sinP, fov);
+        if (!pr) { started = false; continue; }
+        if (!started) { ctx3d.moveTo(pr.sx, pr.sy); started = true; }
+        else ctx3d.lineTo(pr.sx, pr.sy);
+      }
+      ctx3d.strokeStyle = g <= 4 ? "rgba(212, 165, 89, 0.24)" : "rgba(212, 165, 89, 0.13)";
+      ctx3d.lineWidth = g <= 4 ? 1.2 : 0.9;
+      ctx3d.stroke();
+
+      // Era label at left end of ring
+      const lblA = -spanRad / 2 - 0.05;
+      const lp = project3D(Math.sin(lblA) * r, y, -Math.cos(lblA) * r, w, h, cosY, sinY, cosP, sinP, fov);
+      if (lp && lp.scale > 0.28) {
+        ctx3d.font = `600 ${Math.max(9, Math.min(12, Math.round(11 * lp.scale * 1.35)))}px -apple-system, sans-serif`;
+        ctx3d.fillStyle = "rgba(229, 193, 128, 0.62)";
+        ctx3d.textAlign = "right";
+        ctx3d.fillText(GEN_ERA[g], lp.sx - 6, lp.sy + 3);
+      }
+    }
+
+    // Central glow pedestal under Marie Guillemant (Sosa 1)
+    const centerP = project3D(0, -10, 0, w, h, cosY, sinY, cosP, sinP, fov);
+    if (centerP) {
+      const gr = ctx3d.createRadialGradient(centerP.sx, centerP.sy, 2, centerP.sx, centerP.sy, 72 * centerP.scale);
+      gr.addColorStop(0, "rgba(224, 178, 98, 0.45)");
+      gr.addColorStop(1, "rgba(224, 178, 98, 0)");
+      ctx3d.fillStyle = gr;
+      ctx3d.beginPath();
+      ctx3d.arc(centerP.sx, centerP.sy, 72 * centerP.scale, 0, Math.PI * 2);
+      ctx3d.fill();
+    }
+  }
+
+  // 3. 3D Connecting Branches / Arcs
+  for (const e of edges3d) {
+    const inBranch = branch3dFilter === "all" || e.branch === branch3dFilter || e.from.person.branch === "root";
+    const inLineage = lineageSet ? (lineageSet.has(e.from.sosa) && lineageSet.has(e.to.sosa)) : false;
+
+    const p0 = project3D(e.from.x, e.from.y, e.from.z, w, h, cosY, sinY, cosP, sinP, fov);
+    const p2 = project3D(e.to.x, e.to.y, e.to.z, w, h, cosY, sinY, cosP, sinP, fov);
+    if (!p0 || !p2) continue;
+
+    // Organic upward curve for Oak branches vs smooth arc for Amphitheater
+    const midX = mode3d === "oak" ? (e.from.x * 0.62 + e.to.x * 0.38) : (e.from.x + e.to.x) / 2;
+    const midY = mode3d === "oak" ? (e.from.y * 0.35 + e.to.y * 0.65 + 16) : ((e.from.y + e.to.y) / 2 + 18);
+    const midZ = mode3d === "oak" ? (e.from.z * 0.62 + e.to.z * 0.38) : (e.from.z + e.to.z) / 2;
+    const p1 = project3D(midX, midY, midZ, w, h, cosY, sinY, cosP, sinP, fov);
+    if (!p1) continue;
+
+    ctx3d.beginPath();
+    ctx3d.moveTo(p0.sx, p0.sy);
+    ctx3d.quadraticCurveTo(p1.sx, p1.sy, p2.sx, p2.sy);
+    ctx3d.lineCap = "round";
+
+    if (mode3d === "oak") {
+      // Tapering wooden oak limbs + golden sap-flow highlight
+      const woodWidths = [0, 14, 9.5, 6.2, 4.0, 2.5, 1.6, 1.1];
+      const baseW = (woodWidths[e.from.gen] || 1.1) * p0.scale;
+      if (inLineage) {
+        ctx3d.strokeStyle = "#F5D08A";
+        ctx3d.lineWidth = Math.max(2.6, baseW * 1.15);
+      } else {
+        ctx3d.strokeStyle = e.from.gen <= 3 ? "#8A623F" : "#775639";
+        ctx3d.globalAlpha = lineageSet ? 0.16 : (inBranch ? 0.78 : 0.12);
+        ctx3d.lineWidth = Math.max(0.9, baseW);
+      }
+    } else {
+      if (inLineage) {
+        ctx3d.strokeStyle = "#F5D08A";
+        ctx3d.lineWidth = 2.6;
+      } else {
+        const col = (BRANCH_3D[e.branch] || BRANCH_3D.root).main;
+        ctx3d.strokeStyle = col;
+        ctx3d.globalAlpha = lineageSet ? 0.12 : (inBranch ? 0.36 : 0.08);
+        ctx3d.lineWidth = e.from.gen <= 3 ? 1.5 : 1.0;
+      }
+    }
+    if (e.isImplexe) ctx3d.setLineDash([4, 4]);
+    ctx3d.stroke();
+    ctx3d.setLineDash([]);
+    ctx3d.globalAlpha = 1;
+  }
+
+  // 4. Project & Z-sort all 3D Ancestor Nodes (far -> near)
+  const projected = [];
+  for (const n of nodes3d) {
+    const pr = project3D(n.x, n.y, n.z, w, h, cosY, sinY, cosP, sinP, fov);
+    if (!pr) continue;
+    projected.push({ n, pr });
+  }
+  projected.sort((a, b) => b.pr.depth - a.pr.depth);
+
+  lastScreenNodes3d = [];
+
+  for (const { n, pr } of projected) {
+    const p = n.person;
+    const pal = BRANCH_3D[p.branch] || BRANCH_3D.root;
+    const isHovered = hoveredSosa3d === n.sosa;
+    const isSelected = selectedSosa === n.sosa;
+    const inLineage = lineageSet ? lineageSet.has(n.sosa) : false;
+    const inBranch = branch3dFilter === "all" || p.branch === branch3dFilter || p.branch === "root";
+    const alpha = lineageSet ? (inLineage ? 1 : 0.22) : (inBranch ? 1 : 0.18);
+
+    // Show full crisp parchment card for close/important/highlighted nodes, sleek glowing medallion when distant
+    const showCard = isHovered || isSelected || inLineage || n.gen <= 3 || pr.scale > 0.72;
+
+    ctx3d.save();
+    ctx3d.globalAlpha = alpha;
+
+    if (showCard) {
+      const cw = Math.max(94, Math.min(186, 162 * pr.scale * (n.sosa === 1 ? 1.18 : 1)));
+      const ch = Math.max(36, Math.min(62, 52 * pr.scale * (n.sosa === 1 ? 1.15 : 1)));
+      const rx = pr.sx - cw / 2;
+      const ry = pr.sy - ch / 2;
+
+      if (isHovered || isSelected || n.sosa === 1 || inLineage) {
+        ctx3d.shadowColor = isHovered || inLineage ? "rgba(245, 208, 138, 0.75)" : pal.glow;
+        ctx3d.shadowBlur = isHovered ? 22 : 14;
+      }
+
+      drawRoundedRect(ctx3d, rx, ry, cw, ch, 7);
+      ctx3d.fillStyle = n.sosa === 1 ? "#FFF9EB" : pal.card;
+      ctx3d.fill();
+      ctx3d.shadowBlur = 0;
+
+      ctx3d.lineWidth = isHovered || isSelected ? 2.2 : 1.2;
+      ctx3d.strokeStyle = isHovered || inLineage ? "#E5B968" : pal.main;
+      ctx3d.stroke();
+
+      // Left color stripe
+      ctx3d.fillStyle = pal.main;
+      drawRoundedRect(ctx3d, rx, ry, 4.5, ch, 3);
+      ctx3d.fill();
+
+      // Text inside card
+      ctx3d.textAlign = "left";
+      const padL = rx + 10;
+      const nameFontSize = Math.max(9.5, Math.min(13.5, Math.round(cw * 0.082)));
+      const subFontSize = Math.max(8, Math.min(10.5, Math.round(cw * 0.063)));
+
+      ctx3d.font = `700 ${nameFontSize}px Georgia, serif`;
+      ctx3d.fillStyle = "#292018";
+      const maxChars = Math.max(12, Math.floor((cw - 18) / (nameFontSize * 0.56)));
+      const label = p.name.length > maxChars ? p.name.slice(0, maxChars - 1) + "…" : p.name;
+      ctx3d.fillText(label, padL, ry + ch * 0.44);
+
+      ctx3d.font = `500 ${subFontSize}px -apple-system, sans-serif`;
+      ctx3d.fillStyle = "#6E5D4B";
+      const years = p.birthYear ? `${p.birthYear}${p.deathYear ? "–" + p.deathYear : ""}` : `Sosa ${p.sosa}`;
+      const hasAct = (p.localMedia && p.localMedia.length) || (p.geneanetActs && p.geneanetActs.length);
+      ctx3d.fillText(`Sosa ${p.sosa} · ${years}${hasAct ? " 📜" : ""}`, padL, ry + ch * 0.78);
+
+      lastScreenNodes3d.push({ n, x1: rx, y1: ry, x2: rx + cw, y2: ry + ch });
+    } else {
+      const rad = Math.max(4.5, Math.min(11, 9.5 * pr.scale));
+      ctx3d.shadowColor = pal.glow;
+      ctx3d.shadowBlur = 10;
+      ctx3d.fillStyle = pal.main;
+      ctx3d.beginPath();
+      ctx3d.arc(pr.sx, pr.sy, rad, 0, Math.PI * 2);
+      ctx3d.fill();
+      ctx3d.shadowBlur = 0;
+      ctx3d.lineWidth = 1.4;
+      ctx3d.strokeStyle = "#FCF9F2";
+      ctx3d.stroke();
+
+      lastScreenNodes3d.push({ n, x1: pr.sx - rad - 5, y1: pr.sy - rad - 5, x2: pr.sx + rad + 5, y2: pr.sy + rad + 5 });
+    }
+
+    ctx3d.restore();
+  }
+}
+
+function loop3D(time) {
+  if (activeViewName !== "tree3d") { raf3d = null; return; }
+  render3DFrame(time || 0);
+  raf3d = requestAnimationFrame(loop3D);
+}
+function start3DLoop() {
+  if (!raf3d) raf3d = requestAnimationFrame(loop3D);
+}
+function stop3DLoop() {
+  if (raf3d) { cancelAnimationFrame(raf3d); raf3d = null; }
+}
+
+function hitTest3D(clientX, clientY) {
+  const rect = canvas3d.getBoundingClientRect();
+  const mx = clientX - rect.left;
+  const my = clientY - rect.top;
+  // Reverse order (nearest first!)
+  for (let i = lastScreenNodes3d.length - 1; i >= 0; i--) {
+    const h = lastScreenNodes3d[i];
+    if (mx >= h.x1 && mx <= h.x2 && my >= h.y1 && my <= h.y2) return h.n;
+  }
+  return null;
+}
+
+function updateTooltip3D(node) {
+  if (!node) {
+    tooltip3d.classList.remove("show");
+    stage3dWrap.style.cursor = drag3d ? "grabbing" : "grab";
+    return;
+  }
+  const p = node.person;
+  const pal = BRANCH_3D[p.branch] || BRANCH_3D.root;
+  tooltip3d.style.borderLeftColor = pal.main;
+  tooltip3d.innerHTML = `
+    <div class="tt-sosa">Sosa ${p.sosa} · Gén. ${p.gen} · ${BRANCH_LABEL[p.branch]}</div>
+    <div class="tt-name">${p.name}</div>
+    <div class="tt-meta">${lifeSpan(p) || "Dates en cours"}${p.birthPlace ? "<br>" + shortPlace(p.birthPlace) : ""}${p.occupation ? " · " + p.occupation : ""}</div>
+  `;
+  tooltip3d.classList.add("show");
+  stage3dWrap.style.cursor = "pointer";
+}
+
+// 3D Orbit, Zoom & Click interactions
+let drag3d = false, drag3dMoved = false, d3x = 0, d3y = 0;
+stage3dWrap.addEventListener("mousedown", e => {
+  drag3d = true;
+  drag3dMoved = false;
+  d3x = e.clientX;
+  d3y = e.clientY;
+  autoRotate3d = false;
+  document.getElementById("cam3dAuto").textContent = "▶ Rotation";
+});
+window.addEventListener("mousemove", e => {
+  if (activeViewName !== "tree3d") return;
+  if (drag3d) {
+    const dx = e.clientX - d3x;
+    const dy = e.clientY - d3y;
+    if (Math.hypot(dx, dy) > 4) drag3dMoved = true;
+    d3x = e.clientX;
+    d3y = e.clientY;
+    cam3d.targetYaw += dx * 0.0065;
+    cam3d.targetPitch = Math.max(-0.25, Math.min(1.42, cam3d.targetPitch + dy * 0.0055));
+  } else {
+    const hit = hitTest3D(e.clientX, e.clientY);
+    hoveredSosa3d = hit ? hit.sosa : null;
+    updateTooltip3D(hit);
+  }
+});
+window.addEventListener("mouseup", e => {
+  if (!drag3d) return;
+  drag3d = false;
+  if (!drag3dMoved && activeViewName === "tree3d") {
+    const hit = hitTest3D(e.clientX, e.clientY);
+    if (hit) {
+      // Smoothly focus camera toward clicked ancestor and open their archival dossier!
+      cam3d.targetLookX = hit.x * 0.65;
+      cam3d.targetLookY = hit.y;
+      cam3d.targetLookZ = hit.z * 0.65;
+      cam3d.targetDist = Math.min(cam3d.targetDist, 760);
+      openDrawer(hit.sosa);
+    }
+  }
+});
+stage3dWrap.addEventListener("wheel", e => {
+  e.preventDefault();
+  let dy = e.deltaY;
+  if (e.deltaMode === 1) dy *= 16;
+  else if (e.deltaMode === 2) dy *= 240;
+  dy = Math.max(-60, Math.min(60, dy));
+  cam3d.targetDist = Math.max(360, Math.min(2000, cam3d.targetDist * Math.exp(dy * 0.0022)));
+}, { passive: false });
+
+function set3DOverviewCamera() {
+  if (mode3d === "oak") {
+    cam3d.targetYaw = 0.25; cam3d.targetPitch = 0.24; cam3d.targetDist = 1120;
+    cam3d.targetLookX = 0; cam3d.targetLookY = 255; cam3d.targetLookZ = 0;
+  } else {
+    cam3d.targetYaw = 0; cam3d.targetPitch = 0.42; cam3d.targetDist = 1220;
+    cam3d.targetLookX = 0; cam3d.targetLookY = 200; cam3d.targetLookZ = -120;
+  }
+}
+
+stage3dWrap.addEventListener("dblclick", set3DOverviewCamera);
+
+document.querySelectorAll(".pill-3d-mode[data-mode3d]").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".pill-3d-mode[data-mode3d]").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    mode3d = btn.dataset.mode3d;
+    hud3dTitle.textContent = mode3d === "oak" ? "Chêne familial 3D (1735 – 2008)" : "Amphithéâtre du Temps (1735 – 2008)";
+    build3DGraph();
+    set3DOverviewCamera();
+  });
+});
+
+document.getElementById("cam3dAuto").onclick = e => {
+  autoRotate3d = !autoRotate3d;
+  e.target.textContent = autoRotate3d ? "⏸ Rotation" : "▶ Rotation";
+};
+document.getElementById("cam3dAmph").onclick = set3DOverviewCamera;
+document.getElementById("cam3dTop").onclick = () => {
+  autoRotate3d = false;
+  document.getElementById("cam3dAuto").textContent = "▶ Rotation";
+  cam3d.targetYaw = 0; cam3d.targetPitch = 1.32; cam3d.targetDist = mode3d === "oak" ? 1320 : 1480;
+  cam3d.targetLookX = 0; cam3d.targetLookY = mode3d === "oak" ? 280 : 220; cam3d.targetLookZ = mode3d === "oak" ? 0 : -60;
+};
+document.getElementById("cam3dMarie").onclick = () => {
+  autoRotate3d = false;
+  document.getElementById("cam3dAuto").textContent = "▶ Rotation";
+  cam3d.targetYaw = 0; cam3d.targetPitch = 0.14; cam3d.targetDist = 480;
+  cam3d.targetLookX = 0; cam3d.targetLookY = mode3d === "oak" ? 105 : 38; cam3d.targetLookZ = mode3d === "oak" ? 0 : -40;
+};
+document.getElementById("cam3dIn").onclick = () => { cam3d.targetDist = Math.max(360, cam3d.targetDist * 0.84); };
+document.getElementById("cam3dOut").onclick = () => { cam3d.targetDist = Math.min(2000, cam3d.targetDist * 1.18); };
+
+document.querySelectorAll(".pill-3d[data-branch3d]").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".pill-3d[data-branch3d]").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    branch3dFilter = btn.dataset.branch3d;
+  });
+});
+
+renderTree();
+renderMap();
+renderTimeline();
+Object.assign(window, { openDrawer, closeDrawer, openRelativeDrawer, setTreeRoot, focusAncestor, openLightbox, closeLightbox, highlightCommune });
+renderGallery();
+}
+</script>
+</body>
+</html>
