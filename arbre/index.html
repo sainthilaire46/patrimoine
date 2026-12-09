@@ -1334,7 +1334,7 @@
       <div class="seal">MG</div>
       <div>
         <div class="brand-title">Carnet d'Archives — Marie &amp; Thibaut Guillemant</div>
-        <div class="brand-sub"><span id="statCount">120</span> personnes · 8 générations · 1735 – 2008 · 4 régions</div>
+        <div class="brand-sub"><span id="statCount">164</span> personnes · 9 générations · 1689 – 2008 · 4 régions</div>
       </div>
     </div>
 
@@ -1374,7 +1374,8 @@
           <option value="5">5 générations</option>
           <option value="6">6 générations</option>
           <option value="7">7 générations</option>
-          <option value="8">8 générations (complet)</option>
+          <option value="8">8 générations</option>
+          <option value="9">9 générations (complet)</option>
         </select>
         <button id="zoomOut" title="Dézoomer">−</button>
         <input id="zoomSlider" class="zoom-slider" type="range" min="35" max="150" value="95" title="Niveau de zoom">
@@ -1424,7 +1425,7 @@
     <div id="stage3dWrap" class="stage3d-wrap">
       <canvas id="canvas3d"></canvas>
       <div class="hud3d-legend">
-        <h4 id="hud3dTitle">Amphithéâtre du Temps (1735 – 2008)</h4>
+        <h4 id="hud3dTitle">Amphithéâtre du Temps (1689 – 2008)</h4>
         <div class="leg-row"><span class="dot" style="background:#E0B262;"></span>Marie &amp; Souche (centre bas)</div>
         <div class="leg-row"><span class="dot" style="background:#D96B57;"></span>Pas-de-Calais / Nord</div>
         <div class="leg-row"><span class="dot" style="background:#63B583;"></span>Lot &amp; Cantal</div>
@@ -1480,7 +1481,7 @@
     </div>
 
     <div class="map-card">
-      <h2>Chronique familiale (1735 – 2008)</h2>
+      <h2>Chronique familiale (1689 – 2008)</h2>
       <p class="lead">Les repères marquants et anecdotes vérifiées dans les archives.</p>
       <div id="timelineList" class="timeline-list"></div>
     </div>
@@ -1524,76 +1525,8 @@
   <div id="lightboxCap" class="lightbox-cap"></div>
 </div>
 
-<script src="data/tree_data.enc.js?v=1"></script>
+<script src="data/tree_data.js?v=5"></script>
 <script>
-async function decryptArbreBundle(password) {
-  const enc = window.ARBRE_ENCRYPTED;
-  const fromB64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
-  const keyMat = await crypto.subtle.importKey(
-    "raw",
-    new TextEncoder().encode(password),
-    "PBKDF2",
-    false,
-    ["deriveKey"]
-  );
-  const aesKey = await crypto.subtle.deriveKey(
-    { name: "PBKDF2", salt: fromB64(enc.salt), iterations: enc.iter, hash: "SHA-256" },
-    keyMat,
-    { name: "AES-GCM", length: 256 },
-    false,
-    ["decrypt"]
-  );
-  const plainBuf = await crypto.subtle.decrypt(
-    { name: "AES-GCM", iv: fromB64(enc.iv) },
-    aesKey,
-    fromB64(enc.ct)
-  );
-  return JSON.parse(new TextDecoder().decode(plainBuf));
-}
-
-function bootWithBundle(bundle) {
-  window.ARBRE_DATA = bundle.data;
-  window.ARBRE_RELATIVES = bundle.relatives;
-  window.ARBRE_GALLERY = bundle.gallery;
-  document.body.classList.remove("locked");
-  initArbreApp();
-}
-
-document.getElementById("authForm").addEventListener("submit", async e => {
-  e.preventDefault();
-  const pwd = document.getElementById("authPassword").value;
-  const errEl = document.getElementById("authErr");
-  errEl.textContent = "Déchiffrement en cours…";
-  try {
-    const bundle = await decryptArbreBundle(pwd);
-    sessionStorage.setItem("arbre_pwd_ok", pwd);
-    errEl.textContent = "";
-    bootWithBundle(bundle);
-  } catch (err) {
-    errEl.textContent = "Mot de passe incorrect.";
-    document.getElementById("authPassword").select();
-  }
-});
-
-document.getElementById("lockNowBtn").addEventListener("click", () => {
-  sessionStorage.removeItem("arbre_pwd_ok");
-  location.reload();
-});
-
-// Auto-unlock within the same browser tab session
-(async () => {
-  const saved = sessionStorage.getItem("arbre_pwd_ok");
-  if (saved) {
-    try {
-      const bundle = await decryptArbreBundle(saved);
-      bootWithBundle(bundle);
-    } catch {
-      sessionStorage.removeItem("arbre_pwd_ok");
-    }
-  }
-})();
-
-function initArbreApp() {
 const DATA = window.ARBRE_DATA || [];
 const RELATIVES = window.ARBRE_RELATIVES || [];
 const BY_SOSA = new Map(DATA.map(p => [p.sosa, p]));
@@ -1872,8 +1805,8 @@ function renderTree(options = {}) {
   svgEl.setAttribute("height", totalH);
 
   // Sticky generation headers showing TRUE generation numbers (Gén. 1..8)
-  const genLabels = ["Gén. 1 · Souche", "Gén. 2 · Parents", "Gén. 3 · Grands-parents", "Gén. 4 · Arrière-GP", "Gén. 5 · Trisaïeuls", "Gén. 6", "Gén. 7", "Gén. 8"];
-  const genShort = ["Gén. 1", "Gén. 2", "Gén. 3", "Gén. 4", "Gén. 5", "Gén. 6", "Gén. 7", "Gén. 8"];
+  const genLabels = ["Gén. 1 · Souche", "Gén. 2 · Parents", "Gén. 3 · Grands-parents", "Gén. 4 · Arrière-GP", "Gén. 5 · Trisaïeuls", "Gén. 6", "Gén. 7", "Gén. 8", "Gén. 9"];
+  const genShort = ["Gén. 1", "Gén. 2", "Gén. 3", "Gén. 4", "Gén. 5", "Gén. 6", "Gén. 7", "Gén. 8", "Gén. 9"];
   let genBarHtml = "";
   for (let rg = 1; rg <= visibleMaxRelGen; rg++) {
     const absGen = baseGen + rg - 1;
@@ -2672,9 +2605,9 @@ const BRANCH_3D = {
   charente_maritime: { main: "#5CA0D1", glow: "rgba(92,160,209,0.58)", card: "#F2F8FC", leaf: "rgba(72, 136, 170, 0.24)" }
 };
 
-const GEN_RADII = [0, 0, 128, 226, 330, 442, 560, 680, 800];
-const GEN_Y = [0, 0, 62, 128, 198, 272, 348, 426, 506];
-const GEN_ERA = ["", "Gén. 1 · 2008", "Gén. 2 · ~1965", "Gén. 3 · ~1935", "Gén. 4 · ~1900", "Gén. 5 · ~1865", "Gén. 6 · ~1830", "Gén. 7 · ~1795", "Gén. 8 · ~1760"];
+const GEN_RADII = [0, 0, 128, 226, 330, 442, 560, 680, 800, 920];
+const GEN_Y = [0, 0, 62, 128, 198, 272, 348, 426, 506, 588];
+const GEN_ERA = ["", "Gén. 1 · 2008", "Gén. 2 · ~1965", "Gén. 3 · ~1935", "Gén. 4 · ~1900", "Gén. 5 · ~1865", "Gén. 6 · ~1830", "Gén. 7 · ~1795", "Gén. 8 · ~1750", "Gén. 9 · ~1710"];
 
 let mode3d = "amphitheater"; // "amphitheater" (Amphithéâtre) | "oak" (Chêne familial)
 const nodes3d = [];
@@ -3009,7 +2942,7 @@ function render3DFrame(time) {
   } else {
     // Concentric Amphitheater Generation Rings
     const spanRad = (305 * Math.PI) / 180;
-    for (let g = 2; g <= 8; g++) {
+    for (let g = 2; g <= 9; g++) {
       const r = GEN_RADII[g];
       const y = GEN_Y[g];
       ctx3d.beginPath();
