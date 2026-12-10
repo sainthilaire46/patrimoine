@@ -351,6 +351,10 @@
                             class="nav-link hover:text-bronze-600 transition-colors duration-300 relative py-2 after:content-[''] after:absolute after:bottom-0 after:left-1/2 after:-translate-x-1/2 after:w-0 after:h-[1px] after:bg-bronze-500 after:transition-all after:duration-300 hover:after:w-full">BLOG
                             & ÉVÈNEMENTS</a>
                     </li>
+                    <li><a href="#contact" onclick="event.preventDefault(); showSection('association', 'contact-form')" id="nav-contact"
+                            class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-emerald-900 text-alabaster-50 hover:bg-bronze-600 transition-colors duration-300 text-[11px] tracking-widest shadow-sm">
+                            <i class="fas fa-envelope text-[10px]"></i>CONTACT</a>
+                    </li>
                 </ul>
 
                 <!-- Mobile Button -->
@@ -423,6 +427,8 @@
                 </div>
                 <a href="#association" onclick="showSection('association'); toggleMobileMenu()"
                     class="block text-xl font-serif italic text-emerald-900/80 hover:text-bronze-600">Association</a>
+                <a href="#contact" onclick="event.preventDefault(); showSection('association', 'contact-form'); toggleMobileMenu()"
+                    class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-emerald-900 text-alabaster-50 text-base font-sans font-medium hover:bg-bronze-600 transition-colors"><i class="fas fa-envelope text-xs"></i>Nous contacter</a>
                 <a href="#blog" onclick="showSection('blog'); toggleMobileMenu()"
                     class="block text-xl font-serif italic text-emerald-900/80 hover:text-bronze-600">Blog &
                     Évènements</a>
@@ -4996,7 +5002,7 @@
                     </div>
 
                     <!-- Contact Form -->
-                    <div class="bg-emerald-50 p-10 md:p-12 rounded-2xl shadow-xl reveal delay-100 h-full">
+                    <div id="contact-form" class="bg-emerald-50 p-10 md:p-12 rounded-2xl shadow-xl reveal delay-100 h-full scroll-mt-28">
                         <h3 class="font-serif text-3xl text-emerald-900 font-bold mb-8">Nous écrire</h3>
                         <form class="space-y-6" action="https://formsubmit.co/olivier.guillemant@gmail.com"
                             method="POST">
@@ -6785,6 +6791,22 @@
             const badge = document.getElementById('kings-count-badge');
             if (badge) badge.innerText = `${visibleCount} fiche${visibleCount > 1 ? 's' : ''} affichée${visibleCount > 1 ? 's' : ''}`;
         }
+    </script>
+
+    <!-- Floating Contact Pill -->
+    <a href="#contact" onclick="event.preventDefault(); showSection('association', 'contact-form')"
+        aria-label="Nous contacter"
+        class="fixed bottom-5 right-5 z-40 inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-emerald-900/95 text-alabaster-50 border border-bronze-500/50 shadow-lg hover:bg-bronze-600 hover:scale-105 transition-all duration-300 text-xs font-sans font-semibold tracking-wider uppercase backdrop-blur-sm">
+        <i class="fas fa-envelope text-bronze-400"></i>
+        <span>Nous contacter</span>
+    </a>
+
+    <script>
+        window.addEventListener('DOMContentLoaded', () => {
+            if (window.location.hash === '#contact') {
+                setTimeout(() => showSection('association', 'contact-form'), 120);
+            }
+        });
     </script>
 
     <script data-goatcounter="https://sainthilaire46.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
