@@ -5004,12 +5004,13 @@
                     <!-- Contact Form -->
                     <div id="contact-form" class="bg-emerald-50 p-10 md:p-12 rounded-2xl shadow-xl reveal delay-100 h-full scroll-mt-28">
                         <h3 class="font-serif text-3xl text-emerald-900 font-bold mb-8">Nous écrire</h3>
-                        <form id="association-contact-form" class="space-y-6" action="https://formsubmit.co/olivier.guillemant@gmail.com"
+                        <form id="association-contact-form" class="space-y-6" action="https://api.web3forms.com/submit"
                             method="POST">
-                            <!-- FormSubmit Configuration -->
-                            <input type="hidden" name="_subject" value="Nouveau message via le site Sainthilaire46.fr">
-                            <input type="hidden" name="_template" value="table">
-                            <input type="hidden" name="_captcha" value="false">
+                            <!-- Web3Forms Configuration -->
+                            <input type="hidden" name="access_key" value="fad3ebba-0971-44bf-ba9c-96af577e6bee">
+                            <input type="hidden" name="subject" value="Nouveau message via Sainthilaire46.fr">
+                            <input type="hidden" name="from_name" value="Site Sainthilaire46.fr">
+                            <input type="checkbox" name="botcheck" class="hidden" style="display:none">
 
                             <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                                 <div>
@@ -5099,10 +5100,10 @@
                                         btn.textContent = 'Envoi en cours…';
                                         statusEl.classList.add('hidden');
                                         const controller = new AbortController();
-                                        const timer = setTimeout(() => controller.abort(), 5000);
+                                        const timer = setTimeout(() => controller.abort(), 8000);
                                         try {
                                             const fd = new FormData(form);
-                                            const res = await fetch('https://formsubmit.co/ajax/' + dest, {
+                                            const res = await fetch('https://api.web3forms.com/submit', {
                                                 method: 'POST',
                                                 headers: { 'Accept': 'application/json' },
                                                 body: fd,
@@ -5110,7 +5111,7 @@
                                             });
                                             clearTimeout(timer);
                                             const data = await res.json().catch(() => ({}));
-                                            if (res.ok && (data.success === 'true' || data.success === true)) {
+                                            if (res.ok && data.success) {
                                                 statusEl.className = 'rounded-lg p-4 text-sm font-medium bg-emerald-100 text-emerald-900 border border-emerald-300';
                                                 statusEl.textContent = '✓ Merci ! Votre message a bien été envoyé à l\'association.';
                                                 form.reset();
