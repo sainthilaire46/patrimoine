@@ -5004,12 +5004,9 @@
                     <!-- Contact Form -->
                     <div id="contact-form" class="bg-emerald-50 p-10 md:p-12 rounded-2xl shadow-xl reveal delay-100 h-full scroll-mt-28">
                         <h3 class="font-serif text-3xl text-emerald-900 font-bold mb-8">Nous écrire</h3>
-                        <form id="association-contact-form" class="space-y-6" action="https://api.web3forms.com/submit"
+                        <form id="association-contact-form" class="space-y-6" action="https://script.google.com/macros/s/AKfycbwueOh0B8pCIoV5uWXPHRfNHhB-W4r2RGvzyvFLjigkusyVHuZftrDN5eqL7YcX9nw/exec"
                             method="POST">
-                            <!-- Web3Forms Configuration -->
-                            <input type="hidden" name="access_key" value="fad3ebba-0971-44bf-ba9c-96af577e6bee">
-                            <input type="hidden" name="subject" value="Nouveau message via Sainthilaire46.fr">
-                            <input type="hidden" name="from_name" value="Site Sainthilaire46.fr">
+                            <!-- Anti-spam honeypot -->
                             <input type="checkbox" name="botcheck" class="hidden" style="display:none">
 
                             <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -5100,13 +5097,12 @@
                                         btn.textContent = 'Envoi en cours…';
                                         statusEl.classList.add('hidden');
                                         const controller = new AbortController();
-                                        const timer = setTimeout(() => controller.abort(), 8000);
+                                        const timer = setTimeout(() => controller.abort(), 12000);
                                         try {
-                                            const fd = new FormData(form);
-                                            const res = await fetch('https://api.web3forms.com/submit', {
+                                            const params = new URLSearchParams(new FormData(form));
+                                            const res = await fetch(form.action, {
                                                 method: 'POST',
-                                                headers: { 'Accept': 'application/json' },
-                                                body: fd,
+                                                body: params,
                                                 signal: controller.signal
                                             });
                                             clearTimeout(timer);
