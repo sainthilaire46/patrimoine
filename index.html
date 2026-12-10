@@ -5049,10 +5049,15 @@
                                 class="w-full bg-emerald-700 text-white font-bold py-4 rounded-lg hover:bg-emerald-800 transition-all shadow-lg shadow-emerald-700/20 transform hover:-translate-y-1">Envoyer
                                 le message</button>
                             <div id="contact-status" class="hidden rounded-lg p-4 text-sm font-medium"></div>
-                            <div class="text-center pt-1">
+                            <div class="text-center pt-1 flex flex-wrap items-center justify-center gap-4">
                                 <button type="button" id="contact-mailto-fallback"
-                                    class="text-xs text-emerald-800/80 hover:text-bronze-600 underline underline-offset-4 transition-colors">
-                                    <i class="fas fa-paper-plane mr-1"></i>Ou ouvrir directement votre messagerie e-mail
+                                    class="text-xs text-emerald-800/90 hover:text-bronze-600 underline underline-offset-4 transition-colors">
+                                    <i class="fas fa-paper-plane mr-1"></i>Ouvrir votre messagerie e-mail
+                                </button>
+                                <span class="text-emerald-900/20">·</span>
+                                <button type="button" id="contact-copy-email"
+                                    class="text-xs text-emerald-800/90 hover:text-bronze-600 underline underline-offset-4 transition-colors">
+                                    <i class="fas fa-copy mr-1"></i>Copier l'adresse e-mail
                                 </button>
                             </div>
                         </form>
@@ -5062,15 +5067,28 @@
                                 const btn = document.getElementById('contact-submit-btn');
                                 const statusEl = document.getElementById('contact-status');
                                 const mailtoBtn = document.getElementById('contact-mailto-fallback');
+                                const copyBtn = document.getElementById('contact-copy-email');
                                 const dest = ['olivier.guillemant', 'gmail.com'].join('@');
 
+                                function openMailClient() {
+                                    const subj = form.querySelector('[name="sujet"]')?.value || 'Contact Saint-Hilaire';
+                                    const nom = form.querySelector('[name="nom"]')?.value || '';
+                                    const msg = form.querySelector('[name="message"]')?.value || '';
+                                    const body = (nom ? 'De : ' + nom + '\n\n' : '') + msg;
+                                    window.location.href = 'mailto:' + dest + '?subject=' + encodeURIComponent('[Sainthilaire46.fr] ' + subj) + '&body=' + encodeURIComponent(body);
+                                }
+
                                 if (mailtoBtn && form) {
-                                    mailtoBtn.addEventListener('click', () => {
-                                        const subj = form.querySelector('[name="sujet"]')?.value || 'Contact Saint-Hilaire';
-                                        const nom = form.querySelector('[name="nom"]')?.value || '';
-                                        const msg = form.querySelector('[name="message"]')?.value || '';
-                                        const body = (nom ? 'De : ' + nom + '\n\n' : '') + msg;
-                                        window.location.href = 'mailto:' + dest + '?subject=' + encodeURIComponent('[Sainthilaire46.fr] ' + subj) + '&body=' + encodeURIComponent(body);
+                                    mailtoBtn.addEventListener('click', openMailClient);
+                                }
+                                if (copyBtn) {
+                                    copyBtn.addEventListener('click', async () => {
+                                        try {
+                                            await navigator.clipboard.writeText(dest);
+                                            copyBtn.innerHTML = '<i class="fas fa-check mr-1"></i>Adresse copiée (' + dest + ')';
+                                        } catch (_) {
+                                            copyBtn.textContent = dest;
+                                        }
                                     });
                                 }
 
@@ -5080,24 +5098,30 @@
                                         btn.disabled = true;
                                         btn.textContent = 'Envoi en cours…';
                                         statusEl.classList.add('hidden');
+                                        const controller = new AbortController();
+                                        const timer = setTimeout(() => controller.abort(), 5000);
                                         try {
                                             const fd = new FormData(form);
                                             const res = await fetch('https://formsubmit.co/ajax/' + dest, {
                                                 method: 'POST',
                                                 headers: { 'Accept': 'application/json' },
-                                                body: fd
+                                                body: fd,
+                                                signal: controller.signal
                                             });
+                                            clearTimeout(timer);
                                             const data = await res.json().catch(() => ({}));
                                             if (res.ok && (data.success === 'true' || data.success === true)) {
                                                 statusEl.className = 'rounded-lg p-4 text-sm font-medium bg-emerald-100 text-emerald-900 border border-emerald-300';
                                                 statusEl.textContent = '✓ Merci ! Votre message a bien été envoyé à l\'association.';
                                                 form.reset();
                                             } else {
-                                                throw new Error(data.message || 'Activation ou vérification requise.');
+                                                throw new Error(data.message || 'Service indisponible');
                                             }
                                         } catch (err) {
+                                            clearTimeout(timer);
                                             statusEl.className = 'rounded-lg p-4 text-sm font-medium bg-amber-50 text-amber-900 border border-amber-300';
-                                            statusEl.innerHTML = 'L\'envoi automatique n\'a pas abouti (' + (err.message || 'réseau') + '). Cliquez sur <strong>« Ou ouvrir directement votre messagerie e-mail »</strong> ci-dessous pour envoyer votre message immédiatement.';
+                                            statusEl.innerHTML = 'Le serveur d\'envoi direct ne répond pas actuellement. Votre messagerie va s\'ouvrir avec le message pré-rempli, ou vous pouvez écrire à <strong>' + dest + '</strong>.';
+                                            openMailClient();
                                         } finally {
                                             statusEl.classList.remove('hidden');
                                             btn.disabled = false;
@@ -6862,7 +6886,13 @@
     <script>
         window.addEventListener('DOMContentLoaded', () => {
             if (window.location.hash === '#contact') {
-                setTimeout(() => showSection('association', 'contact-form'), 120);
+                setTimeout(() => {
+                    showSection('association');
+                    setTimeout(() => {
+                        const el = document.getElementById('contact-form');
+                        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    }, 180);
+                }, 100);
             }
         });
     </script>
