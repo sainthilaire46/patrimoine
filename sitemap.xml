@@ -2,22 +2,44 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://sainthilaire46.fr/</loc>
-    <lastmod>2025-12-29</lastmod>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
     <priority>1.00</priority>
   </url>
   <url>
-    <loc>https://sainthilaire46.fr/index.html</loc>
-    <lastmod>2025-12-29</lastmod>
-    <priority>0.80</priority>
+    <loc>https://sainthilaire46.fr/genealogie.html</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.90</priority>
+  </url>
+  <url>
+    <loc>https://sainthilaire46.fr/moulin_prat.html</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://sainthilaire46.fr/moulin_ressegue.html</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
   </url>
   <url>
     <loc>https://sainthilaire46.fr/bernadette_benne.html</loc>
-    <lastmod>2025-12-29</lastmod>
-    <priority>0.80</priority>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://sainthilaire46.fr/assistant.html</loc>
-    <lastmod>2025-12-29</lastmod>
-    <priority>0.50</priority>
+    <loc>https://sainthilaire46.fr/flyer_genealogie_2027.html</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://sainthilaire46.fr/bulletin_adhesion.html</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.60</priority>
   </url>
 </urlset>
