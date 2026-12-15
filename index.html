@@ -314,6 +314,9 @@
                             <li><a href="#bati-chateaux-general" onclick="showSection('bati-chateaux-general')"
                                     class="block px-6 py-3 text-xs tracking-widest uppercase hover:bg-bronze-50 hover:text-bronze-600 transition-colors">Les
                                     Châteaux des Alentours</a></li>
+                            <li><a href="#bati-vernaculaire" onclick="showSection('bati-vernaculaire')"
+                                    class="block px-6 py-3 text-xs tracking-widest uppercase hover:bg-bronze-50 hover:text-bronze-600 transition-colors">Petit
+                                    Patrimoine Vernaculaire</a></li>
                         </ul>
                     </li>
                     <li><a href="#botanique" onclick="showSection('botanique')" id="nav-botanique"
@@ -393,6 +396,10 @@
                             onclick="showSection('bati-chateaux-general'); toggleMobileMenu()"
                             class="block text-lg font-serif italic text-emerald-900/60 hover:text-bronze-600">Châteaux
                             des Alentours</a>
+                        <a href="#bati-vernaculaire"
+                            onclick="showSection('bati-vernaculaire'); toggleMobileMenu()"
+                            class="block text-lg font-serif italic text-emerald-900/60 hover:text-bronze-600">Petit
+                            Patrimoine Vernaculaire</a>
                     </div>
                 </div>
                 <a href="#botanique" onclick="showSection('botanique'); toggleMobileMenu()"
@@ -861,6 +868,88 @@
                             Château de Bessonies</h3>
                         <p class="text-sm text-emerald-900/60 mt-2">Le refuge du Maréchal Ney.</p>
                     </div>
+                </div>
+            </main>
+        </div>
+
+        <!-- SECTION: BATI - PETIT PATRIMOINE VERNACULAIRE -->
+        <div id="section-bati-vernaculaire" class="page-section hidden">
+            <div class="h-24 w-full"></div>
+            <main class="max-w-6xl mx-auto px-4 py-12">
+                <!-- Editorial Header -->
+                <div class="text-center max-w-4xl mx-auto mb-12 reveal">
+                    <span class="inline-block text-xs uppercase tracking-[0.28em] text-bronze-600 font-semibold mb-4">
+                        Patrimoine Bâti &middot; Haut-Ségala &middot; Grand-Figeac
+                    </span>
+                    <h2 class="text-4xl md:text-5xl font-serif text-emerald-950 italic leading-tight mb-6">
+                        Le Petit Patrimoine Vernaculaire
+                    </h2>
+                    <div class="w-24 h-[1px] bg-bronze-500 mx-auto mb-8"></div>
+                    <p class="text-emerald-900/75 leading-loose text-lg font-light mb-8">
+                        Calvaires, croix de chemin, fontaines, puits, chemin creux et bâti rural du Haut-Ségala&nbsp;:
+                        découvrez l'inventaire illustré des édifices publics et témoins de la vie quotidienne recensés sur la commune de Saint-Hilaire.
+                    </p>
+                    <div class="flex flex-wrap justify-center gap-3 text-xs text-emerald-900/80">
+                        <span class="inline-flex items-center gap-2 bg-[#faf7ef] border border-bronze-500/30 rounded-full px-4 py-2">
+                            <i class="fas fa-landmark text-bronze-600"></i>
+                            <span><strong>Commune :</strong> Saint-Hilaire (INSEE 46269)</span>
+                        </span>
+                        <span class="inline-flex items-center gap-2 bg-[#faf7ef] border border-bronze-500/30 rounded-full px-4 py-2">
+                            <i class="fas fa-folder-open text-bronze-600"></i>
+                            <span><strong>Inventaire :</strong> 8 fiches détaillées</span>
+                        </span>
+                        <span class="inline-flex items-center gap-2 bg-[#faf7ef] border border-bronze-500/30 rounded-full px-4 py-2">
+                            <i class="fas fa-camera text-bronze-600"></i>
+                            <span><strong>Archives :</strong> 25 photographies</span>
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Filters & Search Bar -->
+                <div class="bg-white/90 border border-stone-200/80 rounded-2xl shadow-sm p-4 md:p-5 mb-10 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+                    <div class="flex flex-wrap gap-2" role="tablist" aria-label="Filtrer le petit patrimoine par catégorie">
+                        <button type="button" data-vern-filter="all" onclick="setVernaculaireFilter(this, 'all')"
+                            class="vern-filter-btn px-3.5 py-2 rounded-full text-[11px] font-semibold tracking-wide uppercase transition-all bg-emerald-950 text-white border border-emerald-950 shadow-sm">
+                            Tout le patrimoine (8)
+                        </button>
+                        <button type="button" data-vern-filter="religieux" onclick="setVernaculaireFilter(this, 'religieux')"
+                            class="vern-filter-btn px-3.5 py-2 rounded-full text-[11px] font-semibold tracking-wide uppercase transition-all bg-[#faf7ef] text-emerald-950 border border-bronze-500/30 hover:border-bronze-500 hover:text-bronze-600">
+                            Calvaires &amp; Croix (3)
+                        </button>
+                        <button type="button" data-vern-filter="eau" onclick="setVernaculaireFilter(this, 'eau')"
+                            class="vern-filter-btn px-3.5 py-2 rounded-full text-[11px] font-semibold tracking-wide uppercase transition-all bg-[#faf7ef] text-emerald-950 border border-bronze-500/30 hover:border-bronze-500 hover:text-bronze-600">
+                            Fontaines &amp; Puits (3)
+                        </button>
+                        <button type="button" data-vern-filter="bati" onclick="setVernaculaireFilter(this, 'bati')"
+                            class="vern-filter-btn px-3.5 py-2 rounded-full text-[11px] font-semibold tracking-wide uppercase transition-all bg-[#faf7ef] text-emerald-950 border border-bronze-500/30 hover:border-bronze-500 hover:text-bronze-600">
+                            Chemin &amp; Bâti rural (2)
+                        </button>
+                    </div>
+                    <div class="relative w-full lg:w-64 flex-shrink-0">
+                        <i class="fas fa-search absolute left-4 top-1/2 -translate-y-1/2 text-bronze-500 text-xs"></i>
+                        <input type="search" id="vernaculaire-search" oninput="renderVernaculaireCards()"
+                            placeholder="Lieu-dit, nom, référence..."
+                            aria-label="Rechercher une fiche du petit patrimoine"
+                            class="w-full pl-10 pr-4 py-2.5 text-sm bg-[#faf7ef] border border-bronze-500/30 rounded-full text-emerald-950 placeholder-emerald-900/40 focus:outline-none focus:border-emerald-800 focus:bg-white transition-colors">
+                    </div>
+                </div>
+
+                <!-- Cards Grid -->
+                <div id="vernaculaire-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-8" aria-live="polite"></div>
+
+                <!-- Source & Contact Footer Note -->
+                <div class="mt-16 bg-[#faf7ef] border border-bronze-500/25 rounded-2xl p-6 md:p-8 flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+                    <div class="text-sm text-emerald-900/75 leading-relaxed">
+                        <p class="font-serif italic text-lg text-emerald-950 mb-1">Source de l'inventaire</p>
+                        <p>
+                            Données et photographies issues de la campagne de repérage du patrimoine vernaculaire
+                            (ancienne Communauté de Communes du Haut-Ségala, 2016 / Service Patrimoine Grand-Figeac).
+                        </p>
+                    </div>
+                    <button type="button" onclick="showSection('association', 'contact-form')"
+                        class="flex-shrink-0 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-lg bg-emerald-950 hover:bg-bronze-600 text-white text-xs font-semibold uppercase tracking-widest transition-colors shadow-sm">
+                        <i class="fas fa-envelope text-bronze-400"></i> Signaler un élément ou une photo
+                    </button>
                 </div>
             </main>
         </div>
@@ -6872,16 +6961,598 @@
         }
     </script>
 
+    <!-- MODALE FICHE DETAILLEE : PETIT PATRIMOINE VERNACULAIRE -->
+    <div id="vernaculaire-modal" role="dialog" aria-modal="true" aria-labelledby="vern-modal-title"
+        class="fixed inset-0 z-[95] hidden bg-emerald-950/80 backdrop-blur-sm overflow-y-auto p-3 sm:p-6"
+        onclick="if(event.target === this) closeVernaculaireModal()">
+        <div id="vernaculaire-sheet"
+            class="relative max-w-4xl mx-auto my-4 bg-white rounded-2xl shadow-2xl border border-bronze-500/30 overflow-hidden">
+            <!-- Modal Topbar -->
+            <div class="sticky top-0 z-20 bg-emerald-950 text-white px-5 sm:px-7 py-4 flex flex-wrap items-center justify-between gap-3 border-b border-bronze-500/30 no-print">
+                <div class="flex items-center gap-3">
+                    <span class="w-2 h-2 rounded-full bg-bronze-400"></span>
+                    <span id="vern-modal-top-id" class="text-xs uppercase tracking-[0.2em] text-amber-100/90 font-semibold"></span>
+                </div>
+                <div class="flex items-center gap-2.5">
+                    <button type="button" onclick="printVernaculaireSheet()"
+                        class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-white/10 hover:bg-white/20 text-white text-xs font-semibold tracking-wider uppercase transition-colors">
+                        <i class="fas fa-print text-bronze-400"></i> Imprimer la fiche
+                    </button>
+                    <button type="button" onclick="closeVernaculaireModal()" aria-label="Fermer la fiche"
+                        class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-bronze-600 hover:bg-bronze-500 text-white text-xs font-semibold tracking-wider uppercase transition-colors">
+                        Fermer <i class="fas fa-times"></i>
+                    </button>
+                </div>
+            </div>
+            <!-- Modal Content -->
+            <div id="vern-modal-content" class="p-6 sm:p-8 text-emerald-950"></div>
+        </div>
+    </div>
+
+    <style>
+        @media print {
+            body.printing-vernaculaire > *:not(#vernaculaire-modal) {
+                display: none !important;
+            }
+            body.printing-vernaculaire #vernaculaire-modal {
+                position: static !important;
+                background: #ffffff !important;
+                padding: 0 !important;
+                overflow: visible !important;
+                display: block !important;
+            }
+            body.printing-vernaculaire #vernaculaire-sheet {
+                box-shadow: none !important;
+                border: none !important;
+                margin: 0 !important;
+                max-width: 100% !important;
+            }
+            body.printing-vernaculaire .no-print {
+                display: none !important;
+            }
+        }
+    </style>
+
     <!-- Floating Contact Pill -->
     <a href="#contact" onclick="event.preventDefault(); showSection('association', 'contact-form')"
         aria-label="Nous contacter"
-        class="fixed bottom-5 right-5 z-40 inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-emerald-900/95 text-alabaster-50 border border-bronze-500/50 shadow-lg hover:bg-bronze-600 hover:scale-105 transition-all duration-300 text-xs font-sans font-semibold tracking-wider uppercase backdrop-blur-sm">
+        class="no-print fixed bottom-5 right-5 z-40 inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-emerald-900/95 text-alabaster-50 border border-bronze-500/50 shadow-lg hover:bg-bronze-600 hover:scale-105 transition-all duration-300 text-xs font-sans font-semibold tracking-wider uppercase backdrop-blur-sm">
         <i class="fas fa-envelope text-bronze-400"></i>
         <span>Nous contacter</span>
     </a>
 
     <script>
+        const VERNACULAIRE_DATA = [
+            {
+                id: "CL0146269",
+                slug: "calvaire-1",
+                nom: "Calvaire n°1",
+                sousTitre: "Calvaire du Bourg",
+                categorie: "religieux",
+                categorieLabel: "Patrimoine religieux",
+                lieuDit: "Le Bourg",
+                commune: "Saint-Hilaire (46210)",
+                insee: "46269",
+                canton: "Latronquière",
+                entite: "Ségala",
+                gps: "44°46' N, 2°09' E",
+                lambert: "X : 585498 — Y : 1975060",
+                altitude: "Non renseignée",
+                parcelle: "Parcelle n° 695",
+                visible: "Oui",
+                acces: "Se rendre à la mairie, installée dans les bâtiments de l'ancienne école. Le calvaire se situe juste en face du portail de la cour de récréation, de l'autre côté de la route.",
+                etat: "Bon état · Restauré",
+                etatBadge: "ok",
+                menaces: "Végétation environnante autour de la croix, intempéries",
+                remarquable: "Croix dressée sur socle maçonné en pierre locale au cœur d'un affleurement rocheux moussu.",
+                fonction: "Calvaire",
+                usage: "Monument patrimonial",
+                statut: "Public",
+                proprietaire: "Commune de Saint-Hilaire",
+                protection: "Aucune protection juridique",
+                restauration: "Oui (restauré)",
+                visites: "Oui (accès libre depuis la voie publique)",
+                datePhotos: "25 février 2016",
+                photos: [
+                    "images/patrimoine/calvaire-1-01.jpg",
+                    "images/patrimoine/calvaire-1-02.jpg",
+                    "images/patrimoine/calvaire-1-03.jpg",
+                    "images/patrimoine/calvaire-1-04.jpg"
+                ]
+            },
+            {
+                id: "CL0246269",
+                slug: "calvaire-2",
+                nom: "Calvaire n°2",
+                sousTitre: "Croix du cimetière",
+                categorie: "religieux",
+                categorieLabel: "Patrimoine religieux",
+                lieuDit: "Le Bourg (Cimetière)",
+                commune: "Saint-Hilaire (46210)",
+                insee: "46269",
+                canton: "Latronquière",
+                entite: "Ségala",
+                gps: "44°46' N, 2°10' E",
+                lambert: "X : 585441 — Y : 1975071",
+                altitude: "538 m",
+                parcelle: "Parcelle n° 697",
+                visible: "Oui",
+                acces: "Sortir de la cour de l'école en tournant à droite et continuer tout droit sur quelques mètres. Le calvaire se trouve à l'intérieur du cimetière communal, sur la gauche.",
+                etat: "Bon état",
+                etatBadge: "ok",
+                menaces: "Intempéries",
+                remarquable: "Croix monumentale de cimetière reposant sur un piédestal en pierre de taille.",
+                fonction: "Croix de cimetière",
+                usage: "Croix de cimetière",
+                statut: "Public",
+                proprietaire: "Commune de Saint-Hilaire",
+                protection: "Aucune protection juridique",
+                restauration: "Non renseignée",
+                visites: "Oui (libre aux heures d'ouverture du cimetière)",
+                datePhotos: "25 février 2016",
+                photos: [
+                    "images/patrimoine/calvaire-2-01.jpg",
+                    "images/patrimoine/calvaire-2-02.jpg"
+                ]
+            },
+            {
+                id: "C0146269",
+                slug: "croix-1",
+                nom: "Croix n°1",
+                sousTitre: "Croix de croisement",
+                categorie: "religieux",
+                categorieLabel: "Patrimoine religieux",
+                lieuDit: "Le Bourg (Carrefour vers Le Bastit)",
+                commune: "Saint-Hilaire (46210)",
+                insee: "46269",
+                canton: "Latronquière",
+                entite: "Ségala",
+                gps: "Non renseignées",
+                lambert: "Non renseignées",
+                altitude: "Non renseignée",
+                parcelle: "Non renseignée",
+                visible: "Oui",
+                acces: "Depuis l'église, se diriger vers la route en direction des hameaux du Bastit et de Groscassan. La croix se dresse à gauche, à l'entrée de l'intersection.",
+                etat: "Bon état",
+                etatBadge: "ok",
+                menaces: "Intempéries, érosion naturelle du granite",
+                remarquable: "Croix monolithe en granite taillé montée sur un haut socle maçonné en moellons du Ségala.",
+                fonction: "Croix de croisement",
+                usage: "Repère patrimonial de carrefour",
+                statut: "Public",
+                proprietaire: "Commune de Saint-Hilaire",
+                protection: "Aucune protection juridique",
+                restauration: "Non renseignée",
+                visites: "Oui (libre depuis la voie publique)",
+                datePhotos: "25 février 2016",
+                photos: [
+                    "images/patrimoine/croix-1-01.jpg"
+                ]
+            },
+            {
+                id: "F0146269",
+                slug: "fontaine-1",
+                nom: "Fontaine n°1",
+                sousTitre: "Fontaine et pompe du bourg",
+                categorie: "eau",
+                categorieLabel: "Patrimoine de l'eau",
+                lieuDit: "Le Bourg (Face à l'église)",
+                commune: "Saint-Hilaire (46210)",
+                insee: "46269",
+                canton: "Latronquière",
+                entite: "Ségala",
+                gps: "44°46' N, 2°09' E",
+                lambert: "X : 585621 — Y : 1974914",
+                altitude: "524 m",
+                parcelle: "Parcelle n° 841",
+                visible: "Oui",
+                acces: "La fontaine est aménagée le long du muret en pierre, directement en face de l'entrée de l'église de Saint-Hilaire.",
+                etat: "À restaurer · Menacé",
+                etatBadge: "warn",
+                menaces: "Intempéries",
+                remarquable: "Réservoir maçonné fermé par une porte en bois abritant une ancienne pompe à bras en fonte.",
+                fonction: "Fontaine du village",
+                usage: "Aucun usage actuel (projet de réhabilitation)",
+                statut: "Public",
+                proprietaire: "Commune de Saint-Hilaire",
+                protection: "Aucune protection juridique",
+                restauration: "Aucune à ce jour — La rénovation de cette fontaine est souhaitée par la mairie afin de participer à la redynamisation du bourg.",
+                visites: "Oui, sur demande auprès de la mairie",
+                datePhotos: "14 mars 2016",
+                photos: [
+                    "images/patrimoine/fontaine-1-01.jpg",
+                    "images/patrimoine/fontaine-1-02.jpg"
+                ]
+            },
+            {
+                id: "F0246269",
+                slug: "fontaine-2",
+                nom: "Fontaine n°2",
+                sousTitre: "Bélier hydraulique et retenue d'eau",
+                categorie: "eau",
+                categorieLabel: "Patrimoine de l'eau",
+                lieuDit: "Chemin entre Les Estialous et Groscassan",
+                commune: "Saint-Hilaire (46210)",
+                insee: "46269",
+                canton: "Latronquière",
+                entite: "Ségala",
+                gps: "Non renseignées",
+                lambert: "Non renseignées",
+                altitude: "Non renseignée",
+                parcelle: "Non renseignée",
+                visible: "Non (en sous-bois)",
+                acces: "Du bourg, prendre la direction du Bastit et de Groscassan. Laisser Le Bastit et Rouby, passer l'intersection des Estialous vers Groscassan. S'arrêter au premier chemin à gauche menant dans les bois et l'emprunter à pied : le bélier traverse le chemin et sa retenue d'eau se situe sur la droite.",
+                etat: "Vestiges · Menacé",
+                etatBadge: "warn",
+                menaces: "Intempéries, envahissement végétal et risque de disparition",
+                remarquable: "Construction en murets de pierre sèche bordant un chemin pédestre ; dispositif de bélier permettant une importante retenue d'eau qui servait également de lavoir.",
+                fonction: "Bélier hydraulique, retenue d'eau et ancien lavoir",
+                usage: "Aucun usage actuel",
+                statut: "Non précisé",
+                proprietaire: "Non renseigné",
+                protection: "Aucune protection juridique",
+                restauration: "Non",
+                visites: "Accès pédestre par le chemin forestier",
+                datePhotos: "25 février 2016",
+                photos: [
+                    "images/patrimoine/fontaine-2-01.jpg",
+                    "images/patrimoine/fontaine-2-02.jpg"
+                ]
+            },
+            {
+                id: "P0146269",
+                slug: "puits-1",
+                nom: "Puits n°1",
+                sousTitre: "Puits du hameau des Estialous",
+                categorie: "eau",
+                categorieLabel: "Patrimoine de l'eau",
+                lieuDit: "Les Estialous",
+                commune: "Saint-Hilaire (46210)",
+                insee: "46269",
+                canton: "Latronquière",
+                entite: "Ségala",
+                gps: "44°47' N, 2°09' E",
+                lambert: "X : 586273 — Y : 1975854",
+                altitude: "542 m",
+                parcelle: "Parcelle n° 605",
+                visible: "Oui",
+                acces: "Du bourg, prendre la direction du Bastit puis tourner à la 5e route à droite vers Les Estialous. Le puits se situe au milieu du hameau, derrière le petit bosquet arboré.",
+                etat: "Menacé · Envahi",
+                etatBadge: "warn",
+                menaces: "Végétation abondante (lierre et broussailles), activités humaines",
+                remarquable: "Margelle et maçonnerie en pierre locale accompagnées d'une auge monolithique creusée dans le granite.",
+                fonction: "Puits collectif du hameau",
+                usage: "Aucun usage actuel",
+                statut: "Non précisé",
+                proprietaire: "Non renseigné",
+                protection: "Aucune protection juridique",
+                restauration: "Aucune",
+                visites: "Visible au cœur du hameau",
+                datePhotos: "25 février 2016",
+                photos: [
+                    "images/patrimoine/puits-1-01.jpg",
+                    "images/patrimoine/puits-1-02.jpg"
+                ]
+            },
+            {
+                id: "CC0146269",
+                slug: "chemin-creux-1",
+                nom: "Chemin Creux n°1",
+                sousTitre: "Chemin creux et murets du Bastit",
+                categorie: "bati",
+                categorieLabel: "Voirie & Bâti rural",
+                lieuDit: "Le Bastit",
+                commune: "Saint-Hilaire (46210)",
+                insee: "46269",
+                canton: "Latronquière",
+                entite: "Ségala",
+                gps: "Non renseignées",
+                lambert: "Non renseignées",
+                altitude: "Non renseignée",
+                parcelle: "Non renseignée",
+                visible: "Oui",
+                acces: "Du bourg de Saint-Hilaire, prendre la direction du Bastit et de Groscassan, puis tourner à la première route à droite vers le lieu-dit Le Bastit. L'entrée du chemin creux se trouve tout en haut du hameau, au fond.",
+                etat: "Restauré · Bon état",
+                etatBadge: "ok",
+                menaces: "Intempéries, repousse de la végétation, défaut d'entretien régulier",
+                remarquable: "Murets de pierre sèche remarquablement conservés bordant le chemin en contrebas des parcelles agricoles, avec une zone bâtie semblant correspondre à une ancienne retenue d'eau. L'ensemble du hameau du Bastit constitue un ensemble architectural rural cohérent (habitations, granges, puits, sécadou, four à pain, travail à ferrer).",
+                fonction: "Chemin creux rural",
+                usage: "Chemin de randonnée pédestre",
+                statut: "Public",
+                proprietaire: "Commune / Domaine rural",
+                protection: "Aucune protection juridique",
+                restauration: "Oui — Travaux de nettoyage et de remise en accessibilité réalisés",
+                visites: "Oui (itinéraire de randonnée)",
+                datePhotos: "11 mars 2016",
+                photos: [
+                    "images/patrimoine/chemin-creux-1-01.jpg",
+                    "images/patrimoine/chemin-creux-1-02.jpg",
+                    "images/patrimoine/chemin-creux-1-03.jpg",
+                    "images/patrimoine/chemin-creux-1-04.jpg",
+                    "images/patrimoine/chemin-creux-1-05.jpg",
+                    "images/patrimoine/chemin-creux-1-06.jpg",
+                    "images/patrimoine/chemin-creux-1-07.jpg",
+                    "images/patrimoine/chemin-creux-1-08.jpg"
+                ]
+            },
+            {
+                id: "MA0146269",
+                slug: "maison-1",
+                nom: "Maison n°1",
+                sousTitre: "Maison ancienne du Bourg",
+                categorie: "bati",
+                categorieLabel: "Voirie & Bâti rural",
+                lieuDit: "Le Bourg (À droite de l'église)",
+                commune: "Saint-Hilaire (46210)",
+                insee: "46269",
+                canton: "Latronquière",
+                entite: "Ségala",
+                gps: "Non renseignées",
+                lambert: "Non renseignées",
+                altitude: "Non renseignée",
+                parcelle: "Non renseignée",
+                visible: "Oui",
+                acces: "Dans le bourg de Saint-Hilaire, la maison se trouve immédiatement à droite de l'église, à l'angle de la route menant aux hameaux du Bastit et de Groscassan.",
+                etat: "Mauvais état · Menacé",
+                etatBadge: "alert",
+                menaces: "Intempéries, risque d'effondrement",
+                remarquable: "Architecture vernaculaire en pierre du Ségala avec chaînages et linteaux en granite taillé, escalier d'entrée monolithique, portes et volets anciens en bois.",
+                fonction: "Habitation traditionnelle",
+                usage: "Aucun usage actuel (bâtiment vacant)",
+                statut: "Public",
+                proprietaire: "Commune de Saint-Hilaire",
+                protection: "Aucune protection juridique",
+                restauration: "Projet municipal : afin de redynamiser le centre-bourg, la création d'une Maison d'Accueil est envisagée, nécessitant la réhabilitation complète de l'édifice.",
+                visites: "Extérieur visible depuis la voie publique",
+                datePhotos: "9 mars 2016",
+                photos: [
+                    "images/patrimoine/maison-1-01.jpg",
+                    "images/patrimoine/maison-1-02.jpg",
+                    "images/patrimoine/maison-1-03.jpg",
+                    "images/patrimoine/maison-1-04.jpg"
+                ]
+            }
+        ];
+
+        let vernFilter = 'all';
+        let vernCurrentItem = null;
+        let vernPhotoIdx = 0;
+
+        function getVernBadgeClasses(badge) {
+            if (badge === 'ok') return 'bg-emerald-50 text-emerald-800 border-emerald-200';
+            if (badge === 'alert') return 'bg-red-50 text-red-800 border-red-200';
+            return 'bg-amber-50 text-amber-800 border-amber-200';
+        }
+
+        function setVernaculaireFilter(btn, cat) {
+            vernFilter = cat;
+            document.querySelectorAll('.vern-filter-btn').forEach(b => {
+                b.classList.remove('bg-emerald-950', 'text-white', 'border-emerald-950', 'shadow-sm');
+                b.classList.add('bg-[#faf7ef]', 'text-emerald-950', 'border-bronze-500/30');
+            });
+            btn.classList.add('bg-emerald-950', 'text-white', 'border-emerald-950', 'shadow-sm');
+            btn.classList.remove('bg-[#faf7ef]', 'text-emerald-950', 'border-bronze-500/30');
+            renderVernaculaireCards();
+        }
+
+        function renderVernaculaireCards() {
+            const grid = document.getElementById('vernaculaire-grid');
+            if (!grid) return;
+            const query = (document.getElementById('vernaculaire-search')?.value || '').trim().toLowerCase();
+
+            const filtered = VERNACULAIRE_DATA.filter(item => {
+                const matchCat = vernFilter === 'all' || item.categorie === vernFilter;
+                const haystack = [item.id, item.nom, item.sousTitre, item.lieuDit, item.fonction, item.remarquable, item.acces].join(' ').toLowerCase();
+                return matchCat && (!query || haystack.includes(query));
+            });
+
+            if (filtered.length === 0) {
+                grid.innerHTML = '<div class="col-span-full text-center py-16 text-emerald-900/60 font-serif italic text-xl">Aucune fiche ne correspond à votre recherche.</div>';
+                return;
+            }
+
+            grid.innerHTML = filtered.map(item => `
+                <article tabindex="0" onclick="openVernaculaireModal('${item.id}')"
+                    onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openVernaculaireModal('${item.id}')}"
+                    class="group bg-white rounded-xl overflow-hidden border border-stone-200/80 shadow-md hover:shadow-xl hover:-translate-y-1 transition-all duration-300 cursor-pointer flex flex-col">
+                    <div class="aspect-[4/3] overflow-hidden relative bg-stone-100">
+                        <img src="${item.photos[0]}" alt="${item.nom} — ${item.sousTitre} (${item.lieuDit})" loading="lazy"
+                            class="w-full h-full object-cover hover-zoom-img transition-transform duration-700">
+                        <div class="absolute inset-0 bg-gradient-to-t from-emerald-950/50 via-transparent to-transparent opacity-60 group-hover:opacity-40 transition-opacity"></div>
+                        <span class="absolute top-3 left-3 bg-emerald-950/85 backdrop-blur-sm text-white text-[10px] font-semibold uppercase tracking-widest px-3 py-1 rounded-full border border-white/15">
+                            ${item.categorieLabel}
+                        </span>
+                        <span class="absolute bottom-3 right-3 bg-black/65 backdrop-blur-sm text-white text-[11px] font-medium px-2.5 py-1 rounded-full inline-flex items-center gap-1.5">
+                            <i class="fas fa-camera text-bronze-400 text-[10px]"></i> ${item.photos.length} photo${item.photos.length > 1 ? 's' : ''}
+                        </span>
+                    </div>
+                    <div class="p-6 flex flex-col flex-grow">
+                        <div class="text-[11px] uppercase tracking-[0.18em] text-bronze-600 font-semibold mb-1">Réf. ${item.id}</div>
+                        <h3 class="text-2xl font-serif text-emerald-950 italic group-hover:text-bronze-600 transition-colors leading-snug">
+                            ${item.nom}
+                        </h3>
+                        <p class="text-sm font-medium text-emerald-900/80 mt-0.5 mb-3">${item.sousTitre}</p>
+                        <p class="text-xs text-emerald-900/65 flex items-start gap-2 mb-5">
+                            <i class="fas fa-map-marker-alt text-bronze-500 mt-0.5 flex-shrink-0"></i>
+                            <span>${item.lieuDit}</span>
+                        </p>
+                        <div class="mt-auto pt-4 border-t border-stone-100 flex items-center justify-between gap-2">
+                            <span class="text-[11px] font-semibold px-2.5 py-1 rounded-full border ${getVernBadgeClasses(item.etatBadge)}">
+                                ${item.etat}
+                            </span>
+                            <span class="text-xs font-semibold uppercase tracking-wider text-emerald-900 group-hover:text-bronze-600 transition-colors inline-flex items-center gap-1">
+                                Fiche <i class="fas fa-arrow-right text-[10px] group-hover:translate-x-1 transition-transform"></i>
+                            </span>
+                        </div>
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        function updateVernaculaireGallery() {
+            if (!vernCurrentItem) return;
+            const img = document.getElementById('vern-gallery-img');
+            const counter = document.getElementById('vern-gallery-counter');
+            if (img) {
+                img.src = vernCurrentItem.photos[vernPhotoIdx];
+                img.alt = `${vernCurrentItem.nom} — Vue ${vernPhotoIdx + 1}/${vernCurrentItem.photos.length}`;
+            }
+            if (counter) {
+                counter.textContent = `Cliché ${vernPhotoIdx + 1} / ${vernCurrentItem.photos.length} · Prise de vue : ${vernCurrentItem.datePhotos}`;
+            }
+            document.querySelectorAll('.vern-thumb').forEach((t, idx) => {
+                t.classList.toggle('ring-2', idx === vernPhotoIdx);
+                t.classList.toggle('ring-bronze-500', idx === vernPhotoIdx);
+                t.classList.toggle('opacity-100', idx === vernPhotoIdx);
+                t.classList.toggle('opacity-60', idx !== vernPhotoIdx);
+            });
+        }
+
+        function changeVernaculairePhoto(delta) {
+            if (!vernCurrentItem) return;
+            const total = vernCurrentItem.photos.length;
+            vernPhotoIdx = (vernPhotoIdx + delta + total) % total;
+            updateVernaculaireGallery();
+        }
+
+        function selectVernaculairePhoto(idx) {
+            vernPhotoIdx = idx;
+            updateVernaculaireGallery();
+        }
+
+        function openVernaculaireModal(id) {
+            const item = VERNACULAIRE_DATA.find(x => x.id === id);
+            if (!item) return;
+            vernCurrentItem = item;
+            vernPhotoIdx = 0;
+
+            document.getElementById('vern-modal-top-id').textContent = `Fiche n° ${item.id} · ${item.categorieLabel}`;
+            const hasMulti = item.photos.length > 1;
+            const thumbsHtml = hasMulti ? `
+                <div class="flex flex-wrap gap-2 mt-3 no-print">
+                    ${item.photos.map((src, idx) => `
+                        <img src="${src}" onclick="selectVernaculairePhoto(${idx})"
+                            class="vern-thumb w-16 h-12 object-cover rounded-md cursor-pointer transition-all ${idx === 0 ? 'ring-2 ring-bronze-500 opacity-100' : 'opacity-60 hover:opacity-100'}"
+                            alt="Miniature ${idx + 1}">
+                    `).join('')}
+                </div>
+            ` : '';
+
+            document.getElementById('vern-modal-content').innerHTML = `
+                <div class="mb-6 pb-5 border-b border-stone-200">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                        <span class="text-xs uppercase tracking-[0.2em] text-bronze-600 font-semibold">${item.entite} · Commune de ${item.commune}</span>
+                        <span class="text-xs font-semibold px-3 py-1 rounded-full border ${getVernBadgeClasses(item.etatBadge)}">${item.etat}</span>
+                    </div>
+                    <h2 id="vern-modal-title" class="text-3xl sm:text-4xl font-serif italic text-emerald-950 leading-tight">${item.nom} — ${item.sousTitre}</h2>
+                    <p class="text-sm text-emerald-900/70 mt-1.5 flex items-center gap-2">
+                        <i class="fas fa-map-marker-alt text-bronze-500"></i> Lieu-dit : <strong>${item.lieuDit}</strong>
+                    </p>
+                </div>
+
+                <!-- Photo Gallery -->
+                <div class="mb-7">
+                    <div class="relative bg-emerald-950/95 rounded-xl overflow-hidden flex items-center justify-center min-h-[260px] max-h-[460px]">
+                        ${hasMulti ? '<button type="button" onclick="changeVernaculairePhoto(-1)" aria-label="Photo précédente" class="no-print absolute left-3 top-1/2 -translate-y-1/2 z-10 w-10 h-10 rounded-full bg-white/90 hover:bg-white text-emerald-950 shadow-lg flex items-center justify-center transition-all"><i class="fas fa-chevron-left"></i></button>' : ''}
+                        <img id="vern-gallery-img" src="${item.photos[0]}" alt="${item.nom}"
+                            onclick="openLightbox(this.src, '${item.nom.replace(/'/g, "\\'")} — ${item.sousTitre.replace(/'/g, "\\'")} (${item.lieuDit.replace(/'/g, "\\'")})')"
+                            title="Cliquer pour agrandir en plein écran"
+                            class="max-h-[460px] w-auto object-contain cursor-zoom-in">
+                        ${hasMulti ? '<button type="button" onclick="changeVernaculairePhoto(1)" aria-label="Photo suivante" class="no-print absolute right-3 top-1/2 -translate-y-1/2 z-10 w-10 h-10 rounded-full bg-white/90 hover:bg-white text-emerald-950 shadow-lg flex items-center justify-center transition-all"><i class="fas fa-chevron-right"></i></button>' : ''}
+                    </div>
+                    <div class="flex flex-wrap items-center justify-between gap-2 mt-2.5 text-xs text-emerald-900/65">
+                        <span id="vern-gallery-counter">Cliché 1 / ${item.photos.length} · Prise de vue : ${item.datePhotos}</span>
+                        <span>Visible depuis la voie publique : <strong class="text-emerald-950">${item.visible}</strong></span>
+                    </div>
+                    ${thumbsHtml}
+                </div>
+
+                <!-- Structured Info Blocks -->
+                <div class="grid md:grid-cols-3 gap-4 mb-5">
+                    <div class="bg-[#faf7ef] border border-bronze-500/25 rounded-xl p-4">
+                        <h3 class="font-serif italic text-lg text-emerald-950 pb-2 mb-3 border-b border-bronze-500/20">Localisation &amp; Cadastre</h3>
+                        <ul class="space-y-1.5 text-xs text-emerald-900/80">
+                            <li><strong class="text-emerald-950">Commune :</strong> ${item.commune} (INSEE ${item.insee})</li>
+                            <li><strong class="text-emerald-950">Canton :</strong> ${item.canton} · ${item.entite}</li>
+                            <li><strong class="text-emerald-950">Lieu-dit :</strong> ${item.lieuDit}</li>
+                            <li><strong class="text-emerald-950">Cadastre :</strong> ${item.parcelle}</li>
+                        </ul>
+                    </div>
+                    <div class="bg-[#faf7ef] border border-bronze-500/25 rounded-xl p-4">
+                        <h3 class="font-serif italic text-lg text-emerald-950 pb-2 mb-3 border-b border-bronze-500/20">Coordonnées</h3>
+                        <ul class="space-y-1.5 text-xs text-emerald-900/80">
+                            <li><strong class="text-emerald-950">GPS :</strong> ${item.gps}</li>
+                            <li><strong class="text-emerald-950">Lambert II :</strong> ${item.lambert}</li>
+                            <li><strong class="text-emerald-950">Altitude (Z) :</strong> ${item.altitude}</li>
+                            <li><strong class="text-emerald-950">Visibilité :</strong> ${item.visible}</li>
+                        </ul>
+                    </div>
+                    <div class="bg-[#faf7ef] border border-bronze-500/25 rounded-xl p-4">
+                        <h3 class="font-serif italic text-lg text-emerald-950 pb-2 mb-3 border-b border-bronze-500/20">Statut &amp; Conservation</h3>
+                        <ul class="space-y-1.5 text-xs text-emerald-900/80">
+                            <li><strong class="text-emerald-950">Propriétaire :</strong> ${item.statut} (${item.proprietaire})</li>
+                            <li><strong class="text-emerald-950">Protection :</strong> ${item.protection}</li>
+                            <li><strong class="text-emerald-950">Fonction :</strong> ${item.fonction}</li>
+                            <li><strong class="text-emerald-950">Usage :</strong> ${item.usage}</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Detailed Text Blocks -->
+                <div class="space-y-4 text-sm text-emerald-900/85 leading-relaxed">
+                    <div class="bg-stone-50 border border-stone-200/80 rounded-xl p-5">
+                        <h3 class="font-serif italic text-xl text-emerald-950 mb-2">Accès sur le terrain</h3>
+                        <p>${item.acces}</p>
+                    </div>
+                    <div class="bg-stone-50 border border-stone-200/80 rounded-xl p-5">
+                        <h3 class="font-serif italic text-xl text-emerald-950 mb-2">Description &amp; Éléments remarquables</h3>
+                        <p>${item.remarquable}</p>
+                    </div>
+                    <div class="bg-stone-50 border border-stone-200/80 rounded-xl p-5">
+                        <h3 class="font-serif italic text-xl text-emerald-950 mb-2">État sanitaire, vulnérabilités &amp; valorisation</h3>
+                        <p><strong class="text-emerald-950">Vulnérabilité / menaces :</strong> ${item.menaces}.</p>
+                        <p class="mt-2"><strong class="text-emerald-950">Restauration / projet :</strong> ${item.restauration}</p>
+                        <p class="mt-2"><strong class="text-emerald-950">Conditions de visite :</strong> ${item.visites}</p>
+                    </div>
+                </div>
+
+                <div class="mt-6 pt-4 border-t border-dashed border-stone-300 flex flex-wrap justify-between gap-2 text-[11px] text-emerald-900/55">
+                    <span>Inventaire du patrimoine vernaculaire — CC Haut-Ségala (campagne 2016) / Grand-Figeac</span>
+                    <span>Identifiant : ${item.id}</span>
+                </div>
+            `;
+
+            const modal = document.getElementById('vernaculaire-modal');
+            modal.classList.remove('hidden');
+            modal.scrollTop = 0;
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeVernaculaireModal() {
+            const modal = document.getElementById('vernaculaire-modal');
+            if (modal) modal.classList.add('hidden');
+            document.body.style.overflow = '';
+            vernCurrentItem = null;
+        }
+
+        function printVernaculaireSheet() {
+            document.body.classList.add('printing-vernaculaire');
+            window.print();
+            setTimeout(() => document.body.classList.remove('printing-vernaculaire'), 500);
+        }
+
+        document.addEventListener('keydown', e => {
+            const modal = document.getElementById('vernaculaire-modal');
+            if (!modal || modal.classList.contains('hidden')) return;
+            const lb = document.getElementById('lightbox');
+            if (lb && !lb.classList.contains('hidden')) return;
+            if (e.key === 'Escape') closeVernaculaireModal();
+            if (e.key === 'ArrowLeft') changeVernaculairePhoto(-1);
+            if (e.key === 'ArrowRight') changeVernaculairePhoto(1);
+        });
+
         window.addEventListener('DOMContentLoaded', () => {
+            renderVernaculaireCards();
             if (window.location.hash === '#contact') {
                 setTimeout(() => {
                     showSection('association');
@@ -6890,6 +7561,8 @@
                         if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
                     }, 180);
                 }, 100);
+            } else if (window.location.hash === '#bati-vernaculaire') {
+                setTimeout(() => showSection('bati-vernaculaire'), 100);
             }
         });
     </script>
