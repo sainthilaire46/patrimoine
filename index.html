@@ -3546,6 +3546,10 @@
 
                     <!-- Sommaire rapide (boutons pour préserver le routage SPA) -->
                     <div class="flex flex-wrap items-center justify-center gap-2.5 no-print">
+                        <button type="button" onclick="document.getElementById('init-bd').scrollIntoView({behavior: 'smooth', block: 'start'})"
+                            class="px-4 py-2 rounded-full bg-amber-300 hover:bg-amber-200 text-emerald-950 text-xs font-bold shadow-sm transition-all">
+                            <i class="fas fa-book-open mr-1"></i> BD illustrée (5 planches)
+                        </button>
                         <button type="button" onclick="document.getElementById('init-comprendre').scrollIntoView({behavior: 'smooth', block: 'start'})"
                             class="px-4 py-2 rounded-full bg-white/90 hover:bg-white text-emerald-950 text-xs font-semibold shadow-sm border border-stone-200 transition-all">
                             1. Comprendre
@@ -3575,6 +3579,138 @@
             </header>
 
             <main class="max-w-7xl mx-auto px-6 py-12">
+
+                <!-- SECTION 0 : BANDE DESSINÉE PÉDAGOGIQUE -->
+                <section id="init-bd" class="mb-20 scroll-mt-24">
+                    <div class="border-b border-stone-200 pb-4 mb-8 flex flex-col lg:flex-row lg:items-end lg:justify-between gap-4">
+                        <div>
+                            <span class="text-bronze-600 uppercase tracking-widest text-xs font-bold">
+                                <i class="fas fa-book-open mr-1"></i> Bande dessinée pédagogique · 5 planches
+                            </span>
+                            <h3 class="font-serif text-3xl md:text-4xl text-emerald-950 font-medium italic mt-1">
+                                Retrouver ses ancêtres sans se perdre
+                            </h3>
+                            <p class="text-sm text-stone-600 mt-2 max-w-3xl">
+                                Suivez <strong>Camille</strong> et <strong>Henri</strong> à la salle des fêtes de Saint-Hilaire pour comprendre en 2 minutes comment démarrer vos recherches sans vous égarer. Cliquez sur une planche pour l'agrandir en plein écran.
+                            </p>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-2 flex-shrink-0">
+                            <button type="button" id="bd-mode-reader-btn" onclick="setBdMode('reader')"
+                                class="px-3.5 py-2 rounded-lg text-xs font-bold uppercase tracking-wider bg-emerald-950 text-white border border-emerald-950 shadow-sm transition-all inline-flex items-center gap-1.5">
+                                <i class="fas fa-columns"></i> Page par page
+                            </button>
+                            <button type="button" id="bd-mode-scroll-btn" onclick="setBdMode('scroll')"
+                                class="px-3.5 py-2 rounded-lg text-xs font-bold uppercase tracking-wider bg-[#faf7ef] text-emerald-950 border border-bronze-500/30 hover:border-bronze-500 transition-all inline-flex items-center gap-1.5">
+                                <i class="fas fa-stream"></i> Toutes les planches
+                            </button>
+                            <a href="bd_retrouver_ses_ancetres.pdf" target="_blank" download="Retrouver_ses_ancetres_sans_se_perdre.pdf"
+                                class="px-3.5 py-2 rounded-lg text-xs font-bold uppercase tracking-wider bg-bronze-500 hover:bg-bronze-400 text-emerald-950 shadow-sm transition-all inline-flex items-center gap-1.5">
+                                <i class="fas fa-file-pdf"></i> PDF
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Mode 1 : Liseuse page par page -->
+                    <div id="bd-reader-view" class="bg-white rounded-2xl border border-stone-200/90 shadow-xl overflow-hidden">
+                        <!-- Barre de contrôle supérieure -->
+                        <div class="bg-emerald-950 text-white px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
+                            <div class="flex items-center gap-2.5 text-xs uppercase tracking-widest text-amber-200 font-semibold">
+                                <i class="fas fa-swatchbook text-bronze-400"></i>
+                                <span id="bd-page-indicator">Planche 1 sur 5</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <button type="button" onclick="stepBdPage(-1)"
+                                    class="px-3.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white text-xs font-semibold transition-colors inline-flex items-center gap-1.5">
+                                    <i class="fas fa-chevron-left"></i> Précédente
+                                </button>
+                                <button type="button" onclick="stepBdPage(1)"
+                                    class="px-3.5 py-1.5 rounded-lg bg-bronze-500 hover:bg-bronze-400 text-emerald-950 text-xs font-bold transition-colors inline-flex items-center gap-1.5">
+                                    Suivante <i class="fas fa-chevron-right"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Scène principale 16:9 -->
+                        <div class="relative bg-[#f3ede0] p-3 sm:p-5 flex items-center justify-center group">
+                            <button type="button" onclick="stepBdPage(-1)" aria-label="Planche précédente"
+                                class="hidden sm:flex absolute left-5 top-1/2 -translate-y-1/2 z-10 w-11 h-11 rounded-full bg-emerald-950/80 hover:bg-emerald-950 text-white shadow-lg items-center justify-center transition-all opacity-80 group-hover:opacity-100">
+                                <i class="fas fa-chevron-left"></i>
+                            </button>
+                            <img id="bd-main-img" src="images/genealogie_bd/planche_01.jpg"
+                                alt="Bande dessinée Retrouver ses ancêtres sans se perdre — Planche 1 sur 5"
+                                onclick="openLightbox(this.src, document.getElementById('bd-page-indicator').textContent + ' — Retrouver ses ancêtres sans se perdre')"
+                                title="Cliquer pour agrandir en plein écran"
+                                class="w-full max-w-6xl h-auto rounded-lg shadow-lg border border-stone-300/80 cursor-zoom-in transition-opacity duration-200">
+                            <button type="button" onclick="stepBdPage(1)" aria-label="Planche suivante"
+                                class="hidden sm:flex absolute right-5 top-1/2 -translate-y-1/2 z-10 w-11 h-11 rounded-full bg-emerald-950/80 hover:bg-emerald-950 text-white shadow-lg items-center justify-center transition-all opacity-80 group-hover:opacity-100">
+                                <i class="fas fa-chevron-right"></i>
+                            </button>
+                        </div>
+
+                        <!-- Miniatures des 5 planches -->
+                        <div class="bg-[#faf7ef] border-t border-stone-200 px-4 sm:px-6 py-4">
+                            <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+                                <span class="text-xs text-emerald-900/65 inline-flex items-center gap-1.5">
+                                    <i class="fas fa-search-plus text-bronze-600"></i> Cliquez sur l'image pour zoomer en plein écran
+                                </span>
+                                <span class="text-xs text-emerald-900/50 hidden sm:inline">
+                                    Astuce : utilisez les flèches <kbd class="px-1.5 py-0.5 bg-white border border-stone-300 rounded text-[10px]">←</kbd> <kbd class="px-1.5 py-0.5 bg-white border border-stone-300 rounded text-[10px]">→</kbd> du clavier
+                                </span>
+                            </div>
+                            <div class="grid grid-cols-5 gap-2.5 sm:gap-3">
+                                <button type="button" onclick="goBdPage(0)" class="bd-thumb group relative rounded-lg overflow-hidden border-2 border-emerald-900 ring-2 ring-bronze-400 shadow-sm transition-all">
+                                    <img src="images/genealogie_bd/planche_01.jpg" alt="Miniature planche 1" loading="lazy" class="w-full aspect-video object-cover">
+                                    <span class="absolute bottom-1 right-1 bg-emerald-950/85 text-white text-[10px] font-bold px-1.5 py-0.5 rounded">1</span>
+                                </button>
+                                <button type="button" onclick="goBdPage(1)" class="bd-thumb group relative rounded-lg overflow-hidden border-2 border-transparent opacity-70 hover:opacity-100 transition-all">
+                                    <img src="images/genealogie_bd/planche_02.jpg" alt="Miniature planche 2" loading="lazy" class="w-full aspect-video object-cover">
+                                    <span class="absolute bottom-1 right-1 bg-emerald-950/85 text-white text-[10px] font-bold px-1.5 py-0.5 rounded">2</span>
+                                </button>
+                                <button type="button" onclick="goBdPage(2)" class="bd-thumb group relative rounded-lg overflow-hidden border-2 border-transparent opacity-70 hover:opacity-100 transition-all">
+                                    <img src="images/genealogie_bd/planche_03.jpg" alt="Miniature planche 3" loading="lazy" class="w-full aspect-video object-cover">
+                                    <span class="absolute bottom-1 right-1 bg-emerald-950/85 text-white text-[10px] font-bold px-1.5 py-0.5 rounded">3</span>
+                                </button>
+                                <button type="button" onclick="goBdPage(3)" class="bd-thumb group relative rounded-lg overflow-hidden border-2 border-transparent opacity-70 hover:opacity-100 transition-all">
+                                    <img src="images/genealogie_bd/planche_04.jpg" alt="Miniature planche 4" loading="lazy" class="w-full aspect-video object-cover">
+                                    <span class="absolute bottom-1 right-1 bg-emerald-950/85 text-white text-[10px] font-bold px-1.5 py-0.5 rounded">4</span>
+                                </button>
+                                <button type="button" onclick="goBdPage(4)" class="bd-thumb group relative rounded-lg overflow-hidden border-2 border-transparent opacity-70 hover:opacity-100 transition-all">
+                                    <img src="images/genealogie_bd/planche_05.jpg" alt="Miniature planche 5" loading="lazy" class="w-full aspect-video object-cover">
+                                    <span class="absolute bottom-1 right-1 bg-emerald-950/85 text-white text-[10px] font-bold px-1.5 py-0.5 rounded">5</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Mode 2 : Lecture continue (toutes les planches empilées) -->
+                    <div id="bd-scroll-view" class="hidden space-y-6">
+                        <figure class="bg-white rounded-2xl p-3 sm:p-4 border border-stone-200 shadow-lg cursor-zoom-in"
+                            onclick="openLightbox('images/genealogie_bd/planche_01.jpg', 'Planche 1 sur 5 — Retrouver ses ancêtres sans se perdre')">
+                            <img src="images/genealogie_bd/planche_01.jpg" alt="Planche 1 sur 5" loading="lazy" class="w-full h-auto rounded-lg">
+                            <figcaption class="text-center text-xs text-emerald-900/60 font-semibold uppercase tracking-widest mt-3">Planche 1 / 5</figcaption>
+                        </figure>
+                        <figure class="bg-white rounded-2xl p-3 sm:p-4 border border-stone-200 shadow-lg cursor-zoom-in"
+                            onclick="openLightbox('images/genealogie_bd/planche_02.jpg', 'Planche 2 sur 5 — Retrouver ses ancêtres sans se perdre')">
+                            <img src="images/genealogie_bd/planche_02.jpg" alt="Planche 2 sur 5" loading="lazy" class="w-full h-auto rounded-lg">
+                            <figcaption class="text-center text-xs text-emerald-900/60 font-semibold uppercase tracking-widest mt-3">Planche 2 / 5</figcaption>
+                        </figure>
+                        <figure class="bg-white rounded-2xl p-3 sm:p-4 border border-stone-200 shadow-lg cursor-zoom-in"
+                            onclick="openLightbox('images/genealogie_bd/planche_03.jpg', 'Planche 3 sur 5 — Retrouver ses ancêtres sans se perdre')">
+                            <img src="images/genealogie_bd/planche_03.jpg" alt="Planche 3 sur 5" loading="lazy" class="w-full h-auto rounded-lg">
+                            <figcaption class="text-center text-xs text-emerald-900/60 font-semibold uppercase tracking-widest mt-3">Planche 3 / 5</figcaption>
+                        </figure>
+                        <figure class="bg-white rounded-2xl p-3 sm:p-4 border border-stone-200 shadow-lg cursor-zoom-in"
+                            onclick="openLightbox('images/genealogie_bd/planche_04.jpg', 'Planche 4 sur 5 — Retrouver ses ancêtres sans se perdre')">
+                            <img src="images/genealogie_bd/planche_04.jpg" alt="Planche 4 sur 5" loading="lazy" class="w-full h-auto rounded-lg">
+                            <figcaption class="text-center text-xs text-emerald-900/60 font-semibold uppercase tracking-widest mt-3">Planche 4 / 5</figcaption>
+                        </figure>
+                        <figure class="bg-white rounded-2xl p-3 sm:p-4 border border-stone-200 shadow-lg cursor-zoom-in"
+                            onclick="openLightbox('images/genealogie_bd/planche_05.jpg', 'Planche 5 sur 5 — Retrouver ses ancêtres sans se perdre')">
+                            <img src="images/genealogie_bd/planche_05.jpg" alt="Planche 5 sur 5" loading="lazy" class="w-full h-auto rounded-lg">
+                            <figcaption class="text-center text-xs text-emerald-900/60 font-semibold uppercase tracking-widest mt-3">Planche 5 / 5</figcaption>
+                        </figure>
+                    </div>
+                </section>
 
                 <!-- SECTION 1 : QU'EST-CE QUE LA GÉNÉALOGIE ? -->
                 <section id="init-comprendre" class="mb-20 scroll-mt-24">
@@ -7752,6 +7888,72 @@
             if (e.key === 'ArrowRight') changeVernaculairePhoto(1);
         });
 
+        const BD_PAGES = [
+            "images/genealogie_bd/planche_01.jpg",
+            "images/genealogie_bd/planche_02.jpg",
+            "images/genealogie_bd/planche_03.jpg",
+            "images/genealogie_bd/planche_04.jpg",
+            "images/genealogie_bd/planche_05.jpg"
+        ];
+        let bdCurrentIdx = 0;
+
+        function goBdPage(idx) {
+            bdCurrentIdx = (idx + BD_PAGES.length) % BD_PAGES.length;
+            const img = document.getElementById('bd-main-img');
+            const ind = document.getElementById('bd-page-indicator');
+            if (img) {
+                img.src = BD_PAGES[bdCurrentIdx];
+                img.alt = `Bande dessinée Retrouver ses ancêtres sans se perdre — Planche ${bdCurrentIdx + 1} sur ${BD_PAGES.length}`;
+            }
+            if (ind) {
+                ind.textContent = `Planche ${bdCurrentIdx + 1} sur ${BD_PAGES.length}`;
+            }
+            document.querySelectorAll('.bd-thumb').forEach((btn, i) => {
+                const active = i === bdCurrentIdx;
+                btn.classList.toggle('border-emerald-900', active);
+                btn.classList.toggle('ring-2', active);
+                btn.classList.toggle('ring-bronze-400', active);
+                btn.classList.toggle('opacity-100', active);
+                btn.classList.toggle('border-transparent', !active);
+                btn.classList.toggle('opacity-70', !active);
+            });
+        }
+
+        function stepBdPage(delta) {
+            goBdPage(bdCurrentIdx + delta);
+        }
+
+        function setBdMode(mode) {
+            const readerView = document.getElementById('bd-reader-view');
+            const scrollView = document.getElementById('bd-scroll-view');
+            const readerBtn = document.getElementById('bd-mode-reader-btn');
+            const scrollBtn = document.getElementById('bd-mode-scroll-btn');
+            const isReader = mode === 'reader';
+            if (readerView) readerView.classList.toggle('hidden', !isReader);
+            if (scrollView) scrollView.classList.toggle('hidden', isReader);
+            if (readerBtn && scrollBtn) {
+                readerBtn.className = isReader
+                    ? 'px-3.5 py-2 rounded-lg text-xs font-bold uppercase tracking-wider bg-emerald-950 text-white border border-emerald-950 shadow-sm transition-all inline-flex items-center gap-1.5'
+                    : 'px-3.5 py-2 rounded-lg text-xs font-bold uppercase tracking-wider bg-[#faf7ef] text-emerald-950 border border-bronze-500/30 hover:border-bronze-500 transition-all inline-flex items-center gap-1.5';
+                scrollBtn.className = !isReader
+                    ? 'px-3.5 py-2 rounded-lg text-xs font-bold uppercase tracking-wider bg-emerald-950 text-white border border-emerald-950 shadow-sm transition-all inline-flex items-center gap-1.5'
+                    : 'px-3.5 py-2 rounded-lg text-xs font-bold uppercase tracking-wider bg-[#faf7ef] text-emerald-950 border border-bronze-500/30 hover:border-bronze-500 transition-all inline-flex items-center gap-1.5';
+            }
+        }
+
+        document.addEventListener('keydown', e => {
+            const initSec = document.getElementById('section-genealogie-initiation');
+            if (!initSec || initSec.classList.contains('hidden')) return;
+            const readerView = document.getElementById('bd-reader-view');
+            if (!readerView || readerView.classList.contains('hidden')) return;
+            const lb = document.getElementById('lightbox');
+            if (lb && !lb.classList.contains('hidden')) return;
+            const tag = (document.activeElement?.tagName || '').toLowerCase();
+            if (tag === 'input' || tag === 'textarea' || tag === 'select') return;
+            if (e.key === 'ArrowLeft') stepBdPage(-1);
+            if (e.key === 'ArrowRight') stepBdPage(1);
+        });
+
         window.addEventListener('DOMContentLoaded', () => {
             renderVernaculaireCards();
             if (window.location.hash === '#contact') {
@@ -7766,6 +7968,8 @@
                 setTimeout(() => showSection('bati-vernaculaire'), 100);
             } else if (window.location.hash === '#blog') {
                 setTimeout(() => showSection('blog'), 100);
+            } else if (window.location.hash === '#genealogie-initiation') {
+                setTimeout(() => showSection('genealogie-initiation'), 100);
             }
         });
     </script>
