@@ -1334,7 +1334,7 @@
       <div class="seal">MG</div>
       <div>
         <div class="brand-title">Carnet d'Archives — Marie &amp; Thibaut Guillemant</div>
-        <div class="brand-sub"><span id="statCount">164</span> personnes · 9 générations · 1689 – 2008 · 4 régions</div>
+        <div class="brand-sub"><span id="statCount">290</span> personnes · 13 générations · 1595 – 2008 · 4 régions</div>
       </div>
     </div>
 
@@ -1375,7 +1375,11 @@
           <option value="6">6 générations</option>
           <option value="7">7 générations</option>
           <option value="8">8 générations</option>
-          <option value="9">9 générations (complet)</option>
+          <option value="9">9 générations</option>
+          <option value="10">10 générations</option>
+          <option value="11">11 générations</option>
+          <option value="12">12 générations</option>
+          <option value="13">13 générations (complet)</option>
         </select>
         <button id="zoomOut" title="Dézoomer">−</button>
         <input id="zoomSlider" class="zoom-slider" type="range" min="35" max="150" value="95" title="Niveau de zoom">
@@ -2683,9 +2687,9 @@ const BRANCH_3D = {
   charente_maritime: { main: "#5CA0D1", glow: "rgba(92,160,209,0.58)", card: "#F2F8FC", leaf: "rgba(72, 136, 170, 0.24)" }
 };
 
-const GEN_RADII = [0, 0, 128, 226, 330, 442, 560, 680, 800, 920];
-const GEN_Y = [0, 0, 62, 128, 198, 272, 348, 426, 506, 588];
-const GEN_ERA = ["", "Gén. 1 · 2008", "Gén. 2 · ~1965", "Gén. 3 · ~1935", "Gén. 4 · ~1900", "Gén. 5 · ~1865", "Gén. 6 · ~1830", "Gén. 7 · ~1795", "Gén. 8 · ~1750", "Gén. 9 · ~1710"];
+const GEN_RADII = [0, 0, 128, 226, 330, 442, 560, 680, 800, 920, 1040, 1160, 1280, 1400];
+const GEN_Y = [0, 0, 62, 128, 198, 272, 348, 426, 506, 588, 672, 758, 846, 936];
+const GEN_ERA = ["", "Gén. 1 · 2008", "Gén. 2 · ~1965", "Gén. 3 · ~1935", "Gén. 4 · ~1900", "Gén. 5 · ~1865", "Gén. 6 · ~1830", "Gén. 7 · ~1795", "Gén. 8 · ~1750", "Gén. 9 · ~1710", "Gén. 10 · ~1685", "Gén. 11 · ~1670", "Gén. 12 · ~1630", "Gén. 13 · 1595"];
 
 let mode3d = "amphitheater"; // "amphitheater" (Amphithéâtre) | "oak" (Chêne familial)
 const nodes3d = [];
@@ -3020,7 +3024,7 @@ function render3DFrame(time) {
   } else {
     // Concentric Amphitheater Generation Rings
     const spanRad = (305 * Math.PI) / 180;
-    for (let g = 2; g <= 9; g++) {
+    for (let g = 2; g <= 13; g++) {
       const r = GEN_RADII[g];
       const y = GEN_Y[g];
       ctx3d.beginPath();
