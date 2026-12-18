@@ -2556,13 +2556,8 @@ function renderTree(options = {}) {
           <span class="sosa-tag">SOSA ${sosa}</span>
           <div class="badges">${badges.join("")}</div>
         </div>
-        <div class="node-head-row">
-          <div class="node-monogram mono-${p.branch}">${monoText}</div>
-          <div style="min-width:0;flex:1;">
-            <div class="node-name" title="${p.name}">${p.name}</div>
-            <div class="node-dates">${lifeSpan(p)}</div>
-          </div>
-        </div>
+        <div class="node-name" title="${p.name}">${p.name}</div>
+        <div class="node-dates">${lifeSpan(p)}</div>
         ${placeTxt ? `<div class="node-place">${placeTxt}</div>` : ""}
         ${metaLineHtml}
         ${sibStripHtml}
