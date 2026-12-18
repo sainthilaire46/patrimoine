@@ -1348,6 +1348,27 @@
   body.theme-night .search-results { background: #262019; border-color: #4A3C2E; }
   body.theme-night select, body.theme-night input { background: #2A221A; color: var(--ink); border-color: #4A3C2E; }
 
+  body.is-fullscreen main {
+    max-width: 100% !important;
+    margin: 4px auto 8px !important;
+    padding: 0 10px !important;
+  }
+  body.is-fullscreen .tree-viewport {
+    height: calc(100vh - 114px) !important;
+  }
+  body.is-fullscreen .stage3d-wrap {
+    height: calc(100vh - 114px) !important;
+  }
+  body.is-fullscreen .fan-svg-wrap {
+    min-height: calc(100vh - 180px) !important;
+  }
+  body.is-fullscreen .fan-svg-wrap svg {
+    max-width: 1440px !important;
+  }
+  body.is-fullscreen #map {
+    height: calc(100vh - 180px) !important;
+  }
+
   .v2-actions {
     display: flex;
     align-items: center;
@@ -1824,6 +1845,7 @@
     <div class="v2-actions">
       <button type="button" id="btnSurprise" class="v2-btn v2-btn-surprise" title="Tirer un ancêtre au hasard">🎲 Surprise</button>
       <button type="button" id="btnTheme" class="v2-btn" title="Basculer entre mode Jour et mode Veillée">🌙 Veillée</button>
+      <button type="button" id="btnFullscreen" class="v2-btn" title="Afficher en plein écran (Échap pour quitter)">⛶ Plein écran</button>
     </div>
 
     <div class="search-wrap">
@@ -4119,6 +4141,44 @@ function applyTheme(night) {
 if (btnTheme) {
   btnTheme.addEventListener("click", () => applyTheme(!document.body.classList.contains("theme-night")));
   try { if (localStorage.getItem("arbre_v2_night") === "1") applyTheme(true); } catch (_) {}
+}
+
+// Fullscreen toggle (all views: 2D, 3D, Fan, Map, etc.)
+const btnFullscreen = document.getElementById("btnFullscreen");
+function syncFullscreenUI() {
+  const isFs = !!(document.fullscreenElement || document.webkitFullscreenElement || document.body.classList.contains("is-fullscreen-fallback"));
+  document.body.classList.toggle("is-fullscreen", isFs);
+  if (btnFullscreen) btnFullscreen.textContent = isFs ? "✕ Quitter" : "⛶ Plein écran";
+  setTimeout(() => {
+    window.dispatchEvent(new Event("resize"));
+    if (typeof fitTree === "function" && document.getElementById("view-tree")?.classList.contains("active")) {
+      fitTree(false);
+    }
+  }, 120);
+}
+if (btnFullscreen) {
+  btnFullscreen.addEventListener("click", () => {
+    const fsEl = document.fullscreenElement || document.webkitFullscreenElement;
+    if (fsEl) {
+      (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+    } else if (document.body.classList.contains("is-fullscreen-fallback")) {
+      document.body.classList.remove("is-fullscreen-fallback");
+      syncFullscreenUI();
+    } else {
+      const req = document.documentElement.requestFullscreen || document.documentElement.webkitRequestFullscreen;
+      if (req) {
+        Promise.resolve(req.call(document.documentElement)).catch(() => {
+          document.body.classList.toggle("is-fullscreen-fallback");
+          syncFullscreenUI();
+        });
+      } else {
+        document.body.classList.toggle("is-fullscreen-fallback");
+        syncFullscreenUI();
+      }
+    }
+  });
+  document.addEventListener("fullscreenchange", syncFullscreenUI);
+  document.addEventListener("webkitfullscreenchange", syncFullscreenUI);
 }
 
 // Surprise ancestor button
