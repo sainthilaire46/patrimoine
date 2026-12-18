@@ -318,17 +318,18 @@
     font-variant-numeric: tabular-nums;
   }
 
-  /* TREE CANVAS */
+  /* TREE CANVAS — V2 HAUTE COUTURE PARCHMENT */
   .tree-viewport {
     position: relative;
     height: calc(100vh - 150px);
     min-height: 580px;
-    background: var(--paper);
+    background:
+      radial-gradient(ellipse at 50% 42%, rgba(255, 252, 244, 0.92), rgba(241, 232, 212, 0.88) 72%, rgba(226, 212, 186, 0.92) 100%);
     background-image:
-      linear-gradient(rgba(154, 118, 72, 0.05) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(154, 118, 72, 0.05) 1px, transparent 1px);
-    background-size: 32px 32px;
-    border: 1px solid var(--border-strong);
+      radial-gradient(ellipse at 50% 42%, rgba(255, 252, 244, 0.85), rgba(236, 224, 200, 0.88) 100%),
+      repeating-linear-gradient(0deg, rgba(154, 118, 72, 0.028) 0px, rgba(154, 118, 72, 0.028) 1px, transparent 1px, transparent 24px);
+    border: 1.5px solid var(--border-strong);
+    box-shadow: inset 0 0 42px rgba(138, 107, 62, 0.12), var(--shadow);
     border-radius: var(--radius);
     overflow: hidden;
     cursor: grab;
@@ -1192,6 +1193,103 @@
     font-size: 22px;
     cursor: pointer;
   }
+  /* V2 HAUTE COUTURE 2D CARDS, MONOGRAMS, MARRIAGE BADGES & LINEAGE GLOW */
+  body.theme-night .tree-viewport {
+    background:
+      radial-gradient(ellipse at 50% 42%, #241E17, #19140F 85%);
+    box-shadow: inset 0 0 54px rgba(0, 0, 0, 0.55);
+  }
+  .node-card {
+    background: linear-gradient(180deg, #FFFDF9 0%, #F7F0E2 100%) !important;
+    border-radius: 11px !important;
+    box-shadow: 0 5px 16px rgba(41, 32, 24, 0.09), inset 0 1px 0 rgba(255, 255, 255, 0.9) !important;
+    transition: transform 0.22s ease, box-shadow 0.22s ease, opacity 0.22s ease, border-color 0.22s ease !important;
+  }
+  body.theme-night .node-card {
+    background: linear-gradient(180deg, #2B231B 0%, #211B14 100%) !important;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.06) !important;
+  }
+  .node-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px rgba(154, 118, 72, 0.24), 0 0 0 1.5px rgba(184, 141, 84, 0.65) !important;
+    z-index: 12 !important;
+  }
+  .node-card.lineage-focus {
+    box-shadow: 0 8px 22px rgba(184, 141, 84, 0.34), 0 0 0 2px #B88D54 !important;
+    opacity: 1 !important;
+    z-index: 10;
+  }
+  .node-card.lineage-fade {
+    opacity: 0.32 !important;
+  }
+  .tree-link {
+    transition: stroke 0.22s ease, stroke-width 0.22s ease, stroke-opacity 0.22s ease;
+    stroke-linecap: round;
+  }
+  .tree-link.lineage-focus {
+    stroke: #C49347 !important;
+    stroke-width: 3.2 !important;
+    stroke-opacity: 0.95 !important;
+  }
+  .tree-link.lineage-fade {
+    stroke-opacity: 0.1 !important;
+  }
+  .node-head-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 2px;
+  }
+  .node-monogram {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    color: #FFFDF8;
+    border: 1.5px solid rgba(212, 165, 89, 0.85);
+    box-shadow: 0 2px 6px rgba(41, 32, 24, 0.16);
+  }
+  .mono-root { background: linear-gradient(135deg, #8B6339, #B88D54); }
+  .mono-pas_de_calais { background: linear-gradient(135deg, #8E3B2E, #B45546); }
+  .mono-lot_cantal { background: linear-gradient(135deg, #2F563E, #4A7E5E); }
+  .mono-charente_maritime { background: linear-gradient(135deg, #274D69, #42759A); }
+  .node-meta-line {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    margin-top: 2px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: 10px;
+    color: var(--gold);
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+  }
+  .node-meta-job {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-style: italic;
+    color: var(--ink-soft);
+    font-weight: 500;
+  }
+  .node-meta-era {
+    flex-shrink: 0;
+    padding: 1px 6px;
+    border-radius: 999px;
+    background: rgba(154, 118, 72, 0.12);
+    border: 1px solid rgba(154, 118, 72, 0.25);
+    color: var(--gold);
+    font-size: 9.5px;
+  }
+
   /* ===== V2 ENHANCEMENTS: VEILLEE MODE, FAN CHART, GAMES & BADGES ===== */
   body.theme-night {
     --parchment: #17130F;
@@ -2364,22 +2462,38 @@ function renderTree(options = {}) {
           const x2 = pPos.x + nodeW / 2;
           const y2 = pPos.y + nodeH;
           const my = (y1 + y2) / 2;
-          pathsHtml += `<path d="M ${x1} ${y1} C ${x1} ${my}, ${x2} ${my}, ${x2} ${y2}" fill="none" stroke="${stroke}" stroke-width="1.8" stroke-opacity="${op}"/>`;
+          pathsHtml += `<path class="tree-link" data-from="${sosa}" data-to="${parentSosa}" d="M ${x1} ${y1} C ${x1} ${my}, ${x2} ${my}, ${x2} ${y2}" fill="none" stroke="${stroke}" stroke-width="1.9" stroke-opacity="${op}"/>`;
         } else if (isDown) {
           const x1 = pos.x + nodeW / 2;
           const y1 = pos.y + nodeH;
           const x2 = pPos.x + nodeW / 2;
           const y2 = pPos.y;
           const my = (y1 + y2) / 2;
-          pathsHtml += `<path d="M ${x1} ${y1} C ${x1} ${my}, ${x2} ${my}, ${x2} ${y2}" fill="none" stroke="${stroke}" stroke-width="1.8" stroke-opacity="${op}"/>`;
+          pathsHtml += `<path class="tree-link" data-from="${sosa}" data-to="${parentSosa}" d="M ${x1} ${y1} C ${x1} ${my}, ${x2} ${my}, ${x2} ${y2}" fill="none" stroke="${stroke}" stroke-width="1.9" stroke-opacity="${op}"/>`;
         } else {
           const x1 = pos.x + nodeW;
           const y1 = pos.y + nodeH / 2;
           const x2 = pPos.x;
           const y2 = pPos.y + nodeH / 2;
           const mx = (x1 + x2) / 2;
-          pathsHtml += `<path d="M ${x1} ${y1} C ${mx} ${y1}, ${mx} ${y2}, ${x2} ${y2}" fill="none" stroke="${stroke}" stroke-width="1.8" stroke-opacity="${op}"/>`;
+          pathsHtml += `<path class="tree-link" data-from="${sosa}" data-to="${parentSosa}" d="M ${x1} ${y1} C ${mx} ${y1}, ${mx} ${y2}, ${x2} ${y2}" fill="none" stroke="${stroke}" stroke-width="1.9" stroke-opacity="${op}"/>`;
         }
+      }
+    }
+
+    // V2: Golden marriage alliance badge between Father (sosa*2) and Mother (sosa*2+1)
+    if (isV && !p.implexe && positions.has(sosa * 2) && positions.has(sosa * 2 + 1)) {
+      const fPos = positions.get(sosa * 2);
+      const mPos = positions.get(sosa * 2 + 1);
+      const fx = fPos.x + nodeW;
+      const mx = mPos.x;
+      const cy = fPos.y + nodeH / 2;
+      if (mx > fx + 6) {
+        const midX = (fx + mx) / 2;
+        const mYr = parseYearNum(fPos.person.marriageDate || mPos.person.marriageDate);
+        const pillW = mYr ? 42 : 20;
+        pathsHtml += `<line class="tree-link" data-from="${sosa * 2}" data-to="${sosa * 2 + 1}" x1="${fx}" y1="${cy}" x2="${mx}" y2="${cy}" stroke="#C49347" stroke-width="1.5" stroke-dasharray="3 3" stroke-opacity="${dimmed ? 0.14 : 0.72}"/>`;
+        pathsHtml += `<g opacity="${dimmed ? 0.2 : 0.95}"><rect x="${midX - pillW / 2}" y="${cy - 9}" width="${pillW}" height="18" rx="9" fill="#FCF9F2" stroke="#C49347" stroke-width="1.1"/><text x="${midX}" y="${cy + 3.5}" text-anchor="middle" font-size="9.5" font-weight="700" font-family="-apple-system,sans-serif" fill="#7A542E">${mYr ? "💍" + mYr : "💍"}</text></g>`;
       }
     }
 
@@ -2412,6 +2526,26 @@ function renderTree(options = {}) {
       ? `<div class="sibling-strip">${sibs.map(r => `<button class="sib-chip" data-rel="${r.id}" title="${r.relation} : ${r.name}${r.birthYear ? " (" + r.birthYear + (r.deathYear ? "–" + r.deathYear : "") + ")" : ""}">👥 ${r.shortName}</button>`).join("")}</div>`
       : "";
 
+    const initials = (p.name || "?").split(" ").filter(Boolean);
+    const monoText = initials.length >= 2 ? (initials[0][0] + initials[initials.length - 1][0]).toUpperCase() : (p.name || "?").slice(0, 2).toUpperCase();
+    const ageCard = computeAgeYears(p.birthDate, p.deathDate);
+    const shortEra = (() => {
+      const y = parseYearNum(p.birthDate);
+      if (!y) return "";
+      if (y <= 1610) return "Henri IV";
+      if (y <= 1643) return "Louis XIII";
+      if (y <= 1715) return "Louis XIV";
+      if (y <= 1774) return "Louis XV";
+      if (y <= 1799) return "Révol.";
+      if (y <= 1815) return "Empire";
+      return "";
+    })();
+    const metaRight = ageCard !== null && ageCard >= 80 ? `⏳ ${ageCard} ans` : shortEra;
+    const placeTxt = shortPlace(p.birthPlace || p.marriagePlace || p.deathPlace);
+    const metaLineHtml = (p.occupation || metaRight)
+      ? `<div class="node-meta-line"><span class="node-meta-job">${p.occupation || ""}</span>${metaRight ? `<span class="node-meta-era">${metaRight}</span>` : ""}</div>`
+      : "";
+
     nodesHtml += `
       <div class="node-card branch-${p.branch} ${dimmed ? "dimmed" : ""} ${selectedSosa === sosa ? "selected" : ""}"
            style="left:${pos.x}px; top:${pos.y}px;"
@@ -2421,9 +2555,15 @@ function renderTree(options = {}) {
           <span class="sosa-tag">SOSA ${sosa}</span>
           <div class="badges">${badges.join("")}</div>
         </div>
-        <div class="node-name" title="${p.name}">${p.name}</div>
-        <div class="node-dates">${lifeSpan(p)}</div>
-        <div class="node-place">${shortPlace(p.birthPlace || p.marriagePlace || p.deathPlace) || (p.occupation || "")}</div>
+        <div class="node-head-row">
+          <div class="node-monogram mono-${p.branch}">${monoText}</div>
+          <div style="min-width:0;flex:1;">
+            <div class="node-name" title="${p.name}">${p.name}</div>
+            <div class="node-dates">${lifeSpan(p)}</div>
+          </div>
+        </div>
+        ${placeTxt ? `<div class="node-place">${placeTxt}</div>` : ""}
+        ${metaLineHtml}
         ${sibStripHtml}
         ${toggleBtn}
       </div>
@@ -2479,6 +2619,39 @@ function renderTree(options = {}) {
     btn.addEventListener("click", e => {
       e.stopPropagation();
       setTreeRoot(Number(btn.dataset.stepup));
+    });
+  });
+
+  // V2: Golden lineage highlight on hover (ancestors + descendants of hovered node)
+  nodesEl.querySelectorAll(".node-card[data-sosa]").forEach(card => {
+    card.addEventListener("mouseenter", () => {
+      const s0 = Number(card.dataset.sosa);
+      const lineage = new Set([s0]);
+      // Descendants toward root
+      let d = Math.floor(s0 / 2);
+      while (d >= 1) { lineage.add(d); d = Math.floor(d / 2); }
+      // Ancestors upward (BFS)
+      const q = [s0];
+      while (q.length) {
+        const cur = q.shift();
+        if (positions.has(cur * 2)) { lineage.add(cur * 2); q.push(cur * 2); }
+        if (positions.has(cur * 2 + 1)) { lineage.add(cur * 2 + 1); q.push(cur * 2 + 1); }
+      }
+      nodesEl.querySelectorAll(".node-card[data-sosa]").forEach(c => {
+        const cs = Number(c.dataset.sosa);
+        c.classList.toggle("lineage-focus", lineage.has(cs));
+        c.classList.toggle("lineage-fade", !lineage.has(cs));
+      });
+      svgEl.querySelectorAll(".tree-link").forEach(lnk => {
+        const a = Number(lnk.dataset.from), b = Number(lnk.dataset.to);
+        const on = lineage.has(a) && lineage.has(b);
+        lnk.classList.toggle("lineage-focus", on);
+        lnk.classList.toggle("lineage-fade", !on);
+      });
+    });
+    card.addEventListener("mouseleave", () => {
+      nodesEl.querySelectorAll(".node-card").forEach(c => c.classList.remove("lineage-focus", "lineage-fade"));
+      svgEl.querySelectorAll(".tree-link").forEach(lnk => lnk.classList.remove("lineage-focus", "lineage-fade"));
     });
   });
 
