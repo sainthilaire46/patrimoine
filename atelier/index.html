@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Atelier de révision de Marie Guillemant — L1 Droit UT Capitole</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <style>
+    body.locked .app-shell,
+    body.locked .modal-backdrop,
+    body.locked .toast { display: none !important; }
+    .auth-gate {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(123, 30, 58, 0.14), transparent 52%),
+        radial-gradient(circle at 80% 80%, rgba(184, 134, 11, 0.12), transparent 52%),
+        #F7F5F0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    body:not(.locked) .auth-gate { display: none; }
+    .auth-card {
+      width: 100%;
+      max-width: 430px;
+      background: #FFFFFF;
+      border: 1.5px solid #E5DFD5;
+      border-radius: 16px;
+      padding: 36px 30px 28px;
+      box-shadow: 0 22px 55px rgba(28, 25, 23, 0.14);
+      text-align: center;
+    }
+    .auth-seal {
+      width: 60px;
+      height: 60px;
+      margin: 0 auto 14px;
+      border-radius: 50%;
+      border: 2px solid #B8860B;
+      background: linear-gradient(135deg, #FDF8EE, #F0E4CC);
+      display: grid;
+      place-items: center;
+      font-size: 24px;
+      color: #7B1E3A;
+      box-shadow: inset 0 0 0 3px #FFFFFF;
+    }
+    .auth-card h1 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 22px;
+      color: #1C1917;
+      margin: 0 0 8px;
+    }
+    .auth-card p {
+      font-size: 13.5px;
+      color: #57534E;
+      line-height: 1.55;
+      margin: 0 0 20px;
+    }
+    .auth-form {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .auth-input {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1.5px solid #D6CFC3;
+      background: #FCFBF9;
+      font-size: 15px;
+      color: #1C1917;
+      text-align: center;
+      letter-spacing: 1px;
+      outline: none;
+    }
+    .auth-input:focus {
+      border-color: #7B1E3A;
+      box-shadow: 0 0 0 3px rgba(123, 30, 58, 0.16);
+    }
+    .auth-btn {
+      padding: 12px 16px;
+      border-radius: 10px;
+      border: none;
+      background: #7B1E3A;
+      color: #FFFFFF;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: opacity 0.15s ease;
+    }
+    .auth-btn:hover { opacity: 0.92; }
+    .auth-err {
+      min-height: 18px;
+      font-size: 12.5px;
+      color: #A12B20;
+      font-weight: 600;
+    }
+    .auth-back {
+      display: inline-block;
+      margin-top: 12px;
+      font-size: 12.5px;
+      color: #78716C;
+      text-decoration: none;
+    }
+    .auth-back:hover { color: #7B1E3A; text-decoration: underline; }
+  </style>
+</head>
+<body class="locked">
+  <div id="authGate" class="auth-gate">
+    <div class="auth-card">
+      <div class="auth-seal">⚖️</div>
+      <h1>Atelier de révision</h1>
+      <p>Espace privé de Marie Guillemant (L1 Droit — UT Capitole). Saisissez le mot de passe familial pour déchiffrer et ouvrir les fiches.</p>
+      <form id="authForm" class="auth-form">
+        <input id="authPassword" class="auth-input" type="password" placeholder="Mot de passe" autocomplete="current-password" autocapitalize="none" autocorrect="off" spellcheck="false" required autofocus>
+        <button type="submit" class="auth-btn">Ouvrir l'atelier</button>
+        <div id="authErr" class="auth-err"></div>
+      </form>
+      <a class="auth-back" href="../">← Retour sur sainthilaire46.fr</a>
+    </div>
+  </div>
+
+  <div class="app-shell">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-crest" aria-hidden="true">⚖️</div>
+        <div class="brand-text">
+          <div class="brand-title">Atelier de révision</div>
+          <div class="brand-sub">Marie Guillemant · L1 UT Capitole</div>
+        </div>
+      </div>
+
+      <!-- Semester switcher -->
+      <div class="semester-switch" role="tablist" aria-label="Semestre">
+        <button class="sem-btn active" data-semester="S2" role="tab" aria-selected="true">Semestre 2</button>
+        <button class="sem-btn" data-semester="S1" role="tab" aria-selected="false">Semestre 1</button>
+      </div>
+
+      <nav class="nav-menu" aria-label="Navigation principale">
+        <button class="nav-item active" data-view="dashboard">
+          <span class="nav-icon">🏛️</span>
+          <span>Tableau de bord</span>
+        </button>
+        <button class="nav-item" data-view="fiches">
+          <span class="nav-icon">📚</span>
+          <span>Fiches synthétiques</span>
+          <span class="nav-badge" id="badge-fiches">0</span>
+        </button>
+        <button class="nav-item" data-view="qcm">
+          <span class="nav-icon">✅</span>
+          <span>QCM &amp; Examens</span>
+          <span class="nav-badge" id="badge-qcm">0</span>
+        </button>
+        <button class="nav-item" data-view="flashcards">
+          <span class="nav-icon">🃏</span>
+          <span>Flashcards</span>
+          <span class="nav-badge accent" id="badge-due">0</span>
+        </button>
+        <button class="nav-item" data-view="cas">
+          <span class="nav-icon">⚖️</span>
+          <span>Cas pratiques</span>
+          <span class="nav-badge" id="badge-cas">0</span>
+        </button>
+        <button class="nav-item" data-view="repertoire">
+          <span class="nav-icon">📜</span>
+          <span>Arrêts &amp; Articles clés</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-section">
+        <div class="sidebar-section-title">Matières (<span id="sidebar-sem-label">S2</span>)</div>
+        <div class="subject-nav-list" id="sidebar-subjects"></div>
+      </div>
+
+      <div class="sidebar-footer">
+        <button class="btn-ghost-sm" id="btn-export-data" title="Exporter mes progrès et fiches personnelles">
+          💾 Sauvegarder
+        </button>
+        <button class="btn-ghost-sm" id="btn-import-data" title="Importer une sauvegarde JSON">
+          📂 Importer
+        </button>
+        <input type="file" id="import-file-input" accept=".json" hidden>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <div class="main-wrapper">
+      <!-- Top Bar -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="icon-btn mobile-menu-btn" id="btn-toggle-sidebar" aria-label="Menu">☰</button>
+          <div class="search-box">
+            <span class="search-icon">🔍</span>
+            <input type="search" id="global-search" placeholder="Rechercher une notion, un arrêt, un article (ex: 49.3, Costa, PACS)..." autocomplete="off">
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <!-- Pomodoro Widget -->
+          <div class="pomodoro-pill" id="pomodoro-widget" title="Minuteur Pomodoro (25 min travail / 5 min pause)">
+            <span class="pomo-dot" id="pomo-dot"></span>
+            <span class="pomo-time" id="pomo-display">25:00</span>
+            <button class="pomo-btn" id="pomo-toggle" aria-label="Démarrer/Pause">▶</button>
+            <button class="pomo-btn" id="pomo-reset" aria-label="Réinitialiser">↺</button>
+          </div>
+
+          <button class="btn-primary-sm" id="btn-new-fiche">+ Nouvelle fiche</button>
+          <button class="icon-btn" id="btn-theme-toggle" title="Basculer mode clair / sombre" aria-label="Changer le thème">🌙</button>
+          <button class="icon-btn" id="lockNowBtn" title="Verrouiller l'atelier" aria-label="Verrouiller">🔒</button>
+        </div>
+      </header>
+
+      <!-- Dynamic View Container -->
+      <main class="content-area" id="main-content">
+        <!-- Rendered dynamically by js/app.js -->
+      </main>
+    </div>
+  </div>
+
+  <!-- Modal for Creating / Editing a Fiche -->
+  <div class="modal-backdrop hidden" id="modal-fiche">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="modal-fiche-title">Nouvelle fiche de révision</h2>
+        <button class="icon-btn" id="modal-fiche-close" aria-label="Fermer">✕</button>
+      </div>
+      <form id="form-fiche" class="modal-body">
+        <input type="hidden" id="fiche-edit-id">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="fiche-subject">Matière</label>
+            <select id="fiche-subject" required></select>
+          </div>
+          <div class="form-group">
+            <label for="fiche-semester">Semestre</label>
+            <select id="fiche-semester" required>
+              <option value="S2">Semestre 2</option>
+              <option value="S1">Semestre 1</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="fiche-title-input">Titre de la fiche</label>
+          <input type="text" id="fiche-title-input" required placeholder="Ex : Le divorce par consentement mutuel">
+        </div>
+        <div class="form-group">
+          <label for="fiche-summary-input">Résumé / Essentiel à retenir</label>
+          <textarea id="fiche-summary-input" rows="2" required placeholder="En 2-3 phrases, le cœur du chapitre..."></textarea>
+        </div>
+        <div class="form-group">
+          <label for="fiche-points-input">Points clés (un point par ligne)</label>
+          <textarea id="fiche-points-input" rows="5" placeholder="Point 1&#10;Point 2&#10;Point 3"></textarea>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="fiche-articles-input">Articles de loi (un par ligne, ex : Art. 229 C. civ. — Divorce)</label>
+            <textarea id="fiche-articles-input" rows="3"></textarea>
+          </div>
+          <div class="form-group">
+            <label for="fiche-arrets-input">Grands arrêts (un par ligne)</label>
+            <textarea id="fiche-arrets-input" rows="3"></textarea>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="fiche-trap-input">Piège classique en partiel / Conseil méthode</label>
+          <input type="text" id="fiche-trap-input" placeholder="Ex : Ne pas confondre nullité absolue et nullité relative">
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn-secondary" id="modal-fiche-cancel">Annuler</button>
+          <button type="submit" class="btn-primary">Enregistrer la fiche</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal for Exam Countdown / Profile Settings -->
+  <div class="modal-backdrop hidden" id="modal-settings">
+    <div class="modal-card modal-sm">
+      <div class="modal-header">
+        <h2>Personnaliser mon parcours</h2>
+        <button class="icon-btn" id="modal-settings-close" aria-label="Fermer">✕</button>
+      </div>
+      <form id="form-settings" class="modal-body">
+        <div class="form-group">
+          <label for="setting-name">Prénom de l'étudiante</label>
+          <input type="text" id="setting-name" placeholder="Ex : Camille">
+        </div>
+        <div class="form-group">
+          <label for="setting-track">Parcours L1 (UT Capitole)</label>
+          <input type="text" id="setting-track" placeholder="Ex : Licence Droit classique, Double licence, L.AS...">
+        </div>
+        <div class="form-group">
+          <label for="setting-exam-date">Date des prochains partiels (S2)</label>
+          <input type="date" id="setting-exam-date">
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn-secondary" id="modal-settings-cancel">Annuler</button>
+          <button type="submit" class="btn-primary">Enregistrer</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast notification -->
+  <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Encrypted data + WebCrypto bootstrap (same password as /arbre/) -->
+  <script src="js/data.enc.js?v=1"></script>
+  <script>
+    (function () {
+      let booted = false;
+
+      async function decryptAtelierData(password) {
+        const enc = window.ATELIER_ENCRYPTED;
+        if (!enc) throw new Error("Données chiffrées introuvables");
+        const fromB64 = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
+        const tryPwd = async (p) => {
+          const keyMat = await crypto.subtle.importKey(
+            "raw",
+            new TextEncoder().encode(p),
+            "PBKDF2",
+            false,
+            ["deriveKey"]
+          );
+          const aesKey = await crypto.subtle.deriveKey(
+            { name: "PBKDF2", salt: fromB64(enc.salt), iterations: enc.iter, hash: "SHA-256" },
+            keyMat,
+            { name: "AES-GCM", length: 256 },
+            false,
+            ["decrypt"]
+          );
+          const plainBuf = await crypto.subtle.decrypt(
+            { name: "AES-GCM", iv: fromB64(enc.iv) },
+            aesKey,
+            fromB64(enc.ct)
+          );
+          return JSON.parse(new TextDecoder().decode(plainBuf));
+        };
+        const clean = password.trim();
+        const candidates = [clean, clean.toLowerCase()];
+        if (!clean.endsWith("!")) candidates.push(clean.toLowerCase() + "!");
+        for (const cand of [...new Set(candidates)]) {
+          try { return await tryPwd(cand); } catch {}
+        }
+        throw new Error("Mot de passe incorrect");
+      }
+
+      function loadScriptSeq(urls) {
+        return urls.reduce((p, url) => p.then(() => new Promise((resolve, reject) => {
+          const s = document.createElement("script");
+          s.src = url;
+          s.onload = resolve;
+          s.onerror = reject;
+          document.body.appendChild(s);
+        })), Promise.resolve());
+      }
+
+      async function bootAtelier(data) {
+        if (booted) return;
+        booted = true;
+        window.CapitoleData = data;
+        document.body.classList.remove("locked");
+        await loadScriptSeq(["js/data-catalog.js?v=1", "js/storage.js?v=1", "js/app.js?v=1"]);
+      }
+
+      document.getElementById("authForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const pwd = document.getElementById("authPassword").value;
+        const errEl = document.getElementById("authErr");
+        errEl.textContent = "Déchiffrement en cours…";
+        try {
+          const data = await decryptAtelierData(pwd);
+          sessionStorage.setItem("arbre_pwd_ok", pwd);
+          errEl.textContent = "";
+          await bootAtelier(data);
+        } catch {
+          errEl.textContent = "Mot de passe incorrect.";
+          document.getElementById("authPassword").select();
+        }
+      });
+
+      const lockBtn = document.getElementById("lockNowBtn");
+      if (lockBtn) {
+        lockBtn.addEventListener("click", () => {
+          sessionStorage.removeItem("arbre_pwd_ok");
+          location.reload();
+        });
+      }
+
+      // Auto-unlock within the same browser tab session (shared with /arbre/)
+      (async () => {
+        const saved = sessionStorage.getItem("arbre_pwd_ok");
+        if (saved) {
+          try {
+            const data = await decryptAtelierData(saved);
+            await bootAtelier(data);
+          } catch {
+            sessionStorage.removeItem("arbre_pwd_ok");
+          }
+        }
+      })();
+    })();
+  </script>
+</body>
+</html>
