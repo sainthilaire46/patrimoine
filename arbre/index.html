@@ -1369,6 +1369,15 @@
     height: calc(100vh - 180px) !important;
   }
 
+  #treeNodes, #treeSvg {
+    transition: opacity 0.38s cubic-bezier(0.22, 1, 0.36, 1), filter 0.38s ease;
+  }
+  .tree-viewport.tree-fading #treeNodes,
+  .tree-viewport.tree-fading #treeSvg {
+    opacity: 0;
+    filter: blur(2.5px);
+  }
+
   .expand-btn.hover-charging,
   .step-up-btn.hover-charging {
     background: linear-gradient(90deg, #C49347 0%, #9A7648 100%) !important;
@@ -2407,15 +2416,35 @@ function updateBreadcrumb(visibleMaxRelGen) {
   breadcrumbEl.classList.add("show");
 }
 
+let treeTransitionTimer = null;
 function setTreeRoot(sosa, closePanel = false) {
   const target = BY_SOSA.get(sosa);
   if (!target) return;
   const resolved = target.implexe ? target.implexe : sosa;
-  rootSosa = resolved;
-  selectedSosa = resolved;
-  resetExpandedToDepth(maxGen, rootSosa);
-  renderTree({ fit: true });
   if (closePanel) closeDrawer();
+
+  const vp = document.getElementById("treeViewport");
+  if (!vp || resolved === rootSosa) {
+    rootSosa = resolved;
+    selectedSosa = resolved;
+    resetExpandedToDepth(maxGen, rootSosa);
+    renderTree({ fit: true });
+    return;
+  }
+
+  clearTimeout(treeTransitionTimer);
+  vp.classList.add("tree-fading");
+  treeTransitionTimer = setTimeout(() => {
+    rootSosa = resolved;
+    selectedSosa = resolved;
+    resetExpandedToDepth(maxGen, rootSosa);
+    renderTree({ fit: true });
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        vp.classList.remove("tree-fading");
+      });
+    });
+  }, 240);
 }
 
 function renderTree(options = {}) {
