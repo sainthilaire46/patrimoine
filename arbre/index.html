@@ -318,17 +318,18 @@
     font-variant-numeric: tabular-nums;
   }
 
-  /* TREE CANVAS */
+  /* TREE CANVAS — V2 HAUTE COUTURE PARCHMENT */
   .tree-viewport {
     position: relative;
     height: calc(100vh - 150px);
     min-height: 580px;
-    background: var(--paper);
+    background:
+      radial-gradient(ellipse at 50% 42%, rgba(255, 252, 244, 0.92), rgba(241, 232, 212, 0.88) 72%, rgba(226, 212, 186, 0.92) 100%);
     background-image:
-      linear-gradient(rgba(154, 118, 72, 0.05) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(154, 118, 72, 0.05) 1px, transparent 1px);
-    background-size: 32px 32px;
-    border: 1px solid var(--border-strong);
+      radial-gradient(ellipse at 50% 42%, rgba(255, 252, 244, 0.85), rgba(236, 224, 200, 0.88) 100%),
+      repeating-linear-gradient(0deg, rgba(154, 118, 72, 0.028) 0px, rgba(154, 118, 72, 0.028) 1px, transparent 1px, transparent 24px);
+    border: 1.5px solid var(--border-strong);
+    box-shadow: inset 0 0 42px rgba(138, 107, 62, 0.12), var(--shadow);
     border-radius: var(--radius);
     overflow: hidden;
     cursor: grab;
@@ -1192,6 +1193,499 @@
     font-size: 22px;
     cursor: pointer;
   }
+  /* V2 HAUTE COUTURE 2D CARDS, MONOGRAMS, MARRIAGE BADGES & LINEAGE GLOW */
+  body.theme-night .tree-viewport {
+    background:
+      radial-gradient(ellipse at 50% 42%, #241E17, #19140F 85%);
+    box-shadow: inset 0 0 54px rgba(0, 0, 0, 0.55);
+  }
+  .node-card {
+    background: linear-gradient(180deg, #FFFDF9 0%, #F7F0E2 100%) !important;
+    border-radius: 11px !important;
+    border-left-width: 5px !important;
+    box-shadow: 0 5px 16px rgba(41, 32, 24, 0.09), inset 0 1px 0 rgba(255, 255, 255, 0.9) !important;
+    transition: transform 0.22s ease, box-shadow 0.22s ease, opacity 0.22s ease, border-color 0.22s ease !important;
+  }
+  .node-card.branch-root {
+    background: linear-gradient(180deg, #FFFBF2 0%, #F5E8CF 100%) !important;
+    border-color: rgba(139, 99, 57, 0.45) !important;
+    border-left-color: #8B6339 !important;
+    border-top: 3px solid #9A7648 !important;
+  }
+  .node-card.branch-pas_de_calais {
+    background: linear-gradient(180deg, #FFF9F7 0%, #FBEAE6 100%) !important;
+    border-color: rgba(142, 59, 46, 0.35) !important;
+    border-left-color: #9C3A2C !important;
+    border-top: 3px solid #9C3A2C !important;
+  }
+  .node-card.branch-lot_cantal {
+    background: linear-gradient(180deg, #F7FCF9 0%, #E5F3EA 100%) !important;
+    border-color: rgba(47, 86, 62, 0.35) !important;
+    border-left-color: #2E6444 !important;
+    border-top: 3px solid #2E6444 !important;
+  }
+  .node-card.branch-charente_maritime {
+    background: linear-gradient(180deg, #F6FAFD 0%, #E3EEF7 100%) !important;
+    border-color: rgba(39, 77, 105, 0.35) !important;
+    border-left-color: #245B82 !important;
+    border-top: 3px solid #245B82 !important;
+  }
+  .node-card .sosa-tag {
+    color: #FFFDF8 !important;
+    padding: 2px 7px !important;
+    border-radius: 999px !important;
+    font-size: 9.5px !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.6px !important;
+  }
+  .node-card.branch-root .sosa-tag { background: #8B6339 !important; }
+  .node-card.branch-pas_de_calais .sosa-tag { background: #9C3A2C !important; }
+  .node-card.branch-lot_cantal .sosa-tag { background: #2E6444 !important; }
+  .node-card.branch-charente_maritime .sosa-tag { background: #245B82 !important; }
+  body.theme-night .node-card.branch-root { background: linear-gradient(180deg, #30261B 0%, #241C13 100%) !important; }
+  body.theme-night .node-card.branch-pas_de_calais { background: linear-gradient(180deg, #33201D 0%, #261715 100%) !important; }
+  body.theme-night .node-card.branch-lot_cantal { background: linear-gradient(180deg, #1E2D24 0%, #16221B 100%) !important; }
+  body.theme-night .node-card.branch-charente_maritime { background: linear-gradient(180deg, #1B2834 0%, #141E28 100%) !important; }
+  .node-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px rgba(154, 118, 72, 0.24), 0 0 0 1.5px rgba(184, 141, 84, 0.65) !important;
+    z-index: 12 !important;
+  }
+  .node-card.lineage-focus {
+    box-shadow: 0 8px 22px rgba(184, 141, 84, 0.34), 0 0 0 2px #B88D54 !important;
+    opacity: 1 !important;
+    z-index: 10;
+  }
+  .node-card.lineage-fade {
+    opacity: 0.32 !important;
+  }
+  .tree-link {
+    transition: stroke 0.22s ease, stroke-width 0.22s ease, stroke-opacity 0.22s ease;
+    stroke-linecap: round;
+  }
+  .tree-link.lineage-focus {
+    stroke: #C49347 !important;
+    stroke-width: 3.2 !important;
+    stroke-opacity: 0.95 !important;
+  }
+  .tree-link.lineage-fade {
+    stroke-opacity: 0.1 !important;
+  }
+  .node-head-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 2px;
+  }
+  .node-monogram {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    color: #FFFDF8;
+    border: 1.5px solid rgba(212, 165, 89, 0.85);
+    box-shadow: 0 2px 6px rgba(41, 32, 24, 0.16);
+  }
+  .mono-root { background: linear-gradient(135deg, #8B6339, #B88D54); }
+  .mono-pas_de_calais { background: linear-gradient(135deg, #8E3B2E, #B45546); }
+  .mono-lot_cantal { background: linear-gradient(135deg, #2F563E, #4A7E5E); }
+  .mono-charente_maritime { background: linear-gradient(135deg, #274D69, #42759A); }
+  .node-meta-line {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    margin-top: 2px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: 10px;
+    color: var(--gold);
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+  }
+  .node-meta-job {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-style: italic;
+    color: var(--ink-soft);
+    font-weight: 500;
+  }
+  .node-meta-era {
+    flex-shrink: 0;
+    padding: 1px 6px;
+    border-radius: 999px;
+    background: rgba(154, 118, 72, 0.12);
+    border: 1px solid rgba(154, 118, 72, 0.25);
+    color: var(--gold);
+    font-size: 9.5px;
+  }
+
+  /* ===== V2 ENHANCEMENTS: VEILLEE MODE, FAN CHART, GAMES & BADGES ===== */
+  body.theme-night {
+    --parchment: #17130F;
+    --paper: #221C16;
+    --paper-soft: #2C241C;
+    --ink: #F2E8D5;
+    --ink-soft: #D6C7B2;
+    --ink-muted: #A7947A;
+    --gold: #D4A559;
+    --border: #3D3227;
+    --border-strong: #5C4B38;
+    --shadow: 0 12px 34px rgba(0, 0, 0, 0.45);
+  }
+  body.theme-night header { background: #1E1812; }
+  body.theme-night .node-card { background: #262019; border-color: #46392C; color: var(--ink); }
+  body.theme-night .drawer { background: #1F1913; color: var(--ink); }
+  body.theme-night .info-block, body.theme-night .story-box, body.theme-night .rel-btn { background: #2A221A; border-color: #46392C; color: var(--ink); }
+  body.theme-night .map-card, body.theme-night .game-card { background: #221C16; border-color: #3D3227; }
+  body.theme-night .search-results { background: #262019; border-color: #4A3C2E; }
+  body.theme-night select, body.theme-night input { background: #2A221A; color: var(--ink); border-color: #4A3C2E; }
+
+  body.is-fullscreen main {
+    max-width: 100% !important;
+    margin: 4px auto 8px !important;
+    padding: 0 10px !important;
+  }
+  body.is-fullscreen .tree-viewport {
+    height: calc(100vh - 114px) !important;
+  }
+  body.is-fullscreen .stage3d-wrap {
+    height: calc(100vh - 114px) !important;
+  }
+  body.is-fullscreen .fan-svg-wrap {
+    min-height: calc(100vh - 180px) !important;
+  }
+  body.is-fullscreen .fan-svg-wrap svg {
+    max-width: 1440px !important;
+  }
+  body.is-fullscreen #map {
+    height: calc(100vh - 180px) !important;
+  }
+
+  .v2-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .v2-btn {
+    border: 1px solid var(--border-strong);
+    background: var(--paper-soft);
+    color: var(--ink);
+    padding: 6px 11px;
+    border-radius: 999px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    white-space: nowrap;
+  }
+  .v2-btn:hover {
+    background: var(--gold);
+    color: #FFFDF8;
+    border-color: var(--gold);
+    transform: translateY(-1px);
+  }
+  .v2-btn-surprise {
+    background: linear-gradient(135deg, #9A7648, #B88D54);
+    color: #FFFDF8;
+    border-color: #8A673B;
+    box-shadow: 0 3px 10px rgba(154, 118, 72, 0.28);
+  }
+  .v2-btn-surprise:hover {
+    background: linear-gradient(135deg, #8A673B, #A47B46);
+  }
+
+  /* Drawer Era & Longevity Pills */
+  .drawer-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-bottom: 14px;
+  }
+  .era-pill {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: 11.5px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgba(154, 118, 72, 0.14);
+    color: var(--gold);
+    border: 1px solid rgba(154, 118, 72, 0.32);
+  }
+  .age-pill {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: 11.5px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgba(55, 94, 69, 0.14);
+    color: #375E45;
+    border: 1px solid rgba(55, 94, 69, 0.3);
+  }
+  body.theme-night .age-pill { color: #7FD19E; background: rgba(99, 181, 131, 0.16); }
+  .drawer-chain-btn {
+    width: 100%;
+    margin-bottom: 12px;
+    padding: 9px 12px;
+    border-radius: 8px;
+    border: 1px dashed var(--gold);
+    background: rgba(154, 118, 72, 0.08);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-align: center;
+  }
+  .drawer-chain-btn:hover { background: var(--gold); color: #fff; }
+
+  /* FAN CHART VIEW */
+  .fan-stage {
+    position: relative;
+    background: var(--paper);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 16px;
+    overflow: hidden;
+  }
+  .fan-svg-wrap {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 520px;
+  }
+  .fan-svg-wrap svg {
+    width: 100%;
+    max-width: 1160px;
+    height: auto;
+    user-select: none;
+  }
+  .fan-slice {
+    cursor: pointer;
+    transition: opacity 0.18s ease, filter 0.18s ease;
+  }
+  .fan-slice:hover {
+    filter: brightness(1.1);
+  }
+  .fan-tooltip {
+    position: fixed;
+    pointer-events: none;
+    z-index: 90;
+    background: rgba(28, 22, 16, 0.95);
+    color: #FCF9F2;
+    padding: 9px 13px;
+    border-radius: 8px;
+    border: 1px solid #B88D54;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: 12px;
+    line-height: 1.45;
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
+    max-width: 280px;
+    display: none;
+  }
+  .fan-legend {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 16px;
+    margin-top: 12px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: 12px;
+    color: var(--ink-soft);
+  }
+
+  /* GAMES & CHALLENGES VIEW */
+  .games-subnav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+  .game-tab {
+    border: 1px solid var(--border-strong);
+    background: var(--paper);
+    color: var(--ink);
+    padding: 10px 18px;
+    border-radius: 999px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .game-tab.active, .game-tab:hover {
+    background: var(--c-lot);
+    color: #fff;
+    border-color: var(--c-lot);
+  }
+  .game-panel { display: none; }
+  .game-panel.active { display: block; }
+  .game-card {
+    background: var(--paper);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 24px 28px;
+    box-shadow: var(--shadow);
+    margin-bottom: 20px;
+  }
+  .quiz-progress {
+    height: 8px;
+    background: var(--paper-soft);
+    border-radius: 999px;
+    overflow: hidden;
+    margin: 12px 0 20px;
+  }
+  .quiz-progress-bar {
+    height: 100%;
+    background: linear-gradient(90deg, #375E45, #9A7648);
+    transition: width 0.35s ease;
+  }
+  .quiz-q {
+    font-size: 22px;
+    line-height: 1.4;
+    color: var(--ink);
+    margin-bottom: 18px;
+  }
+  .quiz-options {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 12px;
+  }
+  .quiz-opt {
+    text-align: left;
+    padding: 14px 16px;
+    border-radius: 10px;
+    border: 1.5px solid var(--border-strong);
+    background: var(--paper-soft);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.18s;
+  }
+  .quiz-opt:hover:not(:disabled) {
+    border-color: var(--gold);
+    transform: translateY(-1px);
+  }
+  .quiz-opt.correct { background: #D9F2E2; border-color: #2E7D4F; color: #164429; }
+  .quiz-opt.wrong { background: #FADBD8; border-color: #B03A2E; color: #641E16; }
+  .quiz-feedback {
+    margin-top: 16px;
+    padding: 14px 16px;
+    border-radius: 10px;
+    background: rgba(154, 118, 72, 0.12);
+    border-left: 4px solid var(--gold);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: 13.5px;
+    line-height: 1.5;
+  }
+
+  /* Kinship Chain */
+  .chain-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    margin-bottom: 18px;
+  }
+  .chain-controls select {
+    flex: 1;
+    min-width: 260px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    border: 1px solid var(--border-strong);
+    background: var(--paper-soft);
+    color: var(--ink);
+    font-size: 14px;
+  }
+  .chain-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    position: relative;
+  }
+  .chain-step {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 12px 16px;
+    border-radius: 10px;
+    background: var(--paper-soft);
+    border: 1px solid var(--border);
+    cursor: pointer;
+    transition: all 0.18s;
+  }
+  .chain-step:hover { border-color: var(--gold); transform: translateX(4px); }
+  .chain-gen-badge {
+    min-width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-weight: 700;
+    font-size: 12px;
+    color: #fff;
+    flex-shrink: 0;
+  }
+  .chain-arrow {
+    text-align: center;
+    font-size: 12px;
+    color: var(--gold);
+    margin: -4px 0;
+    padding-left: 20px;
+    text-align: left;
+  }
+
+  /* Hall of Fame Records Grid */
+  .records-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+  .record-card {
+    background: var(--paper-soft);
+    border: 1px solid var(--border);
+    border-top: 4px solid var(--gold);
+    border-radius: 12px;
+    padding: 18px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .record-card:hover { transform: translateY(-3px); box-shadow: var(--shadow); border-color: var(--gold); }
+  .record-ico { font-size: 26px; margin-bottom: 8px; }
+  .record-kicker { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 11px; text-transform: uppercase; letter-spacing: 1.4px; color: var(--gold); font-weight: 700; }
+  .record-title { font-size: 19px; font-weight: 700; color: var(--ink); margin: 4px 0 6px; }
+  .record-desc { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 13px; color: var(--ink-soft); line-height: 1.45; }
+
+  .comp-row {
+    display: grid;
+    grid-template-columns: 74px 1fr 78px;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 8px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: 12.5px;
+  }
+  .comp-bar-bg { height: 10px; background: var(--paper-soft); border-radius: 999px; overflow: hidden; border: 1px solid var(--border); }
+  .comp-bar-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #375E45, #9A7648); }
 
   /* FAMILY ACCESS GATE */
   body.locked header,
@@ -1340,11 +1834,19 @@
 
     <nav class="tabs">
       <button class="active" data-view="tree">Arbre 2D</button>
+      <button data-view="fan">🪭 Éventail</button>
       <button data-view="tree3d">✦ Vue 3D</button>
-      <button data-view="map">Carte des origines</button>
+      <button data-view="map">Carte</button>
       <button data-view="stories">Frise &amp; Histoires</button>
-      <button data-view="gallery">Actes &amp; Illustrations</button>
+      <button data-view="gallery">Actes</button>
+      <button data-view="games">🎮 Jeux &amp; Défis</button>
     </nav>
+
+    <div class="v2-actions">
+      <button type="button" id="btnSurprise" class="v2-btn v2-btn-surprise" title="Tirer un ancêtre au hasard">🎲 Surprise</button>
+      <button type="button" id="btnTheme" class="v2-btn" title="Basculer entre mode Jour et mode Veillée">🌙 Veillée</button>
+      <button type="button" id="btnFullscreen" class="v2-btn" title="Afficher en plein écran (Échap pour quitter)">⛶ Plein écran</button>
+    </div>
 
     <div class="search-wrap">
       <span class="search-icon">🔍</span>
@@ -1505,6 +2007,103 @@
       </div>
       <p class="lead">Cliquez sur un document pour l'afficher en plein écran. Tous les actes sont aussi reliés directement sur la fiche de chaque ancêtre (<span class="badge badge-act">📜 Acte</span>).</p>
       <div id="actsGallery" class="gallery-grid"></div>
+    </div>
+  </section>
+
+  <!-- VIEW 5 (V2): INTERACTIVE FAN CHART -->
+  <section id="view-fan" class="view">
+    <div class="controls" style="margin-bottom:16px;">
+      <div class="filter-group">
+        <span style="color:var(--ink-muted);font-weight:600;">Centre :</span>
+        <select id="fanRootSelect" style="max-width:260px;"></select>
+        <span style="color:var(--ink-muted);font-weight:600;margin-left:8px;">Profondeur :</span>
+        <select id="fanDepthSelect">
+          <option value="5">5 générations</option>
+          <option value="6" selected>6 générations (confort)</option>
+          <option value="7">7 générations</option>
+          <option value="8">8 générations (panoramique)</option>
+        </select>
+      </div>
+      <div class="filter-group">
+        <button type="button" class="pill" onclick="resetFanToMarie()">↺ Marie (Sosa 1)</button>
+        <button type="button" class="pill" onclick="focusFanGuillemant()">👑 Lignée Guillemant (→ 1595)</button>
+        <button type="button" class="pill" onclick="downloadFanSvg()">⬇ Télécharger SVG</button>
+      </div>
+    </div>
+    <div class="fan-stage">
+      <div class="fan-svg-wrap" id="fanSvgWrap"></div>
+      <div class="fan-legend">
+        <span><span class="dot dot-pdc"></span> Pas-de-Calais &amp; Nord</span>
+        <span><span class="dot dot-lot"></span> Lot &amp; Cantal</span>
+        <span><span class="dot dot-cm"></span> Charente-Maritime</span>
+        <span style="color:var(--ink-muted);">· Cliquez sur une case pour ouvrir sa fiche complète · Double-cliquez pour recentrer l'éventail</span>
+      </div>
+    </div>
+  </section>
+  <div id="fanTooltip" class="fan-tooltip"></div>
+
+  <!-- VIEW 6 (V2): GAMES & FAMILY CHALLENGES -->
+  <section id="view-games" class="view">
+    <div class="games-subnav">
+      <button type="button" class="game-tab active" data-game="quiz">🧠 Quiz « Connais-tu tes ancêtres ? »</button>
+      <button type="button" class="game-tab" data-game="chain">🧬 Chemin de parenté (G1 → G13)</button>
+      <button type="button" class="game-tab" data-game="records">🏆 Hall of Fame &amp; Complétude</button>
+    </div>
+
+    <!-- SUB-MODULE 1: QUIZ -->
+    <div id="game-quiz" class="game-panel active">
+      <div class="game-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+          <div>
+            <div class="record-kicker">Défi interactif généré à partir de vos 290 ancêtres</div>
+            <h2 style="margin:4px 0 0;font-size:26px;">Connais-tu vraiment ta famille ?</h2>
+          </div>
+          <div style="display:flex;align-items:center;gap:12px;">
+            <span id="quizScoreBadge" class="era-pill" style="font-size:13px;">Score : 0 / 0</span>
+            <button type="button" class="v2-btn v2-btn-surprise" onclick="startQuiz()">↻ Nouvelle partie (10 questions)</button>
+          </div>
+        </div>
+        <div class="quiz-progress"><div id="quizProgressBar" class="quiz-progress-bar" style="width:0%;"></div></div>
+        <div id="quizBody"></div>
+      </div>
+    </div>
+
+    <!-- SUB-MODULE 2: KINSHIP CHAIN -->
+    <div id="game-chain" class="game-panel">
+      <div class="game-card">
+        <div class="record-kicker">Explorateur de lignée directe</div>
+        <h2 style="margin:4px 0 8px;font-size:26px;">Quel est le chemin entre Marie &amp; Thibaut et cet ancêtre ?</h2>
+        <p style="font-family:-apple-system,sans-serif;font-size:13.5px;color:var(--ink-soft);margin-bottom:16px;">
+          Choisis n'importe quel ancêtre de l'arbre (ou clique sur un raccourci) pour remonter chaque génération qui vous relie.
+        </p>
+        <div class="chain-controls">
+          <select id="chainSelect"></select>
+          <button type="button" class="v2-btn v2-btn-surprise" onclick="randomChainAncestor()">🎲 Tirer au sort</button>
+        </div>
+        <div class="filter-group" style="margin-bottom:18px;">
+          <button type="button" class="pill" onclick="showKinshipChain(4096)">👑 François Guillemant (1595 · G13)</button>
+          <button type="button" class="pill" onclick="showKinshipChain(797)">🌿 Marguerite Murat (~1683 · Lot G10)</button>
+          <button type="button" class="pill" onclick="showKinshipChain(12)">🎂 Fabien Lherm (102 ans)</button>
+          <button type="button" class="pill" onclick="showKinshipChain(168)">⏳ Alexandre Caboche (père à 72 ans)</button>
+          <button type="button" class="pill" onclick="showKinshipChain(496)">⚓ Pierre Beneteau (~1746 · Arces)</button>
+        </div>
+        <div id="chainSummary" style="margin-bottom:14px;"></div>
+        <div id="chainList" class="chain-list"></div>
+      </div>
+    </div>
+
+    <!-- SUB-MODULE 3: HALL OF FAME & COMPLETENESS -->
+    <div id="game-records" class="game-panel">
+      <div class="game-card">
+        <div class="record-kicker">Les records de l'arbre Guillemant · Lherm · Morin</div>
+        <h2 style="margin:4px 0 18px;font-size:26px;">Hall of Fame Familial (1595 – 2008)</h2>
+        <div id="recordsGrid" class="records-grid"></div>
+      </div>
+      <div class="game-card">
+        <div class="record-kicker">Progression par génération</div>
+        <h2 style="margin:4px 0 16px;font-size:22px;">Complétude de l'arbre (Génération 1 à 13)</h2>
+        <div id="completenessChart"></div>
+      </div>
     </div>
   </section>
 </main>
@@ -1915,29 +2514,46 @@ function renderTree(options = {}) {
       if (!p.implexe && positions.has(parentSosa)) {
         const pPos = positions.get(parentSosa);
         const stroke = BRANCH_COLOR[pPos.person.branch] || "#BFA986";
-        const op = dimmed ? 0.15 : 0.48;
+        const op = dimmed ? 0.14 : 0.72;
         if (isUp) {
           const x1 = pos.x + nodeW / 2;
           const y1 = pos.y;
           const x2 = pPos.x + nodeW / 2;
           const y2 = pPos.y + nodeH;
           const my = (y1 + y2) / 2;
-          pathsHtml += `<path d="M ${x1} ${y1} C ${x1} ${my}, ${x2} ${my}, ${x2} ${y2}" fill="none" stroke="${stroke}" stroke-width="1.8" stroke-opacity="${op}"/>`;
+          pathsHtml += `<path class="tree-link" data-from="${sosa}" data-to="${parentSosa}" d="M ${x1} ${y1} C ${x1} ${my}, ${x2} ${my}, ${x2} ${y2}" fill="none" stroke="${stroke}" stroke-width="2.3" stroke-opacity="${op}"/>`;
         } else if (isDown) {
           const x1 = pos.x + nodeW / 2;
           const y1 = pos.y + nodeH;
           const x2 = pPos.x + nodeW / 2;
           const y2 = pPos.y;
           const my = (y1 + y2) / 2;
-          pathsHtml += `<path d="M ${x1} ${y1} C ${x1} ${my}, ${x2} ${my}, ${x2} ${y2}" fill="none" stroke="${stroke}" stroke-width="1.8" stroke-opacity="${op}"/>`;
+          pathsHtml += `<path class="tree-link" data-from="${sosa}" data-to="${parentSosa}" d="M ${x1} ${y1} C ${x1} ${my}, ${x2} ${my}, ${x2} ${y2}" fill="none" stroke="${stroke}" stroke-width="2.3" stroke-opacity="${op}"/>`;
         } else {
           const x1 = pos.x + nodeW;
           const y1 = pos.y + nodeH / 2;
           const x2 = pPos.x;
           const y2 = pPos.y + nodeH / 2;
           const mx = (x1 + x2) / 2;
-          pathsHtml += `<path d="M ${x1} ${y1} C ${mx} ${y1}, ${mx} ${y2}, ${x2} ${y2}" fill="none" stroke="${stroke}" stroke-width="1.8" stroke-opacity="${op}"/>`;
+          pathsHtml += `<path class="tree-link" data-from="${sosa}" data-to="${parentSosa}" d="M ${x1} ${y1} C ${mx} ${y1}, ${mx} ${y2}, ${x2} ${y2}" fill="none" stroke="${stroke}" stroke-width="2.3" stroke-opacity="${op}"/>`;
         }
+      }
+    }
+
+    // V2: Golden marriage alliance badge between Father (sosa*2) and Mother (sosa*2+1)
+    if (isV && !p.implexe && positions.has(sosa * 2) && positions.has(sosa * 2 + 1)) {
+      const fPos = positions.get(sosa * 2);
+      const mPos = positions.get(sosa * 2 + 1);
+      const fx = fPos.x + nodeW;
+      const mx = mPos.x;
+      const cy = fPos.y + nodeH / 2;
+      if (mx > fx + 10) {
+        const midX = (fx + mx) / 2;
+        const mYr = parseYearNum(fPos.person.marriageDate || mPos.person.marriageDate);
+        const showYr = mYr && (mx - fx >= 54);
+        const pillW = showYr ? 46 : 20;
+        pathsHtml += `<line class="tree-link" data-from="${sosa * 2}" data-to="${sosa * 2 + 1}" x1="${fx}" y1="${cy}" x2="${mx}" y2="${cy}" stroke="#C49347" stroke-width="1.5" stroke-dasharray="3 3" stroke-opacity="${dimmed ? 0.14 : 0.72}"/>`;
+        pathsHtml += `<g opacity="${dimmed ? 0.2 : 0.95}"><rect x="${midX - pillW / 2}" y="${cy - 9}" width="${pillW}" height="18" rx="9" fill="#FCF9F2" stroke="#C49347" stroke-width="1.1"/><text x="${midX}" y="${cy + 3.5}" text-anchor="middle" font-size="9.5" font-weight="700" font-family="-apple-system,sans-serif" fill="#7A542E">${showYr ? "💍 " + mYr : "💍"}</text></g>`;
       }
     }
 
@@ -1970,46 +2586,68 @@ function renderTree(options = {}) {
       ? `<div class="sibling-strip">${sibs.map(r => `<button class="sib-chip" data-rel="${r.id}" title="${r.relation} : ${r.name}${r.birthYear ? " (" + r.birthYear + (r.deathYear ? "–" + r.deathYear : "") + ")" : ""}">👥 ${r.shortName}</button>`).join("")}</div>`
       : "";
 
-    nodesHtml += `
-      <div class="node-card branch-${p.branch} ${dimmed ? "dimmed" : ""} ${selectedSosa === sosa ? "selected" : ""}"
-           style="left:${pos.x}px; top:${pos.y}px;"
-           data-sosa="${sosa}">
-        ${stepUpBtn}
-        <div class="node-top">
-          <span class="sosa-tag">SOSA ${sosa}</span>
-          <div class="badges">${badges.join("")}</div>
-        </div>
-        <div class="node-name" title="${p.name}">${p.name}</div>
-        <div class="node-dates">${lifeSpan(p)}</div>
-        <div class="node-place">${shortPlace(p.birthPlace || p.marriagePlace || p.deathPlace) || (p.occupation || "")}</div>
-        ${sibStripHtml}
-        ${toggleBtn}
-      </div>
-    `;
-  }
+    const initials = (p.name || "?").split(" ").filter(Boolean);
+    const monoText = initials.length >= 2 ? (initials[0][0] + initials[initials.length - 1][0]).toUpperCase() : (p.name || "?").slice(0, 2).toUpperCase();
+    const ageCard = computeAgeYears(p.birthDate, p.deathDate);
+    const shortEra = (() => {
+      const y = parseYearNum(p.birthDate);
+      if (!y) return "";
+      if (y <= 1610) return "Henri IV";
+      if (y <= 1643) return "Louis XIII";
+      if (y <= 1715) return "Louis XIV";
+      if (y <= 1774) return "Louis XV";
+      if (y <= 1799) return "Révol.";
+      if (y <= 1815) return "Empire";
+      return "";
+    })();
+    const metaRight = ageCard !== null && ageCard >= 80 ? `⏳ ${ageCard} ans` : shortEra;
+    const placeTxt = shortPlace(p.birthPlace || p.marriagePlace || p.deathPlace);
+    const metaLineHtml = (p.occupation || metaRight)
+      ? `<div class="node-meta-line"><span class="node-meta-job">${p.occupation || ""}</span>${metaRight ? `<span class="node-meta-era">${metaRight}</span>` : ""}</div>`
+      : "";
 
-  // Dedicated twin-root card for Thibaut Guillemant right next to Marie Guillemant (Sosa 1)
-  if (rootSosa === 1 && positions.has(1) && REL_BY_ID.has("rel_thibaut_guillemant")) {
-    const mPos = positions.get(1);
-    const th = REL_BY_ID.get("rel_thibaut_guillemant");
-    const tx = isV ? (mPos.x + nodeW + 26) : mPos.x;
-    const ty = isV ? mPos.y : (mPos.y + nodeH + 20);
-    if (isV) {
-      pathsHtml += `<line x1="${mPos.x + nodeW}" y1="${mPos.y + nodeH / 2}" x2="${tx}" y2="${ty + nodeH / 2}" stroke="#9A7648" stroke-width="1.8" stroke-dasharray="4 4" stroke-opacity="0.7"/>`;
-    } else {
-      pathsHtml += `<line x1="${mPos.x + nodeW / 2}" y1="${mPos.y + nodeH}" x2="${tx + nodeW / 2}" y2="${ty}" stroke="#9A7648" stroke-width="1.8" stroke-dasharray="4 4" stroke-opacity="0.7"/>`;
-    }
-    nodesHtml += `
-      <div class="node-card branch-root is-sibling" style="left:${tx}px; top:${ty}px;" data-rel="${th.id}">
-        <div class="node-top">
-          <span class="sosa-tag">FRÈRE · CO-SOUCHE</span>
-          <div class="badges"><span class="badge badge-story">👥</span></div>
+    const isTwinRoot = (sosa === 1 && rootSosa === 1 && REL_BY_ID.has("rel_thibaut_guillemant"));
+    const thTwin = isTwinRoot ? REL_BY_ID.get("rel_thibaut_guillemant") : null;
+
+    if (isTwinRoot && thTwin) {
+      nodesHtml += `
+        <div class="node-card branch-${p.branch} ${dimmed ? "dimmed" : ""} ${selectedSosa === sosa ? "selected" : ""}"
+             style="left:${pos.x}px; top:${pos.y}px;"
+             data-sosa="${sosa}">
+          ${stepUpBtn}
+          <div class="node-top">
+            <span class="sosa-tag">SOSA 1 · SOUCHE</span>
+            <div class="badges"><span class="badge badge-story">👥 Frère &amp; Sœur</span></div>
+          </div>
+          <div class="node-name" title="Marie &amp; Thibaut Guillemant">Marie &amp; Thibaut Guillemant</div>
+          <div class="node-dates">Marie ° 01/09/2008 · Thibaut ° 22/06/2011</div>
+          <div class="node-place">Orsay · Étudiants</div>
+          <div class="sibling-strip">
+            <button class="sib-chip" onclick="event.stopPropagation(); openDrawer(1)" title="Ouvrir la fiche de Marie Guillemant">📖 Marie</button>
+            <button class="sib-chip" data-rel="${thTwin.id}" title="Ouvrir la fiche de Thibaut Guillemant">📖 Thibaut</button>
+          </div>
+          ${toggleBtn}
         </div>
-        <div class="node-name" title="${th.name}">${th.name}</div>
-        <div class="node-dates">${lifeSpan(th)}</div>
-        <div class="node-place">${shortPlace(th.birthPlace)} · ${th.occupation}</div>
-      </div>
-    `;
+      `;
+    } else {
+      nodesHtml += `
+        <div class="node-card branch-${p.branch} ${dimmed ? "dimmed" : ""} ${selectedSosa === sosa ? "selected" : ""}"
+             style="left:${pos.x}px; top:${pos.y}px;"
+             data-sosa="${sosa}">
+          ${stepUpBtn}
+          <div class="node-top">
+            <span class="sosa-tag">SOSA ${sosa}</span>
+            <div class="badges">${badges.join("")}</div>
+          </div>
+          <div class="node-name" title="${p.name}">${p.name}</div>
+          <div class="node-dates">${lifeSpan(p)}</div>
+          ${placeTxt ? `<div class="node-place">${placeTxt}</div>` : ""}
+          ${metaLineHtml}
+          ${sibStripHtml}
+          ${toggleBtn}
+        </div>
+      `;
+    }
   }
 
   svgEl.innerHTML = pathsHtml;
@@ -2037,6 +2675,39 @@ function renderTree(options = {}) {
     btn.addEventListener("click", e => {
       e.stopPropagation();
       setTreeRoot(Number(btn.dataset.stepup));
+    });
+  });
+
+  // V2: Golden lineage highlight on hover (ancestors + descendants of hovered node)
+  nodesEl.querySelectorAll(".node-card[data-sosa]").forEach(card => {
+    card.addEventListener("mouseenter", () => {
+      const s0 = Number(card.dataset.sosa);
+      const lineage = new Set([s0]);
+      // Descendants toward root
+      let d = Math.floor(s0 / 2);
+      while (d >= 1) { lineage.add(d); d = Math.floor(d / 2); }
+      // Ancestors upward (BFS)
+      const q = [s0];
+      while (q.length) {
+        const cur = q.shift();
+        if (positions.has(cur * 2)) { lineage.add(cur * 2); q.push(cur * 2); }
+        if (positions.has(cur * 2 + 1)) { lineage.add(cur * 2 + 1); q.push(cur * 2 + 1); }
+      }
+      nodesEl.querySelectorAll(".node-card[data-sosa]").forEach(c => {
+        const cs = Number(c.dataset.sosa);
+        c.classList.toggle("lineage-focus", lineage.has(cs));
+        c.classList.toggle("lineage-fade", !lineage.has(cs));
+      });
+      svgEl.querySelectorAll(".tree-link").forEach(lnk => {
+        const a = Number(lnk.dataset.from), b = Number(lnk.dataset.to);
+        const on = lineage.has(a) && lineage.has(b);
+        lnk.classList.toggle("lineage-focus", on);
+        lnk.classList.toggle("lineage-fade", !on);
+      });
+    });
+    card.addEventListener("mouseleave", () => {
+      nodesEl.querySelectorAll(".node-card").forEach(c => c.classList.remove("lineage-focus", "lineage-fade"));
+      svgEl.querySelectorAll(".tree-link").forEach(lnk => lnk.classList.remove("lineage-focus", "lineage-fade"));
     });
   });
 
@@ -2389,6 +3060,18 @@ function openDrawer(sosa) {
   document.getElementById("drawerName").textContent = p.name;
 
   let html = "";
+  // V2: Historical Era & Longevity pills + Kinship Chain shortcut
+  const eraInfo = getHistoricalEra(p.birthDate);
+  const ageVal = computeAgeYears(p.birthDate, p.deathDate);
+  if (eraInfo || ageVal !== null) {
+    html += `<div class="drawer-pills">`;
+    if (eraInfo) html += `<span class="era-pill">${eraInfo}</span>`;
+    if (ageVal !== null) html += `<span class="age-pill">⏳ Vécu ~${ageVal} ans</span>`;
+    html += `</div>`;
+  }
+  if (sosa > 1) {
+    html += `<button class="drawer-chain-btn" onclick="openKinshipFromDrawer(${sosa})">🧬 Voir la lignée complète depuis Marie &amp; Thibaut (G1 → G${p.gen})</button>`;
+  }
   const hasParentsInTree = !p.implexe && (BY_SOSA.has(sosa * 2) || BY_SOSA.has(sosa * 2 + 1));
   if (hasParentsInTree && sosa !== rootSosa) {
     html += `<button class="drawer-root-btn" onclick="setTreeRoot(${sosa}, true)">↓ Voir les ${maxGen} générations à partir de ${p.name}</button>`;
@@ -3405,6 +4088,591 @@ document.querySelectorAll(".pill-3d[data-branch3d]").forEach(btn => {
     branch3dFilter = btn.dataset.branch3d;
   });
 });
+
+/* ===== V2 INTERACTIVE MODULES (ERA, VEILLEE, SURPRISE, FAN CHART, QUIZ, KINSHIP, RECORDS) ===== */
+function parseYearNum(str) {
+  if (!str) return null;
+  const m = String(str).match(/\b(1[5-9]\d{2}|20\d{2})\b/);
+  return m ? Number(m[1]) : null;
+}
+
+function getHistoricalEra(birthDate) {
+  const y = parseYearNum(birthDate);
+  if (!y) return null;
+  if (y <= 1610) return "👑 Règne d'Henri IV";
+  if (y <= 1643) return "⚜️ Règne de Louis XIII";
+  if (y <= 1715) return "☀️ Règne de Louis XIV";
+  if (y <= 1774) return "👑 Règne de Louis XV";
+  if (y <= 1788) return "👑 Règne de Louis XVI";
+  if (y <= 1799) return "🇫🇷 Révolution française";
+  if (y <= 1815) return "🦅 Consulat & Empire";
+  if (y <= 1848) return "🏛️ Restauration & Monarchie";
+  if (y <= 1870) return "🎩 Second Empire";
+  if (y <= 1913) return "🚂 Belle Époque";
+  if (y <= 1918) return "🎖️ Grande Guerre";
+  if (y <= 1939) return "📻 Entre-deux-guerres";
+  if (y <= 1945) return "🕊️ Seconde Guerre mondiale";
+  if (y <= 1975) return "✨ Trente Glorieuses";
+  return "🌟 Époque contemporaine";
+}
+
+function computeAgeYears(birthDate, deathDate) {
+  const b = parseYearNum(birthDate);
+  const d = parseYearNum(deathDate);
+  if (!b || !d || String(deathDate).toLowerCase().includes("avant") || String(deathDate).toLowerCase().includes("après")) return null;
+  let diff = d - b;
+  const bm = String(birthDate || "").match(/^(\d{2})\/(\d{2})\/(\d{4})/);
+  const dm = String(deathDate || "").match(/^(\d{2})\/(\d{2})\/(\d{4})/);
+  if (bm && dm) {
+    const bMonth = Number(bm[2]), bDay = Number(bm[1]);
+    const dMonth = Number(dm[2]), dDay = Number(dm[1]);
+    if (dMonth < bMonth || (dMonth === bMonth && dDay < bDay)) diff -= 1;
+  }
+  return (diff >= 0 && diff <= 115) ? diff : null;
+}
+
+// Theme toggle (Jour / Veillée)
+const btnTheme = document.getElementById("btnTheme");
+function applyTheme(night) {
+  document.body.classList.toggle("theme-night", night);
+  if (btnTheme) btnTheme.textContent = night ? "☀️ Jour" : "🌙 Veillée";
+  try { localStorage.setItem("arbre_v2_night", night ? "1" : "0"); } catch (_) {}
+}
+if (btnTheme) {
+  btnTheme.addEventListener("click", () => applyTheme(!document.body.classList.contains("theme-night")));
+  try { if (localStorage.getItem("arbre_v2_night") === "1") applyTheme(true); } catch (_) {}
+}
+
+// Fullscreen toggle (all views: 2D, 3D, Fan, Map, etc.)
+const btnFullscreen = document.getElementById("btnFullscreen");
+function syncFullscreenUI() {
+  const isFs = !!(document.fullscreenElement || document.webkitFullscreenElement || document.body.classList.contains("is-fullscreen-fallback"));
+  document.body.classList.toggle("is-fullscreen", isFs);
+  if (btnFullscreen) btnFullscreen.textContent = isFs ? "✕ Quitter" : "⛶ Plein écran";
+  setTimeout(() => {
+    window.dispatchEvent(new Event("resize"));
+    if (typeof fitTree === "function" && document.getElementById("view-tree")?.classList.contains("active")) {
+      fitTree(false);
+    }
+  }, 120);
+}
+if (btnFullscreen) {
+  btnFullscreen.addEventListener("click", () => {
+    const fsEl = document.fullscreenElement || document.webkitFullscreenElement;
+    if (fsEl) {
+      (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+    } else if (document.body.classList.contains("is-fullscreen-fallback")) {
+      document.body.classList.remove("is-fullscreen-fallback");
+      syncFullscreenUI();
+    } else {
+      const req = document.documentElement.requestFullscreen || document.documentElement.webkitRequestFullscreen;
+      if (req) {
+        Promise.resolve(req.call(document.documentElement)).catch(() => {
+          document.body.classList.toggle("is-fullscreen-fallback");
+          syncFullscreenUI();
+        });
+      } else {
+        document.body.classList.toggle("is-fullscreen-fallback");
+        syncFullscreenUI();
+      }
+    }
+  });
+  document.addEventListener("fullscreenchange", syncFullscreenUI);
+  document.addEventListener("webkitfullscreenchange", syncFullscreenUI);
+}
+
+// Surprise ancestor button
+const btnSurprise = document.getElementById("btnSurprise");
+if (btnSurprise) {
+  btnSurprise.addEventListener("click", () => {
+    const rich = DATA.filter(p => p.sosa > 1 && !p.implexe && (p.story || p.occupation || (p.localMedia && p.localMedia.length)));
+    const pool = rich.length ? rich : DATA.filter(p => p.sosa > 1 && !p.implexe);
+    const pick = pool[Math.floor(Math.random() * pool.length)];
+    if (pick) openDrawer(pick.sosa);
+  });
+}
+
+// Hook new V2 tabs rendering when activated
+document.querySelectorAll(".tabs button").forEach(btn => {
+  btn.addEventListener("click", () => {
+    if (btn.dataset.view === "fan") renderFanChart();
+    if (btn.dataset.view === "games") initGamesOnce();
+  });
+});
+
+// --- FAN CHART (SVG INTERACTIF) ---
+let fanRootSosa = 1;
+let fanDepth = 6;
+const fanRootSelect = document.getElementById("fanRootSelect");
+const fanDepthSelect = document.getElementById("fanDepthSelect");
+const fanTooltip = document.getElementById("fanTooltip");
+
+function populateFanSelect() {
+  if (!fanRootSelect || fanRootSelect.options.length > 0) return;
+  const sorted = [...DATA].filter(p => !p.implexe && (BY_SOSA.has(p.sosa * 2) || BY_SOSA.has(p.sosa * 2 + 1))).sort((a, b) => a.sosa - b.sosa);
+  fanRootSelect.innerHTML = sorted.map(p => `<option value="${p.sosa}">Sosa ${p.sosa} · ${p.name} (G${p.gen})</option>`).join("");
+  fanRootSelect.value = String(fanRootSosa);
+  fanRootSelect.addEventListener("change", () => { fanRootSosa = Number(fanRootSelect.value); renderFanChart(); });
+  fanDepthSelect.addEventListener("change", () => { fanDepth = Number(fanDepthSelect.value); renderFanChart(); });
+}
+
+function resetFanToMarie() {
+  fanRootSosa = 1;
+  if (fanRootSelect) fanRootSelect.value = "1";
+  fanDepth = 6;
+  if (fanDepthSelect) fanDepthSelect.value = "6";
+  renderFanChart();
+}
+
+function focusFanGuillemant() {
+  fanRootSosa = 64; // Jean Baptiste Guillemant -> remonte jusqu'a Sosa 4096 (1595) sur 7 gen !
+  if (fanRootSelect) fanRootSelect.value = "64";
+  fanDepth = 7;
+  if (fanDepthSelect) fanDepthSelect.value = "7";
+  renderFanChart();
+}
+
+const FAN_COLORS = {
+  root: ["#8B6339", "#A67C4E"],
+  pas_de_calais: ["#9C4537", "#B65B4B", "#C97565", "#D89283"],
+  lot_cantal: ["#366047", "#47785A", "#5D9070", "#7AA88A"],
+  charente_maritime: ["#2D5878", "#3E6E91", "#5587AB", "#74A2C2"]
+};
+
+function fanColor(branch, relGen) {
+  const arr = FAN_COLORS[branch] || FAN_COLORS.root;
+  return arr[Math.min(arr.length - 1, Math.max(0, relGen - 2))];
+}
+
+function polar(cx, cy, r, deg) {
+  const rad = (deg * Math.PI) / 180;
+  return [cx + r * Math.cos(rad), cy + r * Math.sin(rad)];
+}
+
+function arcPath(cx, cy, rIn, rOut, a0, a1) {
+  const [x1, y1] = polar(cx, cy, rOut, a0);
+  const [x2, y2] = polar(cx, cy, rOut, a1);
+  const [x3, y3] = polar(cx, cy, rIn, a1);
+  const [x4, y4] = polar(cx, cy, rIn, a0);
+  const large = (a1 - a0) > 180 ? 1 : 0;
+  return `M ${x1.toFixed(1)} ${y1.toFixed(1)} A ${rOut} ${rOut} 0 ${large} 1 ${x2.toFixed(1)} ${y2.toFixed(1)} L ${x3.toFixed(1)} ${y3.toFixed(1)} A ${rIn} ${rIn} 0 ${large} 0 ${x4.toFixed(1)} ${y4.toFixed(1)} Z`;
+}
+
+function renderFanChart() {
+  populateFanSelect();
+  const wrap = document.getElementById("fanSvgWrap");
+  if (!wrap) return;
+
+  const W = 1120, H = 640, cx = 560, cy = 540;
+  const span = 210; // degrees from -195 to +15
+  const startAngle = -180 - (span - 180) / 2; // -195 deg
+  const innerR = 76;
+  const maxR = 515;
+  const ringW = (maxR - innerR) / (fanDepth - 1);
+
+  const rootPerson = BY_SOSA.get(fanRootSosa) || BY_SOSA.get(1);
+  let slices = "";
+
+  // Collect nodes by relative generation
+  function walk(sosa, relGen, idxInGen) {
+    const raw = BY_SOSA.get(sosa);
+    const p = raw && raw.implexe ? (BY_SOSA.get(raw.implexe) || raw) : raw;
+    if (relGen === 1) {
+      // Center medallion
+      slices += `
+        <g class="fan-slice" data-sosa="${rootPerson.sosa}">
+          <circle cx="${cx}" cy="${cy}" r="${innerR - 4}" fill="#8B6339" stroke="#FCF9F2" stroke-width="3"/>
+          <text x="${cx}" y="${cy - 8}" text-anchor="middle" fill="#FFFDF8" font-size="13" font-weight="700" font-family="Georgia,serif">${escXml(shortName(rootPerson.name, 16))}</text>
+          <text x="${cx}" y="${cy + 12}" text-anchor="middle" fill="#F2E4C8" font-size="10.5" font-family="-apple-system,sans-serif">Sosa ${rootPerson.sosa} · G${rootPerson.gen}</text>
+          <text x="${cx}" y="${cy + 27}" text-anchor="middle" fill="#F2E4C8" font-size="10" font-family="-apple-system,sans-serif">${escXml(parseYearNum(rootPerson.birthDate) || "")}</text>
+        </g>`;
+    } else if (p) {
+      const count = Math.pow(2, relGen - 1);
+      const step = span / count;
+      const a0 = startAngle + idxInGen * step;
+      const a1 = a0 + step;
+      const rIn = innerR + (relGen - 2) * ringW;
+      const rOut = rIn + ringW - 2;
+      const fill = fanColor(p.branch, relGen);
+      const path = arcPath(cx, cy, rIn, rOut, a0 + 0.15, a1 - 0.15);
+
+      const midA = (a0 + a1) / 2;
+      const midR = (rIn + rOut) / 2;
+      const [tx, ty] = polar(cx, cy, midR, midA);
+
+      let labelHtml = "";
+      if (relGen <= 5) {
+        const rot = midA + 90;
+        const maxChars = relGen <= 3 ? 20 : (relGen === 4 ? 14 : 10);
+        const fSize = relGen <= 3 ? 11.5 : (relGen === 4 ? 10 : 8.5);
+        const yr = parseYearNum(p.birthDate);
+        labelHtml = `
+          <g transform="translate(${tx.toFixed(1)},${ty.toFixed(1)}) rotate(${rot.toFixed(1)})">
+            <text text-anchor="middle" dy="-2" fill="#FFFDF8" font-size="${fSize}" font-weight="600" font-family="-apple-system,sans-serif">${escXml(shortName(p.name, maxChars))}</text>
+            ${yr ? `<text text-anchor="middle" dy="11" fill="rgba(255,253,248,0.82)" font-size="${Math.max(7.5, fSize - 1.5)}" font-family="-apple-system,sans-serif">${yr}</text>` : ""}
+          </g>`;
+      } else if (relGen <= 7 && step >= 2.8) {
+        const radialRot = (midA > -90) ? midA : (midA + 180);
+        const maxChars = relGen === 6 ? 12 : 9;
+        labelHtml = `
+          <text x="${tx.toFixed(1)}" y="${ty.toFixed(1)}" text-anchor="middle" dominant-baseline="middle"
+            transform="rotate(${radialRot.toFixed(1)} ${tx.toFixed(1)} ${ty.toFixed(1)})"
+            fill="#FFFDF8" font-size="${relGen === 6 ? 8.2 : 6.8}" font-weight="600" font-family="-apple-system,sans-serif">${escXml(lastWord(p.name, maxChars))}</text>`;
+      }
+
+      slices += `<g class="fan-slice" data-sosa="${p.sosa}"><path d="${path}" fill="${fill}" stroke="#FCF9F2" stroke-width="${relGen >= 7 ? 0.8 : 1.4}"/>${labelHtml}</g>`;
+    }
+
+    if (relGen < fanDepth && p) {
+      const baseSosa = p.sosa;
+      if (BY_SOSA.has(baseSosa * 2)) walk(baseSosa * 2, relGen + 1, idxInGen * 2);
+      if (BY_SOSA.has(baseSosa * 2 + 1)) walk(baseSosa * 2 + 1, relGen + 1, idxInGen * 2 + 1);
+    }
+  }
+
+  walk(rootPerson.sosa, 1, 0);
+
+  wrap.innerHTML = `<svg id="fanSvgEl" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}">${slices}</svg>`;
+
+  wrap.querySelectorAll(".fan-slice").forEach(el => {
+    const s = Number(el.dataset.sosa);
+    const p = BY_SOSA.get(s);
+    if (!p) return;
+    el.addEventListener("mouseenter", () => {
+      const era = getHistoricalEra(p.birthDate);
+      fanTooltip.innerHTML = `<strong>${p.name}</strong><br><span style="color:#D4A559;">Sosa ${p.sosa} · Génération ${p.gen}</span><br>${p.birthDate || "?"} ${p.birthPlace ? "· " + shortPlace(p.birthPlace) : ""}${p.deathDate ? "<br>† " + p.deathDate : ""}${era ? "<br>" + era : ""}`;
+      fanTooltip.style.display = "block";
+    });
+    el.addEventListener("mousemove", e => {
+      fanTooltip.style.left = Math.min(window.innerWidth - 290, e.clientX + 14) + "px";
+      fanTooltip.style.top = Math.max(12, e.clientY - 12) + "px";
+    });
+    el.addEventListener("mouseleave", () => { fanTooltip.style.display = "none"; });
+    el.addEventListener("click", () => openDrawer(s));
+    el.addEventListener("dblclick", e => {
+      e.stopPropagation();
+      if (BY_SOSA.has(s * 2) || BY_SOSA.has(s * 2 + 1)) {
+        fanRootSosa = s;
+        if (fanRootSelect) fanRootSelect.value = String(s);
+        renderFanChart();
+      }
+    });
+  });
+}
+
+function escXml(s) {
+  return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+}
+function shortName(name, max) {
+  if (!name) return "";
+  if (name.length <= max) return name;
+  const parts = name.split(" ");
+  if (parts.length >= 2) {
+    const compact = parts[0] + " " + parts[parts.length - 1];
+    if (compact.length <= max) return compact;
+    return compact.slice(0, max - 1) + "…";
+  }
+  return name.slice(0, max - 1) + "…";
+}
+function lastWord(name, max) {
+  const parts = String(name || "").split(" ");
+  const w = parts[parts.length - 1] || name;
+  return w.length <= max ? w : w.slice(0, max - 1) + "…";
+}
+
+function downloadFanSvg() {
+  const svg = document.getElementById("fanSvgEl");
+  if (!svg) return;
+  const blob = new Blob([svg.outerHTML], { type: "image/svg+xml;charset=utf-8" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = `Eventail_Genealogique_Sosa_${fanRootSosa}.svg`;
+  a.click();
+}
+
+// --- GAMES & CHALLENGES ---
+let gamesInitialized = false;
+function initGamesOnce() {
+  if (gamesInitialized) return;
+  gamesInitialized = true;
+  startQuiz();
+  populateChainSelect();
+  showKinshipChain(4096);
+  renderHallOfFame();
+}
+
+document.querySelectorAll(".game-tab").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".game-tab").forEach(b => b.classList.remove("active"));
+    document.querySelectorAll(".game-panel").forEach(p => p.classList.remove("active"));
+    btn.classList.add("active");
+    const panel = document.getElementById("game-" + btn.dataset.game);
+    if (panel) panel.classList.add("active");
+  });
+});
+
+function openKinshipFromDrawer(sosa) {
+  document.getElementById("drawerClose").click();
+  document.querySelectorAll(".tabs button").forEach(b => b.classList.toggle("active", b.dataset.view === "games"));
+  document.querySelectorAll(".view").forEach(v => v.classList.toggle("active", v.id === "view-games"));
+  initGamesOnce();
+  document.querySelectorAll(".game-tab").forEach(b => b.classList.toggle("active", b.dataset.game === "chain"));
+  document.querySelectorAll(".game-panel").forEach(p => p.classList.toggle("active", p.id === "game-chain"));
+  showKinshipChain(sosa);
+}
+
+// 1. Dynamic Quiz Engine
+let quizQuestions = [];
+let quizIdx = 0;
+let quizScore = 0;
+
+function shuffleArr(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function buildQuizQuestions() {
+  const pool = DATA.filter(p => p.sosa > 1 && !p.implexe);
+  const qs = [];
+
+  // Type A: Occupations
+  const withJob = shuffleArr(pool.filter(p => p.occupation && p.occupation.length > 2));
+  const allJobs = [...new Set(pool.map(p => p.occupation).filter(Boolean))];
+  for (const p of withJob.slice(0, 3)) {
+    const wrong = shuffleArr(allJobs.filter(j => j !== p.occupation)).slice(0, 3);
+    if (wrong.length === 3) {
+      qs.push({
+        q: `Quel métier exerçait <strong>${p.name}</strong> (Génération ${p.gen}, ${parseYearNum(p.birthDate) || "époque ancienne"}) ?`,
+        options: shuffleArr([p.occupation, ...wrong]),
+        answer: p.occupation,
+        sosa: p.sosa,
+        info: `${p.name} (Sosa ${p.sosa}) exerçait le métier de <strong>${p.occupation}</strong>${p.birthPlace ? " (" + shortPlace(p.birthPlace) + ")" : ""}.`
+      });
+    }
+  }
+
+  // Type B: Birthplaces / Regions
+  const withPlace = shuffleArr(pool.filter(p => p.birthPlace && p.birthPlace.includes(",")));
+  const allCities = [...new Set(withPlace.map(p => shortPlace(p.birthPlace)).filter(Boolean))];
+  for (const p of withPlace.slice(0, 3)) {
+    const city = shortPlace(p.birthPlace);
+    const wrong = shuffleArr(allCities.filter(c => c !== city)).slice(0, 3);
+    if (wrong.length === 3) {
+      qs.push({
+        q: `Dans quelle commune est né(e) <strong>${p.name}</strong> (${p.birthDate || "Sosa " + p.sosa}) ?`,
+        options: shuffleArr([city, ...wrong]),
+        answer: city,
+        sosa: p.sosa,
+        info: `${p.name} est né(e) à <strong>${city}</strong> (${BRANCH_LABEL[p.branch]}).`
+      });
+    }
+  }
+
+  // Type C: Spouses
+  const withSpouse = shuffleArr(pool.filter(p => p.spouse && p.sosa % 2 === 0));
+  const allSpouses = [...new Set(withSpouse.map(p => p.spouse))];
+  for (const p of withSpouse.slice(0, 2)) {
+    const wrong = shuffleArr(allSpouses.filter(s => s !== p.spouse)).slice(0, 3);
+    if (wrong.length === 3) {
+      qs.push({
+        q: `Qui a épousé <strong>${p.name}</strong>${p.marriageDate ? " le " + p.marriageDate : ""} ?`,
+        options: shuffleArr([p.spouse, ...wrong]),
+        answer: p.spouse,
+        sosa: p.sosa,
+        info: `${p.name} a épousé <strong>${p.spouse}</strong>${p.marriagePlace ? " à " + shortPlace(p.marriagePlace) : ""}.`
+      });
+    }
+  }
+
+  // Type D: Fun historical landmarks
+  qs.push({
+    q: `Qui est le <strong>doyen absolu</strong> connu de tout l'arbre (baptisé en <strong>1595</strong> sous Henri IV) ?`,
+    options: shuffleArr(["François Guillemant", "Antoine Barrès", "Alexandre Joseph Caboche", "Pierre Beneteau"]),
+    answer: "François Guillemant",
+    sosa: 4096,
+    info: "François Guillemant (Sosa 4096, 13e génération) a été baptisé le 27 janvier 1595 à Lillers (Pas-de-Calais) !"
+  });
+  qs.push({
+    q: `Quel ancêtre détient le <strong>record de longévité</strong> de la famille avec <strong>102 ans</strong> (1895–1998) ?`,
+    options: shuffleArr(["Fabien Lherm", "Olivier Guillemant", "Charles François Hanon", "Jean Lherm"]),
+    answer: "Fabien Lherm",
+    sosa: 12,
+    info: "Fabien Lherm (Sosa 12, né à Lauresses dans le Lot en 1895) a vécu 102 ans jusqu'en 1998 !"
+  });
+
+  return shuffleArr(qs).slice(0, 10);
+}
+
+function startQuiz() {
+  quizQuestions = buildQuizQuestions();
+  quizIdx = 0;
+  quizScore = 0;
+  renderQuizStep();
+}
+
+function renderQuizStep() {
+  const body = document.getElementById("quizBody");
+  const badge = document.getElementById("quizScoreBadge");
+  const bar = document.getElementById("quizProgressBar");
+  if (!body) return;
+
+  badge.textContent = `Score : ${quizScore} / ${quizIdx}`;
+  bar.style.width = `${Math.round((quizIdx / quizQuestions.length) * 100)}%`;
+
+  if (quizIdx >= quizQuestions.length) {
+    const rank = quizScore >= 9 ? "🏆 Grand Maître Généalogiste !" : (quizScore >= 7 ? "🌟 Archiviste Confirmé !" : (quizScore >= 5 ? "📜 Explorateur de la Famille !" : "🌱 Apprenti Détective !"));
+    body.innerHTML = `
+      <div style="text-align:center;padding:24px 10px;">
+        <div style="font-size:44px;margin-bottom:10px;">${quizScore >= 7 ? "🎉" : "📜"}</div>
+        <h3 style="font-size:28px;margin-bottom:8px;">${rank}</h3>
+        <p style="font-family:-apple-system,sans-serif;font-size:16px;color:var(--ink-soft);margin-bottom:20px;">
+          Score final : <strong>${quizScore} / ${quizQuestions.length}</strong> bonnes réponses !
+        </p>
+        <button type="button" class="v2-btn v2-btn-surprise" style="font-size:14px;padding:10px 20px;" onclick="startQuiz()">🎲 Rejouer une nouvelle série</button>
+      </div>`;
+    return;
+  }
+
+  const cur = quizQuestions[quizIdx];
+  body.innerHTML = `
+    <div style="font-family:-apple-system,sans-serif;font-size:12px;color:var(--ink-muted);margin-bottom:8px;">Question ${quizIdx + 1} sur ${quizQuestions.length}</div>
+    <div class="quiz-q">${cur.q}</div>
+    <div class="quiz-options">
+      ${cur.options.map((opt, i) => `<button type="button" class="quiz-opt" data-opt="${i}">${opt}</button>`).join("")}
+    </div>
+    <div id="quizFb"></div>`;
+
+  body.querySelectorAll(".quiz-opt").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const chosen = cur.options[Number(btn.dataset.opt)];
+      const isOk = chosen === cur.answer;
+      if (isOk) quizScore++;
+      body.querySelectorAll(".quiz-opt").forEach((b, idx) => {
+        b.disabled = true;
+        if (cur.options[idx] === cur.answer) b.classList.add("correct");
+        else if (b === btn && !isOk) b.classList.add("wrong");
+      });
+      quizIdx++;
+      badge.textContent = `Score : ${quizScore} / ${quizIdx}`;
+      document.getElementById("quizFb").innerHTML = `
+        <div class="quiz-feedback">
+          <strong>${isOk ? "✓ Bravo !" : "✗ Presque !"}</strong> ${cur.info}
+          <div style="margin-top:10px;display:flex;gap:10px;flex-wrap:wrap;">
+            <button type="button" class="v2-btn v2-btn-surprise" onclick="renderQuizStep()">${quizIdx < quizQuestions.length ? "Question suivante →" : "Voir mon diplôme 🏆"}</button>
+            <button type="button" class="v2-btn" onclick="openDrawer(${cur.sosa})">📖 Voir sa fiche</button>
+          </div>
+        </div>`;
+    });
+  });
+}
+
+// 2. Kinship Chain Explorer
+function populateChainSelect() {
+  const sel = document.getElementById("chainSelect");
+  if (!sel || sel.options.length > 0) return;
+  const sorted = [...DATA].filter(p => p.sosa > 1 && !p.implexe).sort((a, b) => a.sosa - b.sosa);
+  sel.innerHTML = sorted.map(p => `<option value="${p.sosa}">G${p.gen} · Sosa ${p.sosa} — ${p.name} (${parseYearNum(p.birthDate) || "?"})</option>`).join("");
+  sel.addEventListener("change", () => showKinshipChain(Number(sel.value)));
+}
+
+function randomChainAncestor() {
+  const pool = DATA.filter(p => p.sosa >= 16 && !p.implexe);
+  const pick = pool[Math.floor(Math.random() * pool.length)];
+  if (pick) showKinshipChain(pick.sosa);
+}
+
+function showKinshipChain(targetSosa) {
+  const sel = document.getElementById("chainSelect");
+  if (sel) sel.value = String(targetSosa);
+
+  const chain = [];
+  let cur = targetSosa;
+  while (cur >= 1) {
+    const p = BY_SOSA.get(cur);
+    if (p) chain.push(p);
+    if (cur === 1) break;
+    cur = Math.floor(cur / 2);
+  }
+  chain.reverse(); // G1 -> target
+
+  const target = chain[chain.length - 1];
+  const yr = parseYearNum(target?.birthDate);
+  const spanYrs = yr ? (2008 - yr) : null;
+  const genDist = chain.length - 1;
+  const relLabel = genDist === 1 ? "Parent" : genDist === 2 ? "Grand-parent" : genDist === 3 ? "Arrière-grand-parent" : `${genDist - 2}e arrière-grand-parent`;
+
+  document.getElementById("chainSummary").innerHTML = target ? `
+    <div class="quiz-feedback" style="margin-top:0;">
+      <strong>${target.name}</strong> (Sosa ${target.sosa}) est le/la <strong>${relLabel}</strong> de Marie &amp; Thibaut
+      — <strong>${genDist} génération${genDist > 1 ? "s" : ""}</strong> d'écart${spanYrs ? ` · <strong>${spanYrs} ans</strong> avant 2008` : ""}${getHistoricalEra(target.birthDate) ? " · " + getHistoricalEra(target.birthDate) : ""}.
+    </div>` : "";
+
+  const colors = { root: "#7A542E", pas_de_calais: "#8E3B2E", lot_cantal: "#375E45", charente_maritime: "#2C5574" };
+  document.getElementById("chainList").innerHTML = chain.map((p, idx) => `
+    ${idx > 0 ? `<div class="chain-arrow">↓ enfant de</div>` : ""}
+    <div class="chain-step" onclick="openDrawer(${p.sosa})">
+      <div class="chain-gen-badge" style="background:${colors[p.branch] || "#7A542E"};">G${p.gen}</div>
+      <div style="flex:1;">
+        <div style="font-weight:700;font-size:15.5px;color:var(--ink);">${p.name} <span style="font-size:12px;color:var(--ink-muted);font-weight:400;">(Sosa ${p.sosa})</span></div>
+        <div style="font-family:-apple-system,sans-serif;font-size:12.5px;color:var(--ink-soft);margin-top:2px;">
+          ${p.birthDate || "?"}${p.birthPlace ? " · " + shortPlace(p.birthPlace) : ""}${p.occupation ? " · <em>" + p.occupation + "</em>" : ""}
+        </div>
+      </div>
+      <span style="font-family:-apple-system,sans-serif;font-size:12px;color:var(--gold);font-weight:600;">Fiche →</span>
+    </div>
+  `).join("");
+}
+
+// 3. Hall of Fame & Completeness G1-G13
+function renderHallOfFame() {
+  const records = [
+    { ico: "👑", kicker: "Doyen absolu (G13)", title: "François Guillemant (1595)", desc: "Baptisé le 27 janvier 1595 à Lillers sous le règne d'Henri IV — 413 ans avant Marie Guillemant !", sosa: 4096 },
+    { ico: "🎂", kicker: "Record de longévité", title: "Fabien Lherm · 102 ans", desc: "Né en 1895 à Lauresses (Lot) et décédé en 1998 : il a traversé tout le XXe siècle.", sosa: 12 },
+    { ico: "🌿", kicker: "Doyenne du Lot (G10)", title: "Marguerite Murat (~1683)", desc: "Née vers 1683 sous Louis XIV à Gorses, épouse de Jean Espinat (mariés en 1711).", sosa: 797 },
+    { ico: "⏳", kicker: "Père le plus âgé", title: "Alexandre Caboche · 72 ans", desc: "Né en 1735 à Lillers, il devient père d'Urbain Joseph Caboche en 1808 à l'âge attesté de 72 ans !", sosa: 168 },
+    { ico: "💍", kicker: "Plus longue union", title: "Olivier & Fidélia · 67 ans", desc: "Mariés 67 ans ensemble ; Olivier Guillemant (Chef Porion) a vécu jusqu'à 96 ans.", sosa: 8 },
+    { ico: "💞", kicker: "Remariage insolite", title: "Gadbled × Bacquet (1858)", desc: "Devenus veufs, les deux beaux-parents de Pierre Dagbert et Louise Bacquet se sont remariés ensemble !", sosa: 189 },
+    { ico: "🏛️", kicker: "2e record de longévité", title: "Charles F. Hanon · 94 ans", desc: "Né en 1743 sous Louis XV et décédé en 1837 à Lillers, traversant 5 régimes politiques !", sosa: 258 },
+    { ico: "🛠️", kicker: "Métiers d'autrefois", title: "Batestamier, Porion, Sabotier…", desc: "Jean François Hertault (batestamier), Antoine Maurin (sabotier), Pierre Lecointe (tailleur de pierres)…", sosa: 304 }
+  ];
+
+  const rGrid = document.getElementById("recordsGrid");
+  if (rGrid) {
+    rGrid.innerHTML = records.map(r => `
+      <div class="record-card" onclick="openDrawer(${r.sosa})">
+        <div class="record-ico">${r.ico}</div>
+        <div class="record-kicker">${r.kicker}</div>
+        <div class="record-title">${r.title}</div>
+        <div class="record-desc">${r.desc}</div>
+      </div>`).join("");
+  }
+
+  const cChart = document.getElementById("completenessChart");
+  if (cChart) {
+    const byGen = {};
+    for (const p of DATA) {
+      byGen[p.gen] = (byGen[p.gen] || 0) + 1;
+    }
+    const maxG = Math.max(...Object.keys(byGen).map(Number));
+    let rows = "";
+    for (let g = 1; g <= maxG; g++) {
+      const cnt = byGen[g] || 0;
+      const cap = Math.pow(2, g - 1);
+      const pct = Math.min(100, (cnt / cap) * 100);
+      rows += `
+        <div class="comp-row">
+          <strong>Gén. ${g}</strong>
+          <div class="comp-bar-bg"><div class="comp-bar-fill" style="width:${Math.max(pct, cnt > 0 ? 2 : 0).toFixed(1)}%;"></div></div>
+          <span style="text-align:right;color:var(--ink-soft);">${cnt} / ${cap}</span>
+        </div>`;
+    }
+    cChart.innerHTML = rows;
+  }
+}
 
 renderTree();
 renderMap();
