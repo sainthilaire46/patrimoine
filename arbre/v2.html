@@ -1202,13 +1202,50 @@
   .node-card {
     background: linear-gradient(180deg, #FFFDF9 0%, #F7F0E2 100%) !important;
     border-radius: 11px !important;
+    border-left-width: 5px !important;
     box-shadow: 0 5px 16px rgba(41, 32, 24, 0.09), inset 0 1px 0 rgba(255, 255, 255, 0.9) !important;
     transition: transform 0.22s ease, box-shadow 0.22s ease, opacity 0.22s ease, border-color 0.22s ease !important;
   }
-  body.theme-night .node-card {
-    background: linear-gradient(180deg, #2B231B 0%, #211B14 100%) !important;
-    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.06) !important;
+  .node-card.branch-root {
+    background: linear-gradient(180deg, #FFFBF2 0%, #F5E8CF 100%) !important;
+    border-color: rgba(139, 99, 57, 0.45) !important;
+    border-left-color: #8B6339 !important;
+    border-top: 3px solid #9A7648 !important;
   }
+  .node-card.branch-pas_de_calais {
+    background: linear-gradient(180deg, #FFF9F7 0%, #FBEAE6 100%) !important;
+    border-color: rgba(142, 59, 46, 0.35) !important;
+    border-left-color: #9C3A2C !important;
+    border-top: 3px solid #9C3A2C !important;
+  }
+  .node-card.branch-lot_cantal {
+    background: linear-gradient(180deg, #F7FCF9 0%, #E5F3EA 100%) !important;
+    border-color: rgba(47, 86, 62, 0.35) !important;
+    border-left-color: #2E6444 !important;
+    border-top: 3px solid #2E6444 !important;
+  }
+  .node-card.branch-charente_maritime {
+    background: linear-gradient(180deg, #F6FAFD 0%, #E3EEF7 100%) !important;
+    border-color: rgba(39, 77, 105, 0.35) !important;
+    border-left-color: #245B82 !important;
+    border-top: 3px solid #245B82 !important;
+  }
+  .node-card .sosa-tag {
+    color: #FFFDF8 !important;
+    padding: 2px 7px !important;
+    border-radius: 999px !important;
+    font-size: 9.5px !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.6px !important;
+  }
+  .node-card.branch-root .sosa-tag { background: #8B6339 !important; }
+  .node-card.branch-pas_de_calais .sosa-tag { background: #9C3A2C !important; }
+  .node-card.branch-lot_cantal .sosa-tag { background: #2E6444 !important; }
+  .node-card.branch-charente_maritime .sosa-tag { background: #245B82 !important; }
+  body.theme-night .node-card.branch-root { background: linear-gradient(180deg, #30261B 0%, #241C13 100%) !important; }
+  body.theme-night .node-card.branch-pas_de_calais { background: linear-gradient(180deg, #33201D 0%, #261715 100%) !important; }
+  body.theme-night .node-card.branch-lot_cantal { background: linear-gradient(180deg, #1E2D24 0%, #16221B 100%) !important; }
+  body.theme-night .node-card.branch-charente_maritime { background: linear-gradient(180deg, #1B2834 0%, #141E28 100%) !important; }
   .node-card:hover {
     transform: translateY(-2px);
     box-shadow: 0 10px 24px rgba(154, 118, 72, 0.24), 0 0 0 1.5px rgba(184, 141, 84, 0.65) !important;
@@ -2455,28 +2492,28 @@ function renderTree(options = {}) {
       if (!p.implexe && positions.has(parentSosa)) {
         const pPos = positions.get(parentSosa);
         const stroke = BRANCH_COLOR[pPos.person.branch] || "#BFA986";
-        const op = dimmed ? 0.15 : 0.48;
+        const op = dimmed ? 0.14 : 0.72;
         if (isUp) {
           const x1 = pos.x + nodeW / 2;
           const y1 = pos.y;
           const x2 = pPos.x + nodeW / 2;
           const y2 = pPos.y + nodeH;
           const my = (y1 + y2) / 2;
-          pathsHtml += `<path class="tree-link" data-from="${sosa}" data-to="${parentSosa}" d="M ${x1} ${y1} C ${x1} ${my}, ${x2} ${my}, ${x2} ${y2}" fill="none" stroke="${stroke}" stroke-width="1.9" stroke-opacity="${op}"/>`;
+          pathsHtml += `<path class="tree-link" data-from="${sosa}" data-to="${parentSosa}" d="M ${x1} ${y1} C ${x1} ${my}, ${x2} ${my}, ${x2} ${y2}" fill="none" stroke="${stroke}" stroke-width="2.3" stroke-opacity="${op}"/>`;
         } else if (isDown) {
           const x1 = pos.x + nodeW / 2;
           const y1 = pos.y + nodeH;
           const x2 = pPos.x + nodeW / 2;
           const y2 = pPos.y;
           const my = (y1 + y2) / 2;
-          pathsHtml += `<path class="tree-link" data-from="${sosa}" data-to="${parentSosa}" d="M ${x1} ${y1} C ${x1} ${my}, ${x2} ${my}, ${x2} ${y2}" fill="none" stroke="${stroke}" stroke-width="1.9" stroke-opacity="${op}"/>`;
+          pathsHtml += `<path class="tree-link" data-from="${sosa}" data-to="${parentSosa}" d="M ${x1} ${y1} C ${x1} ${my}, ${x2} ${my}, ${x2} ${y2}" fill="none" stroke="${stroke}" stroke-width="2.3" stroke-opacity="${op}"/>`;
         } else {
           const x1 = pos.x + nodeW;
           const y1 = pos.y + nodeH / 2;
           const x2 = pPos.x;
           const y2 = pPos.y + nodeH / 2;
           const mx = (x1 + x2) / 2;
-          pathsHtml += `<path class="tree-link" data-from="${sosa}" data-to="${parentSosa}" d="M ${x1} ${y1} C ${mx} ${y1}, ${mx} ${y2}, ${x2} ${y2}" fill="none" stroke="${stroke}" stroke-width="1.9" stroke-opacity="${op}"/>`;
+          pathsHtml += `<path class="tree-link" data-from="${sosa}" data-to="${parentSosa}" d="M ${x1} ${y1} C ${mx} ${y1}, ${mx} ${y2}, ${x2} ${y2}" fill="none" stroke="${stroke}" stroke-width="2.3" stroke-opacity="${op}"/>`;
         }
       }
     }
