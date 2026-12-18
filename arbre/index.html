@@ -1369,6 +1369,15 @@
     height: calc(100vh - 180px) !important;
   }
 
+  .expand-btn.hover-charging {
+    background: linear-gradient(90deg, #C49347 0%, #9A7648 100%) !important;
+    color: #FFFDF8 !important;
+    border-color: #8A673B !important;
+    transform: translateX(-50%) scale(1.08);
+    box-shadow: 0 0 0 4px rgba(196, 147, 71, 0.28);
+    transition: all 0.2s ease;
+  }
+
   .v2-actions {
     display: flex;
     align-items: center;
@@ -1889,6 +1898,7 @@
         <button id="zoomIn" title="Zoomer">+</button>
         <button id="toggleDir" title="Changer le sens de lecture de l'arbre">↑ Bas → Haut</button>
         <button id="zoomFit" title="Adapter tout l'arbre visible à l'écran">Tout cadrer</button>
+        <button id="btnAutoSuite" class="pill active" style="padding:4px 10px;font-size:11.5px;" title="Avancer automatiquement vers les générations suivantes au survol du dernier niveau">⚡ Auto-suite</button>
         <button id="zoomReset" title="Recentrer sur Marie Guillemant">Marie (Sosa 1)</button>
       </div>
     </div>
@@ -2678,7 +2688,8 @@ function renderTree(options = {}) {
     });
   });
 
-  // V2: Golden lineage highlight on hover (ancestors + descendants of hovered node)
+  // V2: Golden lineage highlight on hover + Auto-suite hover advance on top generation cards
+  let autoSuiteTimer = null;
   nodesEl.querySelectorAll(".node-card[data-sosa]").forEach(card => {
     card.addEventListener("mouseenter", () => {
       const s0 = Number(card.dataset.sosa);
@@ -2704,10 +2715,30 @@ function renderTree(options = {}) {
         lnk.classList.toggle("lineage-focus", on);
         lnk.classList.toggle("lineage-fade", !on);
       });
+
+      // Auto-advance when hovering a leaf card that has a "Suite" button
+      const advBtn = card.querySelector(".expand-btn[data-advance]");
+      if (advBtn && window.autoSuiteEnabled !== false && !dragging) {
+        clearTimeout(autoSuiteTimer);
+        advBtn.classList.add("hover-charging");
+        autoSuiteTimer = setTimeout(() => {
+          if (!dragging && card.matches(":hover")) {
+            setTreeRoot(Number(advBtn.dataset.advance));
+          }
+        }, 650);
+      }
     });
     card.addEventListener("mouseleave", () => {
+      clearTimeout(autoSuiteTimer);
+      const advBtn = card.querySelector(".expand-btn[data-advance]");
+      if (advBtn) advBtn.classList.remove("hover-charging");
       nodesEl.querySelectorAll(".node-card").forEach(c => c.classList.remove("lineage-focus", "lineage-fade"));
       svgEl.querySelectorAll(".tree-link").forEach(lnk => lnk.classList.remove("lineage-focus", "lineage-fade"));
+    });
+    card.addEventListener("mousedown", () => {
+      clearTimeout(autoSuiteTimer);
+      const advBtn = card.querySelector(".expand-btn[data-advance]");
+      if (advBtn) advBtn.classList.remove("hover-charging");
     });
   });
 
@@ -4129,6 +4160,17 @@ function computeAgeYears(birthDate, deathDate) {
     if (dMonth < bMonth || (dMonth === bMonth && dDay < bDay)) diff -= 1;
   }
   return (diff >= 0 && diff <= 115) ? diff : null;
+}
+
+// Auto-suite hover toggle
+window.autoSuiteEnabled = true;
+const btnAutoSuite = document.getElementById("btnAutoSuite");
+if (btnAutoSuite) {
+  btnAutoSuite.addEventListener("click", () => {
+    window.autoSuiteEnabled = !window.autoSuiteEnabled;
+    btnAutoSuite.classList.toggle("active", window.autoSuiteEnabled);
+    btnAutoSuite.textContent = window.autoSuiteEnabled ? "⚡ Auto-suite" : "⚡ Auto-suite (off)";
+  });
 }
 
 // Theme toggle (Jour / Veillée)
