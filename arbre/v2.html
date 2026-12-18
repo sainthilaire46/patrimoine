@@ -2547,47 +2547,48 @@ function renderTree(options = {}) {
       ? `<div class="node-meta-line"><span class="node-meta-job">${p.occupation || ""}</span>${metaRight ? `<span class="node-meta-era">${metaRight}</span>` : ""}</div>`
       : "";
 
-    nodesHtml += `
-      <div class="node-card branch-${p.branch} ${dimmed ? "dimmed" : ""} ${selectedSosa === sosa ? "selected" : ""}"
-           style="left:${pos.x}px; top:${pos.y}px;"
-           data-sosa="${sosa}">
-        ${stepUpBtn}
-        <div class="node-top">
-          <span class="sosa-tag">SOSA ${sosa}</span>
-          <div class="badges">${badges.join("")}</div>
-        </div>
-        <div class="node-name" title="${p.name}">${p.name}</div>
-        <div class="node-dates">${lifeSpan(p)}</div>
-        ${placeTxt ? `<div class="node-place">${placeTxt}</div>` : ""}
-        ${metaLineHtml}
-        ${sibStripHtml}
-        ${toggleBtn}
-      </div>
-    `;
-  }
+    const isTwinRoot = (sosa === 1 && rootSosa === 1 && REL_BY_ID.has("rel_thibaut_guillemant"));
+    const thTwin = isTwinRoot ? REL_BY_ID.get("rel_thibaut_guillemant") : null;
 
-  // Dedicated twin-root card for Thibaut Guillemant right next to Marie Guillemant (Sosa 1)
-  if (rootSosa === 1 && positions.has(1) && REL_BY_ID.has("rel_thibaut_guillemant")) {
-    const mPos = positions.get(1);
-    const th = REL_BY_ID.get("rel_thibaut_guillemant");
-    const tx = isV ? (mPos.x + nodeW + 26) : mPos.x;
-    const ty = isV ? mPos.y : (mPos.y + nodeH + 20);
-    if (isV) {
-      pathsHtml += `<line x1="${mPos.x + nodeW}" y1="${mPos.y + nodeH / 2}" x2="${tx}" y2="${ty + nodeH / 2}" stroke="#9A7648" stroke-width="1.8" stroke-dasharray="4 4" stroke-opacity="0.7"/>`;
-    } else {
-      pathsHtml += `<line x1="${mPos.x + nodeW / 2}" y1="${mPos.y + nodeH}" x2="${tx + nodeW / 2}" y2="${ty}" stroke="#9A7648" stroke-width="1.8" stroke-dasharray="4 4" stroke-opacity="0.7"/>`;
-    }
-    nodesHtml += `
-      <div class="node-card branch-root is-sibling" style="left:${tx}px; top:${ty}px;" data-rel="${th.id}">
-        <div class="node-top">
-          <span class="sosa-tag">FRÈRE · CO-SOUCHE</span>
-          <div class="badges"><span class="badge badge-story">👥</span></div>
+    if (isTwinRoot && thTwin) {
+      nodesHtml += `
+        <div class="node-card branch-${p.branch} ${dimmed ? "dimmed" : ""} ${selectedSosa === sosa ? "selected" : ""}"
+             style="left:${pos.x}px; top:${pos.y}px;"
+             data-sosa="${sosa}">
+          ${stepUpBtn}
+          <div class="node-top">
+            <span class="sosa-tag">SOSA 1 · SOUCHE</span>
+            <div class="badges"><span class="badge badge-story">👥 Frère &amp; Sœur</span></div>
+          </div>
+          <div class="node-name" title="Marie &amp; Thibaut Guillemant">Marie &amp; Thibaut Guillemant</div>
+          <div class="node-dates">Marie ° 01/09/2008 · Thibaut ° 22/06/2011</div>
+          <div class="node-place">Orsay · Étudiants</div>
+          <div class="sibling-strip">
+            <button class="sib-chip" onclick="event.stopPropagation(); openDrawer(1)" title="Ouvrir la fiche de Marie Guillemant">📖 Marie</button>
+            <button class="sib-chip" data-rel="${thTwin.id}" title="Ouvrir la fiche de Thibaut Guillemant">📖 Thibaut</button>
+          </div>
+          ${toggleBtn}
         </div>
-        <div class="node-name" title="${th.name}">${th.name}</div>
-        <div class="node-dates">${lifeSpan(th)}</div>
-        <div class="node-place">${shortPlace(th.birthPlace)} · ${th.occupation}</div>
-      </div>
-    `;
+      `;
+    } else {
+      nodesHtml += `
+        <div class="node-card branch-${p.branch} ${dimmed ? "dimmed" : ""} ${selectedSosa === sosa ? "selected" : ""}"
+             style="left:${pos.x}px; top:${pos.y}px;"
+             data-sosa="${sosa}">
+          ${stepUpBtn}
+          <div class="node-top">
+            <span class="sosa-tag">SOSA ${sosa}</span>
+            <div class="badges">${badges.join("")}</div>
+          </div>
+          <div class="node-name" title="${p.name}">${p.name}</div>
+          <div class="node-dates">${lifeSpan(p)}</div>
+          ${placeTxt ? `<div class="node-place">${placeTxt}</div>` : ""}
+          ${metaLineHtml}
+          ${sibStripHtml}
+          ${toggleBtn}
+        </div>
+      `;
+    }
   }
 
   svgEl.innerHTML = pathsHtml;
