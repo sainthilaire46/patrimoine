@@ -1369,7 +1369,8 @@
     height: calc(100vh - 180px) !important;
   }
 
-  .expand-btn.hover-charging {
+  .expand-btn.hover-charging,
+  .step-up-btn.hover-charging {
     background: linear-gradient(90deg, #C49347 0%, #9A7648 100%) !important;
     color: #FFFDF8 !important;
     border-color: #8A673B !important;
@@ -2716,29 +2717,31 @@ function renderTree(options = {}) {
         lnk.classList.toggle("lineage-fade", !on);
       });
 
-      // Auto-advance when hovering a leaf card that has a "Suite" button
+      // Auto-advance upward (Suite) OR step-back downward (Step-up) on hover
       const advBtn = card.querySelector(".expand-btn[data-advance]");
-      if (advBtn && window.autoSuiteEnabled !== false && !dragging) {
+      const backBtn = card.querySelector(".step-up-btn[data-stepup]");
+      const navBtn = advBtn || backBtn;
+      const targetSosa = advBtn ? Number(advBtn.dataset.advance) : (backBtn ? Number(backBtn.dataset.stepup) : null);
+      if (navBtn && targetSosa && window.autoSuiteEnabled !== false && !dragging && (Date.now() - (window.lastAutoNavAt || 0) > 850)) {
         clearTimeout(autoSuiteTimer);
-        advBtn.classList.add("hover-charging");
+        navBtn.classList.add("hover-charging");
         autoSuiteTimer = setTimeout(() => {
           if (!dragging && card.matches(":hover")) {
-            setTreeRoot(Number(advBtn.dataset.advance));
+            window.lastAutoNavAt = Date.now();
+            setTreeRoot(targetSosa);
           }
         }, 650);
       }
     });
     card.addEventListener("mouseleave", () => {
       clearTimeout(autoSuiteTimer);
-      const advBtn = card.querySelector(".expand-btn[data-advance]");
-      if (advBtn) advBtn.classList.remove("hover-charging");
+      card.querySelectorAll(".hover-charging").forEach(b => b.classList.remove("hover-charging"));
       nodesEl.querySelectorAll(".node-card").forEach(c => c.classList.remove("lineage-focus", "lineage-fade"));
       svgEl.querySelectorAll(".tree-link").forEach(lnk => lnk.classList.remove("lineage-focus", "lineage-fade"));
     });
     card.addEventListener("mousedown", () => {
       clearTimeout(autoSuiteTimer);
-      const advBtn = card.querySelector(".expand-btn[data-advance]");
-      if (advBtn) advBtn.classList.remove("hover-charging");
+      card.querySelectorAll(".hover-charging").forEach(b => b.classList.remove("hover-charging"));
     });
   });
 
