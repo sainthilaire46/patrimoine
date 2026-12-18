@@ -2488,12 +2488,13 @@ function renderTree(options = {}) {
       const fx = fPos.x + nodeW;
       const mx = mPos.x;
       const cy = fPos.y + nodeH / 2;
-      if (mx > fx + 6) {
+      if (mx > fx + 10) {
         const midX = (fx + mx) / 2;
         const mYr = parseYearNum(fPos.person.marriageDate || mPos.person.marriageDate);
-        const pillW = mYr ? 42 : 20;
+        const showYr = mYr && (mx - fx >= 54);
+        const pillW = showYr ? 46 : 20;
         pathsHtml += `<line class="tree-link" data-from="${sosa * 2}" data-to="${sosa * 2 + 1}" x1="${fx}" y1="${cy}" x2="${mx}" y2="${cy}" stroke="#C49347" stroke-width="1.5" stroke-dasharray="3 3" stroke-opacity="${dimmed ? 0.14 : 0.72}"/>`;
-        pathsHtml += `<g opacity="${dimmed ? 0.2 : 0.95}"><rect x="${midX - pillW / 2}" y="${cy - 9}" width="${pillW}" height="18" rx="9" fill="#FCF9F2" stroke="#C49347" stroke-width="1.1"/><text x="${midX}" y="${cy + 3.5}" text-anchor="middle" font-size="9.5" font-weight="700" font-family="-apple-system,sans-serif" fill="#7A542E">${mYr ? "💍" + mYr : "💍"}</text></g>`;
+        pathsHtml += `<g opacity="${dimmed ? 0.2 : 0.95}"><rect x="${midX - pillW / 2}" y="${cy - 9}" width="${pillW}" height="18" rx="9" fill="#FCF9F2" stroke="#C49347" stroke-width="1.1"/><text x="${midX}" y="${cy + 3.5}" text-anchor="middle" font-size="9.5" font-weight="700" font-family="-apple-system,sans-serif" fill="#7A542E">${showYr ? "💍 " + mYr : "💍"}</text></g>`;
       }
     }
 
@@ -4064,7 +4065,14 @@ function computeAgeYears(birthDate, deathDate) {
   const b = parseYearNum(birthDate);
   const d = parseYearNum(deathDate);
   if (!b || !d || String(deathDate).toLowerCase().includes("avant") || String(deathDate).toLowerCase().includes("après")) return null;
-  const diff = d - b;
+  let diff = d - b;
+  const bm = String(birthDate || "").match(/^(\d{2})\/(\d{2})\/(\d{4})/);
+  const dm = String(deathDate || "").match(/^(\d{2})\/(\d{2})\/(\d{4})/);
+  if (bm && dm) {
+    const bMonth = Number(bm[2]), bDay = Number(bm[1]);
+    const dMonth = Number(dm[2]), dDay = Number(dm[1]);
+    if (dMonth < bMonth || (dMonth === bMonth && dDay < bDay)) diff -= 1;
+  }
   return (diff >= 0 && diff <= 115) ? diff : null;
 }
 
