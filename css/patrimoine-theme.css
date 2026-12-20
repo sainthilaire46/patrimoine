@@ -2833,3 +2833,135 @@ blockquote i.fa-quote-left {
 #heritage-map .leaflet-tile-pane {
   filter: sepia(0.18) saturate(0.74) contrast(0.96) brightness(1.02);
 }
+
+/* ==========================================================
+   BIOGRAPHIE BERNADETTE BENNE — MONOGRAPHIE ÉDITORIALE
+   (Confort de lecture élevé, passe-partout musée, zéro gris fade)
+========================================================== */
+.ed-bio-page {
+  background: #F6F3EC !important;
+  color: #1C211D !important;
+}
+
+.ed-bio-mat {
+  background: #FBF9F5;
+  border: 1px solid rgba(28, 33, 29, 0.16);
+  padding: 14px;
+  max-width: 390px;
+  margin-inline: auto;
+  box-shadow: 0 14px 32px rgba(21, 36, 29, 0.08);
+}
+
+.ed-bio-mat img {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  object-position: center 20%;
+  display: block;
+}
+
+.ed-bio-dates {
+  margin-top: 1.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  font-family: 'Source Sans 3', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: #9A7440;
+}
+
+.ed-bio-colophon {
+  margin-top: 1.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid rgba(28, 33, 29, 0.14);
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: #515852;
+  font-style: italic;
+}
+
+.ed-bio-main .glass-card {
+  background: #FBF9F5 !important;
+  border: 1px solid rgba(28, 33, 29, 0.14) !important;
+  border-left: 3px solid #9A7440 !important;
+  border-radius: 2px !important;
+  box-shadow: none !important;
+}
+
+.ed-bio-main section {
+  margin-bottom: 4.5rem !important;
+}
+
+.ed-bio-main section > div:first-child {
+  border-bottom: 1px solid rgba(28, 33, 29, 0.18) !important;
+  padding-bottom: 0.85rem !important;
+  margin-bottom: 2rem !important;
+  align-items: baseline !important;
+}
+
+.ed-bio-main section > div:first-child > span {
+  font-family: 'Cormorant Garamond', Georgia, serif !important;
+  font-size: 3rem !important;
+  font-weight: 400 !important;
+  color: #9A7440 !important;
+  margin: 0 !important;
+  opacity: 1 !important;
+}
+
+.ed-bio-main section > div:first-child > h2 {
+  font-family: 'Cormorant Garamond', Georgia, serif !important;
+  font-size: clamp(2.1rem, 3.4vw, 2.85rem) !important;
+  font-weight: 400 !important;
+  color: #1C211D !important;
+}
+
+.ed-bio-main .prose p,
+.ed-bio-main p {
+  font-family: 'Source Sans 3', sans-serif !important;
+  font-size: 1.08rem !important;
+  line-height: 1.78 !important;
+  font-weight: 400 !important;
+  color: #1A201C !important;
+  text-align: left !important;
+}
+
+.ed-bio-main figure > div {
+  background: #FBF9F5 !important;
+  border: 1px solid rgba(28, 33, 29, 0.15) !important;
+  padding: 12px !important;
+  border-radius: 0 !important;
+  box-shadow: 0 10px 26px rgba(21, 36, 29, 0.06) !important;
+}
+
+.ed-bio-main figcaption {
+  font-family: 'Source Sans 3', sans-serif !important;
+  font-size: 0.86rem !important;
+  color: #515852 !important;
+  font-style: italic !important;
+  margin-top: 0.85rem !important;
+}
+
+.ed-bio-main img.grayscale {
+  filter: contrast(1.04) saturate(0.85) !important;
+}
+
+/* Portraits comparatifs 20 ans / 100 ans */
+.ed-bio-main .flex.flex-col.md\:flex-row.gap-8 > div > div {
+  background: #FBF9F5 !important;
+  border: 1px solid rgba(28, 33, 29, 0.15) !important;
+  padding: 12px !important;
+  box-shadow: 0 10px 26px rgba(21, 36, 29, 0.06) !important;
+  border-radius: 0 !important;
+}
+
+.ed-bio-main .flex.flex-col.md\:flex-row.gap-8 p {
+  font-size: 0.76rem !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.16em !important;
+  color: #9A7440 !important;
+  text-align: center !important;
+}

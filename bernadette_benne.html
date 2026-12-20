@@ -17,15 +17,15 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Source+Sans+3:wght@400;500;600&display=swap"
         rel="stylesheet">
     <script>
         tailwind.config = {
             theme: {
                 extend: {
                     fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                        serif: ['Playfair Display', 'serif'],
+                        sans: ['"Source Sans 3"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+                        serif: ['"Cormorant Garamond"', 'Georgia', '"Times New Roman"', 'serif'],
                     },
                     colors: {
                         emerald: {
@@ -107,23 +107,28 @@
         <div class="max-w-7xl mx-auto px-6 lg:px-12">
             <div class="flex justify-between items-center h-24">
                 <!-- Logo -->
-                <a href="index.html" class="flex items-center group gap-4">
-                    <div class="flex flex-col">
-                        <span
-                            class="font-serif text-lg text-emerald-950 tracking-tight leading-none group-hover:text-bronze-600 transition-colors duration-300">Saint
-                            Hilaire</span>
-                        <span
-                            class="text-[0.6rem] uppercase tracking-[0.2em] text-emerald-800/60 leading-none mt-1 group-hover:text-emerald-800 transition-colors">Mémoire
-                            & Patrimoine</span>
-                    </div>
+                <a href="index.html" class="flex items-center group gap-3">
+                    <svg class="sh-brand-mark" viewBox="0 0 48 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                        <path d="M5 33C5 21.402 13.507 10 24 10C34.493 10 43 21.402 43 33" stroke="#C6A46E" stroke-width="1.15" stroke-linecap="round"/>
+                        <circle cx="29.5" cy="17.5" r="2.6" stroke="#C6A46E" stroke-width="1"/>
+                        <path d="M18.5 29.5V22.5L22.5 18.2L26.5 22.5V29.5" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/>
+                        <path d="M22.5 18.2V15.5M21.2 16.7H23.8" stroke="currentColor" stroke-width="1.05" stroke-linecap="round"/>
+                        <path d="M21.5 29.5V26.2C21.5 25.4 21.95 24.8 22.5 24.8C23.05 24.8 23.5 25.4 23.5 26.2V29.5" stroke="currentColor" stroke-width="1"/>
+                        <path d="M12.5 29.5V25.2L15.2 23.5L18.5 25.2" stroke="currentColor" stroke-width="1.05" stroke-linejoin="round"/>
+                        <path d="M26.5 25.8L31.5 23.8L34.5 26.4V29.5" stroke="currentColor" stroke-width="1.05" stroke-linejoin="round"/>
+                        <path d="M3 33C10 29.2 18 28.8 25 31.2C31.5 29.2 38.5 29.6 45 33" stroke="currentColor" stroke-width="1.05" stroke-linecap="round" opacity="0.88"/>
+                    </svg>
+                    <span class="flex flex-col leading-none">
+                        <span class="font-serif text-[1.35rem] font-medium tracking-tight" style="color:var(--sh-ink)">Saint-Hilaire</span>
+                        <span class="text-[0.6rem] uppercase tracking-[0.18em] mt-1" style="color:var(--sh-brass)">Mémoire &amp; Patrimoine</span>
+                    </span>
                 </a>
 
                 <!-- Desktop Menu -->
                 <ul
                     class="hidden lg:flex space-x-12 items-center font-light text-sm tracking-[0.1em] text-emerald-900/80">
-                    <li><a href="index.html"
-                            class="nav-link hover:text-bronze-600 transition-colors duration-300 relative py-2 mb-2">RETOUR
-                            ACCUEIL</a>
+                    <li><a href="index.html#humain"
+                            class="nav-link hover:text-bronze-600 transition-colors duration-300 relative py-2 mb-2">RETOUR À L'HUMAIN</a>
                     </li>
                 </ul>
             </div>
@@ -131,39 +136,43 @@
     </nav>
 
     <!-- CONTENT WRAPPER -->
-    <div id="main-content" class="pt-20">
+    <div id="main-content" class="ed-bio-page" style="padding-top: 78px;">
 
-        <!-- Header Hero -->
-        <header class="h-[60vh] relative flex items-center justify-center bg-emerald-950 overflow-hidden">
-            <!-- Background Image -->
-            <img src="images/bernadette_20ans.jpg"
-                class="absolute inset-0 w-full h-full object-cover opacity-40 animate-slow-zoom grayscale mix-blend-luminosity"
-                alt="Bernadette Benne"
-                onerror="this.onerror=null; this.parentElement.innerHTML='<div class=\'absolute inset-0 bg-stone-100 flex items-center justify-center italic text-stone-400 text-xl border-2 border-dashed border-stone-200\'>[Image: bernadette_20ans.jpg]</div>'">
+        <!-- En-tête éditorial split — Revue du Patrimoine -->
+        <header class="ed-monograph-wrap">
+            <div class="ed-container">
+                <a href="index.html#humain" class="ed-back-link">
+                    <span aria-hidden="true">←</span> Retour à Patrimoine Humain
+                </a>
 
-            <div class="absolute inset-0 sh-mill-hero-scrim"></div>
+                <div class="ed-monograph-header" style="margin-bottom: 0;">
+                    <div class="ed-bio-hero-portrait">
+                        <div class="ed-bio-mat">
+                            <img src="images/bernadette_20ans.jpg" alt="Portrait de Bernadette Benne à 20 ans">
+                        </div>
+                    </div>
 
-            <div class="relative z-10 text-center text-white px-4 animate-fade-in-up mt-10">
-                <span
-                    class="text-bronze-400 font-bold tracking-[0.3em] text-xs uppercase mb-6 block border-b border-bronze-400/30 pb-4 inline-block">Mémoire
-                    Vivante</span>
-                <h1 class="font-serif text-5xl md:text-7xl italic mb-6 font-medium text-emerald-950">Bernadette Benne
-                </h1>
-                <p class="text-xl font-light text-emerald-800 max-w-2xl mx-auto tracking-wide leading-loose">
-                    Récit d'un siècle à Saint-Hilaire-les-Bessonies</p>
-                <div class="mt-8 flex justify-center gap-6 text-xs uppercase tracking-widest text-emerald-900/60">
-                    <span>Née le 20 mai 1920</span>
-                    <span class="w-px h-4 bg-emerald-900/20"></span>
-                    <span>Centenaire en 2020</span>
+                    <div>
+                        <p class="ed-monograph-meta-line">Mémoire vivante · Témoignage</p>
+                        <h1 class="ed-monograph-title">Bernadette Benne</h1>
+                        <p class="ed-monograph-standfirst">
+                            Récit d'un siècle à Saint-Hilaire-les-Bessonies
+                        </p>
+                        <div class="ed-bio-dates">
+                            <span>Née le 20 mai 1920</span>
+                            <span class="ed-bio-dot" aria-hidden="true">·</span>
+                            <span>Centenaire en 2020</span>
+                        </div>
+                        <p class="ed-bio-colophon">
+                            Recueil offert par la municipalité de Saint-Hilaire à tous les habitants de la commune.<br>
+                            Ne peut être vendu. Tous droits de reproduction réservés.
+                        </p>
+                    </div>
                 </div>
-                <p class="mt-6 text-xs text-emerald-950 font-medium italic max-w-lg mx-auto leading-relaxed">
-                    Recueil offert par la municipalité de Saint-Hilaire à tous les habitants de la commune.<br>
-                    Ne peut être vendu. Tous droits de reproduction réservés
-                </p>
             </div>
         </header>
 
-        <main class="max-w-5xl mx-auto px-6 py-20">
+        <main class="ed-bio-main max-w-4xl mx-auto px-6 py-16">
 
             <!-- Front Matter -->
             <div class="glass-card p-10 md:p-14 rounded-sm border-l-4 border-bronze-500 mb-20 reveal relative">
