@@ -45,21 +45,17 @@
 
 <body class="bg-gray-50 text-gray-800 font-sans p-8 md:p-16 min-h-screen">
 
-    <!-- Back Button (masqué à l'impression) -->
-    <div class="fixed top-6 left-6 no-print z-50">
+    <!-- Barre d'actions au-dessus du bulletin (aucun chevauchement sur mobile, masquée à l'impression) -->
+    <div class="max-w-3xl mx-auto mb-6 flex flex-wrap items-center justify-between gap-3 no-print">
         <a href="index.html#association"
             onclick="if (document.referrer && document.referrer.indexOf(location.host) !== -1 && history.length > 1) { event.preventDefault(); history.back(); }"
-            class="bg-white text-emerald-900 border border-emerald-900/30 px-5 py-3 rounded-lg shadow-lg hover:bg-emerald-900 hover:text-white transition-all font-bold flex items-center gap-2">
+            class="bg-white text-emerald-900 border border-emerald-900/30 px-5 py-2.5 rounded-lg shadow-sm hover:bg-emerald-900 hover:text-white transition-all font-bold inline-flex items-center gap-2 text-sm">
             <span aria-hidden="true">←</span>
             Retour au site
         </a>
-    </div>
-
-    <!-- Print Button -->
-    <div class="fixed top-6 right-6 no-print">
         <button onclick="window.print()"
-            class="bg-emerald-900 text-white px-6 py-3 rounded-lg shadow-lg hover:bg-emerald-800 transition-all font-bold flex items-center gap-2">
-            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24"
+            class="bg-emerald-900 text-white px-5 py-2.5 rounded-lg shadow-sm hover:bg-emerald-800 transition-all font-bold inline-flex items-center gap-2 text-sm">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24"
                 stroke="currentColor">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                     d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />

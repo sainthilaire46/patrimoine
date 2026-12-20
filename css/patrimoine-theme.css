@@ -3096,3 +3096,50 @@ blockquote i.fa-quote-left {
 .ed-bio-main .bg-emerald-900 h4 {
   color: #DBB87A !important;
 }
+
+/* ==========================================================
+   FINITIONS POST-AUDIT (Leaflet opaque, wrap filtres mobile,
+   contraste Botanique, scroll-margin-top ancres)
+========================================================== */
+#heritage-map .leaflet-popup-content-wrapper,
+#heritage-map .leaflet-popup-tip {
+  background: #FBF9F5 !important;
+  color: #1C211D !important;
+  opacity: 1 !important;
+  border: 1px solid rgba(28, 33, 29, 0.16) !important;
+  box-shadow: 0 12px 30px rgba(21, 36, 29, 0.18) !important;
+}
+
+#heritage-map .leaflet-popup {
+  z-index: 900 !important;
+}
+
+.sh-botanique-hero-scrim {
+  background: linear-gradient(
+    180deg,
+    rgba(21, 36, 29, 0.28) 0%,
+    rgba(21, 36, 29, 0.44) 52%,
+    rgba(21, 36, 29, 0.78) 100%
+  ) !important;
+}
+
+#contact,
+#contact-form,
+#association,
+#section-association {
+  scroll-margin-top: 96px;
+}
+
+@media (max-width: 768px) {
+  .ed-map-frame .flex.flex-wrap.gap-2 {
+    flex-wrap: wrap !important;
+  }
+  .ed-map-frame button {
+    min-height: 40px !important;
+  }
+  footer a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 36px;
+  }
+}
