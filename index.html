@@ -36,7 +36,7 @@
           "@type": "Organization",
           "name": "Saint-Hilaire & ses alentours — Mémoire & Patrimoine",
           "url": "https://sainthilaire46.fr/",
-          "logo": "https://sainthilaire46.fr/images/nouvlogo.jpg",
+          "logo": "https://sainthilaire46.fr/images/logo_sainthilaire46_2026.jpg",
           "image": "https://sainthilaire46.fr/images/sainthilairedrone.jpg",
           "address": {
             "@type": "PostalAddress",
@@ -56,15 +56,15 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Source+Sans+3:wght@400;500;600&display=swap"
         rel="stylesheet">
     <script>
         tailwind.config = {
             theme: {
                 extend: {
                     fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                        serif: ['Playfair Display', 'serif'],
+                        sans: ['"Source Sans 3"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+                        serif: ['"Cormorant Garamond"', 'Georgia', '"Times New Roman"', 'serif'],
                     },
                     colors: {
                         emerald: {
@@ -272,10 +272,12 @@
             }
         }
     </style>
+    <link rel="stylesheet" href="css/patrimoine-theme.css">
 </head>
 
 <body
     class="bg-alabaster-50 text-emerald-900 font-sans font-light antialiased selection:bg-bronze-500/20 selection:text-emerald-950 tracking-wide leading-relaxed">
+    <a href="#section-home" class="sh-skip-link">Aller au contenu principal</a>
     <div id="reading-progress-bar" class="no-print" style="width: 0%;"></div>
 
     <!-- NAVIGATION -->
@@ -284,10 +286,17 @@
             <div class="flex justify-between items-center h-full">
                 <!-- Logo -->
                 <a href="#home" onclick="showSection('home')" class="flex items-center group gap-4">
-                    <div class="h-[60px] w-auto">
-                        <img src="images/nouvlogo.jpg" alt="Saint Hilaire Mémoire & Patrimoine"
-                            class="h-full w-auto object-contain mix-blend-multiply">
-                    </div>
+                    <svg class="sh-brand-mark" viewBox="0 0 48 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <path d="M5 33C5 21.402 13.507 10 24 10C34.493 10 43 21.402 43 33" stroke="#C6A46E" stroke-width="1.15" stroke-linecap="round"/>
+  <circle cx="29.5" cy="17.5" r="2.6" stroke="#C6A46E" stroke-width="1"/>
+  <path d="M18.5 29.5V22.5L22.5 18.2L26.5 22.5V29.5" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/>
+  <path d="M22.5 18.2V15.5M21.2 16.7H23.8" stroke="currentColor" stroke-width="1.05" stroke-linecap="round"/>
+  <path d="M21.5 29.5V26.2C21.5 25.4 21.95 24.8 22.5 24.8C23.05 24.8 23.5 25.4 23.5 26.2V29.5" stroke="currentColor" stroke-width="1"/>
+  <path d="M12.5 29.5V25.2L15.2 23.5L18.5 25.2" stroke="currentColor" stroke-width="1.05" stroke-linejoin="round"/>
+  <path d="M26.5 25.8L31.5 23.8L34.5 26.4V29.5" stroke="currentColor" stroke-width="1.05" stroke-linejoin="round"/>
+  <path d="M3 33C10 29.2 18 28.8 25 31.2C31.5 29.2 38.5 29.6 45 33" stroke="currentColor" stroke-width="1.05" stroke-linecap="round" opacity="0.88"/>
+</svg>
+                    <span class="flex flex-col leading-none"><span class="font-serif text-[1.42rem] font-medium tracking-tight" style="color:var(--sh-ink)">Saint-Hilaire</span><span class="text-[0.62rem] uppercase tracking-[0.18em] mt-1" style="color:var(--sh-brass)">Mémoire &amp; Patrimoine</span></span>
                 </a>
 
                 <!-- Desktop Menu -->
@@ -298,7 +307,7 @@
                             class="nav-link hover:text-bronze-600 transition-colors duration-300 relative py-2 after:content-[''] after:absolute after:bottom-0 after:left-1/2 after:-translate-x-1/2 after:w-0 after:h-[1px] after:bg-bronze-500 after:transition-all after:duration-300 hover:after:w-full">ACCUEIL</a>
                     </li>
                     <li class="relative group">
-                        <a href="javascript:void(0)" id="nav-bati-moulins-general"
+                        <a href="#bati-moulins-general" id="nav-bati-moulins-general"
                             onclick="showSection('bati-moulins-general')"
                             class="nav-link hover:text-bronze-600 transition-colors duration-300 relative py-2 after:content-[''] after:absolute after:bottom-0 after:left-1/2 after:-translate-x-1/2 after:w-0 after:h-[1px] after:bg-bronze-500 after:transition-all after:duration-300 hover:after:w-full cursor-default">BÂTI</a>
                         <!-- Submenu -->
@@ -310,7 +319,7 @@
                             </li>
                             <li><a href="#bati-fours-general" onclick="showSection('bati-fours-general')"
                                     class="block px-6 py-3 text-xs tracking-widest uppercase hover:bg-bronze-50 hover:text-bronze-600 transition-colors">Les
-                                    Fours à Pains</a></li>
+                                    Fours à Pain</a></li>
                             <li><a href="#bati-chateaux-general" onclick="showSection('bati-chateaux-general')"
                                     class="block px-6 py-3 text-xs tracking-widest uppercase hover:bg-bronze-50 hover:text-bronze-600 transition-colors">Les
                                     Châteaux des Alentours</a></li>
@@ -448,233 +457,150 @@
 
         <!-- SECTION: HOME -->
         <div id="section-home" class="page-section min-h-screen">
-            <!-- Hero -->
-            <header class="relative h-[90vh] flex items-center justify-center overflow-hidden bg-emerald-950">
-                <div class="absolute inset-0 select-none">
-                    <img src="images/sainthilairedrone.jpg" alt="Saint-Hilaire Paysage"
-                        class="w-full h-full object-cover brightness-110 contrast-110 saturate-110 opacity-90"
-                        onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&q=80&w=2000'">
-                    <div class="absolute inset-0 bg-gradient-to-b from-black/10 via-transparent to-black/40"></div>
-                    <div
-                        class="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-20 brightness-100 contrast-150 mix-blend-overlay">
-                    </div>
+            <!-- Hero éditorial — Revue du Patrimoine -->
+            <header class="ed-hero" aria-label="Présentation de Saint-Hilaire">
+                <div class="ed-hero-media">
+                    <img src="images/sainthilaire_hero_clair.jpg" alt="Vue aérienne de Saint-Hilaire niché dans les collines boisées du Ségala lotois">
                 </div>
-
-                <div
-                    class="relative z-10 text-center px-4 max-w-6xl mx-auto animate-fade-in-up flex flex-col items-center -mt-32">
-                    <div class="mb-8 w-[1px] h-24 bg-gradient-to-b from-transparent to-white/60"></div>
-                    <h1
-                        class="font-serif text-5xl sm:text-6xl md:text-7xl lg:text-8xl text-emerald-950 font-medium leading-tight tracking-tight italic drop-shadow-sm">
-                        Saint-Hilaire <br class="sm:hidden"><span class="whitespace-nowrap">&amp; ses alentours</span>
-                    </h1>
-
-                    <div class="mt-8 flex items-center justify-center gap-6">
-                        <div class="h-[1px] w-12 bg-bronze-300"></div>
-                        <span
-                            class="text-sm md:text-base uppercase tracking-[0.3em] text-emerald-950 font-normal drop-shadow-sm">Mémoire
-                            &amp; Patrimoine</span>
-                        <div class="h-[1px] w-12 bg-bronze-300"></div>
+                <div class="ed-hero-scrim" aria-hidden="true"></div>
+                <div class="ed-container ed-hero-content">
+                    <div>
+                        <p class="ed-eyebrow">Haut-Ségala · Lot (46)</p>
+                        <h1>
+                            Saint-Hilaire
+                            <em>entre terres et pierres</em>
+                        </h1>
+                        <p class="ed-hero-lead">
+                            Un voyage immobile au cœur du Ségala lotois : inventaire vivant de nos moulins à eau, des paysages sauvages et de la mémoire des familles.
+                        </p>
+                        <a href="#discover-start" class="ed-cta">
+                            Explorer le patrimoine <span aria-hidden="true">↓</span>
+                        </a>
                     </div>
-
-                    <p
-                        class="mt-96 text-2xl md:text-3xl text-white/95 max-w-4xl mx-auto font-light leading-relaxed tracking-wide font-serif italic drop-shadow-sm">
-                        Un voyage immobile au cœur du Ségala Lotois.
-                    </p>
-
-
-
+                    <div class="ed-hero-meta">
+                        Mémoire &amp; Archives<br>
+                        Moulins · Botanique<br>
+                        Généalogie rurale
+                    </div>
                 </div>
             </header>
 
-            <!-- Introduction Grid -->
-            <main class="max-w-[90rem] mx-auto px-6 py-32" id="discover-start">
-                <div class="flex flex-col md:flex-row items-end justify-between mb-20 reveal">
-                    <div>
-
-                        <h2 class="font-serif text-5xl md:text-6xl text-emerald-950 leading-none italic">Notre Héritage
-                        </h2>
+            <!-- Chiffres clés (crédibilité institutionnelle, sans répétition) -->
+            <section class="ed-stats-bar" aria-label="Le patrimoine en chiffres">
+                <div class="ed-container">
+                    <div class="ed-stats-grid">
+                        <div class="ed-stat">
+                            <div class="ed-stat-num">3</div>
+                            <div class="ed-stat-label">Moulins recensés</div>
+                        </div>
+                        <div class="ed-stat">
+                            <div class="ed-stat-num">55</div>
+                            <div class="ed-stat-label">Photographies d'antan</div>
+                        </div>
+                        <div class="ed-stat">
+                            <div class="ed-stat-num">8</div>
+                            <div class="ed-stat-label">Fiches vernaculaires</div>
+                        </div>
+                        <div class="ed-stat">
+                            <div class="ed-stat-num">1745</div>
+                            <div class="ed-stat-label">Plus ancien linteau daté</div>
+                        </div>
                     </div>
-                    <div class="hidden md:block w-[1px] h-32 bg-emerald-900/10 mr-12"></div>
-                    <p class="md:w-1/3 text-emerald-900/60 font-light mt-8 md:mt-0 text-justify">
-                        Découvrez les trois piliers qui fondent l'âme de Saint-Hilaire et ses villages alentours. Une
-                        exploration entre nature
-                        sauvage, pierres séculaires et mémoire vivante.
-                    </p>
                 </div>
+            </section>
 
-                <div class="grid md:grid-cols-3 gap-6">
-                    <!-- Card 1 -->
-                    <div class="group relative aspect-[3/4] overflow-hidden cursor-pointer reveal"
-                        onclick="showSection('bati-moulins-general')">
-                        <div class="absolute inset-0 bg-emerald-950 transition-all duration-700">
-                            <img src="images/home_card_bati_v3.png"
-                                class="w-full h-full object-cover opacity-80 group-hover:opacity-40 hover-zoom-img transition-all duration-1000 opacity-90 group-hover:opacity-100"
-                                alt="Patrimoine Bâti">
+            <!-- Introduction Grid — 3 Piliers 4:5 (Revue du Patrimoine) -->
+            <main class="ed-section" id="discover-start" style="padding-bottom: 0;">
+                <div class="ed-container">
+                    <div class="ed-section-head">
+                        <div>
+                            <p class="ed-kicker">Explorer</p>
+                            <h2 class="ed-section-title">Notre Héritage</h2>
                         </div>
-                        <div class="absolute inset-0 border-[0.5px] border-white/20 m-4 z-20 pointer-events-none"></div>
-
-                        <div class="absolute bottom-0 left-0 p-10 w-full z-20">
-                            <span
-                                class="text-xs text-white/60 tracking-[0.2em] uppercase block mb-2 opacity-0 -translate-y-4 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-500 delay-100">01</span>
-                            <h3
-                                class="font-serif text-3xl text-white italic mb-2 group-hover:ml-4 transition-all duration-500">
-                                Patrimoine Bâti</h3>
-                            <p
-                                class="text-white/60 text-sm font-light mt-4 opacity-0 h-0 overflow-hidden group-hover:opacity-100 group-hover:h-20 transition-all duration-500 delay-200 leading-relaxed border-l border-bronze-500 pl-4">
-                                Moulins et pierres sèches, témoins de notre histoire.
-                            </p>
-                        </div>
+                        <p class="ed-section-desc">
+                            Découvrez les trois piliers qui fondent l'âme de Saint-Hilaire et ses villages alentours : nature sauvage, pierres séculaires et mémoire vivante.
+                        </p>
                     </div>
 
-                    <!-- Card 2 -->
-                    <div class="group relative aspect-[3/4] overflow-hidden cursor-pointer reveal delay-100"
-                        onclick="showSection('botanique')">
-                        <div class="absolute inset-0 bg-emerald-950 transition-all duration-700">
-                            <img src="images/home_card_naturel.png"
-                                class="w-full h-full object-cover opacity-80 group-hover:opacity-40 hover-zoom-img transition-all duration-1000 opacity-90 group-hover:opacity-100"
-                                alt="Patrimoine Naturel">
+                    <div class="ed-pillars-grid">
+                        <div class="ed-pillar-card" onclick="showSection('bati-moulins-general')">
+                            <img src="images/patrimoine_bati_ed.jpg" alt="Patrimoine Bâti — Moulins et pierres sèches">
+                            <span class="ed-pillar-index">01</span>
+                            <div class="ed-pillar-body">
+                                <span class="ed-pillar-label">Architecture</span>
+                                <h3>Patrimoine Bâti</h3>
+                                <p>Moulins à eau, fours à pain, croix et petit patrimoine vernaculaire du Haut-Ségala.</p>
+                                <span class="ed-pillar-more">Découvrir <span aria-hidden="true">→</span></span>
+                            </div>
                         </div>
-                        <div class="absolute inset-0 border-[0.5px] border-white/20 m-4 z-20 pointer-events-none"></div>
 
-                        <div class="absolute bottom-0 left-0 p-10 w-full z-20">
-                            <span
-                                class="text-xs text-white/60 tracking-[0.2em] uppercase block mb-2 opacity-0 -translate-y-4 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-500 delay-100">02</span>
-                            <h3
-                                class="font-serif text-3xl text-white italic mb-2 group-hover:ml-4 transition-all duration-500">
-                                Patrimoine Naturel</h3>
-                            <p
-                                class="text-white/60 text-sm font-light mt-4 opacity-0 h-0 overflow-hidden group-hover:opacity-100 group-hover:h-20 transition-all duration-500 delay-200 leading-relaxed border-l border-bronze-500 pl-4">
-                                Une flore sauvage d'une richesse exceptionnelle.
-                            </p>
+                        <div class="ed-pillar-card" onclick="showSection('botanique')">
+                            <img src="images/home_card_naturel.png" alt="Patrimoine Naturel — Flore sauvage du Ségala">
+                            <span class="ed-pillar-index">02</span>
+                            <div class="ed-pillar-body">
+                                <span class="ed-pillar-label">Botanique &amp; paysages</span>
+                                <h3>Patrimoine Naturel</h3>
+                                <p>Une flore sauvage d'une richesse exceptionnelle observée au fil des saisons.</p>
+                                <span class="ed-pillar-more">Découvrir <span aria-hidden="true">→</span></span>
+                            </div>
                         </div>
-                    </div>
 
-                    <!-- Card 3 -->
-                    <div class="group relative aspect-[3/4] overflow-hidden cursor-pointer reveal delay-200"
-                        onclick="showSection('humain')">
-                        <div class="absolute inset-0 bg-emerald-950 transition-all duration-700">
-                            <img src="images/home_card_humain_v3.png"
-                                class="w-full h-full object-cover opacity-80 group-hover:opacity-40 hover-zoom-img transition-all duration-1000 opacity-90 group-hover:opacity-100"
-                                alt="Patrimoine Humain">
-                        </div>
-                        <div class="absolute inset-0 border-[0.5px] border-white/20 m-4 z-20 pointer-events-none"></div>
-
-                        <div class="absolute bottom-0 left-0 p-10 w-full z-20">
-                            <span
-                                class="text-xs text-white/60 tracking-[0.2em] uppercase block mb-2 opacity-0 -translate-y-4 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-500 delay-100">03</span>
-                            <h3
-                                class="font-serif text-3xl text-white italic mb-2 group-hover:ml-4 transition-all duration-500">
-                                Patrimoine Humain</h3>
-                            <p
-                                class="text-white/60 text-sm font-light mt-4 opacity-0 h-0 overflow-hidden group-hover:opacity-100 group-hover:h-20 transition-all duration-500 delay-200 leading-relaxed border-l border-bronze-500 pl-4">
-                                Les récits et visages de ceux qui ont fait le village.
-                            </p>
+                        <div class="ed-pillar-card" onclick="showSection('humain')">
+                            <img src="images/patrimoine_humain_ed.jpg" alt="Patrimoine Humain — Récits et visages">
+                            <span class="ed-pillar-index">03</span>
+                            <div class="ed-pillar-body">
+                                <span class="ed-pillar-label">Archives &amp; lignées</span>
+                                <h3>Patrimoine Humain</h3>
+                                <p>Les récits, photographies d'antan et visages de ceux qui ont fait le village.</p>
+                                <span class="ed-pillar-more">Découvrir <span aria-hidden="true">→</span></span>
+                            </div>
                         </div>
                     </div>
                 </div>
 
-                <!-- Featured Text -->
-                <div class="mt-40 mb-20 max-w-4xl mx-auto reveal">
-                    <div class="text-center relative">
-                        <i class="fas fa-quote-left text-6xl text-bronze-500/20 absolute -top-12 left-0 -z-10"></i>
-                        <h2 class="text-4xl md:text-5xl font-serif text-emerald-950 mb-12 italic leading-tight">
-                            "Un joyau rural niché au nord du Lot,<br>entre <span
-                                class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-800 to-bronze-600">terres
-                                et pierres</span>."
-                        </h2>
-
-                        <div class="grid grid-cols-1 md:grid-cols-2 gap-12 text-left">
-                            <p class="text-base text-emerald-900/70 leading-loose">
-                                <strong class="text-emerald-900 font-medium">Saint-Hilaire</strong> est une commune
-                                rare du Ségala Lotois. Terre de contrastes au climat montagnard, elle est drainée par
-                                les eaux vives du Veyre.
-                            </p>
-                            <p class="text-base text-emerald-900/70 leading-loose">
-                                Ici, le temps semble ralentir. Chaque pierre, chaque fleur, chaque sentier raconte une
-                                histoire que nous avons à cœur de préserver.
-                            </p>
+                <!-- Bloc éditorial asymétrique 50/50 (style agence) -->
+                <section class="ed-split" style="margin-top: clamp(4.5rem, 8vw, 7rem);">
+                    <div class="ed-container ed-split-grid">
+                        <div class="ed-split-media">
+                            <img src="images/demarche_editorial.jpg" alt="Petit pont de pierre moussu et ruisseau dans le Haut-Ségala lotois">
                         </div>
-
-                        <div class="flex justify-center items-center gap-16 pt-16 mt-12 border-t border-emerald-900/5">
-                            <div class="text-center group">
-                                <div
-                                    class="text-4xl font-serif text-bronze-500 group-hover:text-emerald-900 transition-colors duration-500">
-                                    Ségala</div>
-                                <div class="text-[0.6rem] uppercase tracking-[0.2em] text-emerald-900/40 mt-2">Terroir
-                                </div>
-                            </div>
-                            <div class="w-[1px] h-12 bg-emerald-900/10"></div>
-                            <div class="text-center group">
-                                <div
-                                    class="text-4xl font-serif text-bronze-500 group-hover:text-emerald-900 transition-colors duration-500">
-                                    Lot</div>
-                                <div class="text-[0.6rem] uppercase tracking-[0.2em] text-emerald-900/40 mt-2">
-                                    Département</div>
-                            </div>
+                        <div>
+                            <p class="ed-kicker">Notre démarche</p>
+                            <h2 class="ed-split-title">Préserver l'âme du <em>Haut-Ségala</em></h2>
+                            <p class="ed-split-text">
+                                Au nord du Lot, entre eaux vives du Veyre et collines boisées, le patrimoine ne se limite pas aux monuments : c'est la mémoire d'un moulin, l'éclat d'une fleur sauvage, le récit d'un ancien ou le tracé d'un ancien chemin.
+                            </p>
+                            <p class="ed-split-text">
+                                L'association <strong>Mémoire &amp; Patrimoine</strong> collecte, documente et partage ces fragments d'histoire pour que Saint-Hilaire reste vivant.
+                            </p>
+                            <button type="button" class="ed-inline-cta" onclick="showSection('association')">
+                                Découvrir l'association <span aria-hidden="true">→</span>
+                            </button>
                         </div>
                     </div>
+                </section>
 
-                    <!-- Notre Démarche -->
-                    <!-- Bottom Content Grid -->
-                    <div class="mt-32 max-w-6xl mx-auto px-6 grid md:grid-cols-2 gap-16 items-start reveal">
-
-                        <!-- Notre Démarche -->
-                        <div class="text-center md:text-left">
-                            <div class="w-20 h-[1px] bg-bronze-500 mb-10 mx-auto md:mx-0"></div>
-                            <h2 class="font-serif text-3xl md:text-4xl text-emerald-950 italic mb-8">Démarche de notre
-                                association</h2>
-                            <div
-                                class="relative bg-alabaster-100 p-8 md:p-10 rounded shadow-sm border border-emerald-900/5">
-                                <i class="fas fa-quote-right text-4xl text-bronze-500/10 absolute bottom-6 right-6"></i>
-                                <p class="text-lg text-emerald-900/80 font-light leading-relaxed italic text-justify">
-                                    Le patrimoine n'est pas qu'une affaire d'architecture. C'est l'histoire d'un moulin
-                                    en ruine, le vol d'un rapace, l'éclat d'une orchidée, les anecdotes vécues de nos
-                                    anciens, l'écho d'un métier disparu, ou le souvenir d'un chemin de traverse. Nous
-                                    collectons ces fragments de vie et de nature pour que l'âme de notre village reste
-                                    vivante.
-                                </p>
-                            </div>
+                <!-- Le Saviez-vous ? — bandeau sobre & interactif -->
+                <section class="ed-fact-band" aria-label="Le Saviez-vous">
+                    <div class="ed-container ed-fact-inner">
+                        <div class="ed-fact-head">
+                            <p class="ed-kicker" style="margin:0;">Anecdote locale</p>
+                            <h2>Le Saviez-vous&nbsp;?</h2>
                         </div>
-
-                        <!-- Le Saviez-vous ? -->
-                        <div class="text-center md:text-left pt-10 md:pt-0">
-                            <div class="w-20 h-[1px] bg-emerald-900/20 mb-10 mx-auto md:mx-0"></div>
-                            <div class="flex items-center gap-4 mb-8 justify-center md:justify-start">
-                                <h2 class="font-serif text-3xl md:text-4xl text-emerald-950 italic">Le Saviez-vous ?
-                                </h2>
-                                <button onclick="rotateFact()"
-                                    class="w-8 h-8 rounded-full border border-emerald-900/20 flex items-center justify-center text-emerald-900/40 hover:text-emerald-900 hover:border-emerald-900 transition-all rotate-0 hover:rotate-180 duration-500">
-                                    <i class="fas fa-sync-alt text-xs"></i>
-                                </button>
-                            </div>
-
-                            <div
-                                class="relative bg-white p-8 md:p-10 rounded-sm shadow-[0_3px_10px_rgb(0,0,0,0.05)] border-l-4 border-bronze-500 rotate-1 hover:rotate-0 transition-transform duration-300">
-                                <div id="fact-content" class="min-h-[140px] flex items-center">
-                                    <p class="text-lg text-emerald-900/70 font-light leading-relaxed">
-                                        Le nom "Prat" signifie tout simplement "Pré" en occitan. Le moulin tire son nom
-                                        des prairies humides qui l'entourent, qui servaient autrefois de pâturages pour
-                                        les bêtes pendant que les paysans attendaient que leur grain soit
-                                        moulu.<br><br>Si vous allez vous y promener, cherchez le petit sentier qui part
-                                        du lieu-dit "Le Fau" : c'est le chemin historique que les habitants de
-                                        Saint-Hilaire empruntaient avec leurs ânes chargés de sacs de céréales !
-                                    </p>
-                                </div>
-                                <span
-                                    class="absolute -top-3 -right-3 w-8 h-8 bg-bronze-500 rounded-full flex items-center justify-center text-white text-sm shadow-md">?</span>
-                            </div>
+                        <div class="ed-fact-body" id="fact-content">
+                            <p>
+                                Le nom «&nbsp;Prat&nbsp;» signifie simplement «&nbsp;Pré&nbsp;» en occitan. Le moulin tire son nom des prairies humides qui l'entourent, où patientaient les bêtes pendant que le grain était moulu.
+                            </p>
                         </div>
+                        <button type="button" class="ed-fact-btn" onclick="rotateFact()" aria-label="Afficher une autre anecdote" title="Autre anecdote">
+                            <i class="fas fa-sync-alt text-xs" aria-hidden="true"></i>
+                        </button>
                     </div>
+                </section>
 
                     <!-- Carte Interactive du Patrimoine -->
-                    <div class="mt-28 max-w-6xl mx-auto px-6">
-                        <div class="heritage-divider" aria-hidden="true">
-                            <span class="heritage-divider-line"></span>
-                            <span class="heritage-divider-diamond"></span>
-                            <span class="heritage-divider-line"></span>
-                        </div>
-
-                        <div class="bg-white rounded-3xl border border-stone-200 shadow-lg p-6 md:p-10">
+                    <div class="mt-20 mb-24 max-w-6xl mx-auto px-6">
+                        <div class="ed-map-frame p-6 md:p-10">
                             <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-6">
                                 <div>
                                     <span class="text-bronze-600 uppercase tracking-[0.2em] text-xs font-semibold block mb-2">Exploration géographique</span>
@@ -708,25 +634,57 @@
                         </div>
                     </div>
             </main>
+
+            <!-- Bandeau d'appel à contribution (avant footer) -->
+            <section class="ed-cta-band" aria-label="Contribuer à la mémoire de Saint-Hilaire">
+                <div class="ed-container ed-cta-band-inner">
+                    <div>
+                        <p class="ed-kicker" style="color:var(--sh-brass-light); margin:0;">Mémoire collective</p>
+                        <h2>Vous conservez une photo ancienne ou <em>une histoire de famille</em>&nbsp;?</h2>
+                    </div>
+                    <div class="ed-cta-actions">
+                        <button type="button" class="ed-btn-brass" onclick="showSection('association', 'contact-form')">
+                            Contribuer <span aria-hidden="true">→</span>
+                        </button>
+                        <a href="bulletin_adhesion.html" class="ed-btn-ghost">Bulletin d'adhésion</a>
+                    </div>
+                </div>
+            </section>
         </div>
 
 
         <!-- SECTION: PATRIMOINE BÂTI -->
         <!-- SECTION: BATI - MOULINS GENERAL -->
         <div id="section-bati-moulins-general" class="page-section min-h-screen hidden">
-            <div class="h-24 w-full"></div>
-            <main class="max-w-6xl mx-auto px-4 py-12">
-                <div class="space-y-20">
-                    <div class="text-center max-w-4xl mx-auto mb-16 reveal">
-                        <h2 class="text-5xl font-serif text-emerald-950 italic leading-tight mb-8">Les Moulins du Veyre
-                        </h2>
-                        <div class="w-24 h-[1px] bg-bronze-500 mx-auto mb-8"></div>
-                        <p class="text-emerald-900/70 leading-loose text-lg font-light">
-                            Jadis essentiels à la vie agricole, les moulins jalonnent le cours du Veyre. Ces bâtisses en
-                            pierre
-                            racontent l'époque où chaque grain était moulu localement.
-                        </p>
+            <header class="ed-gen-hero">
+                <div class="ed-container">
+                    <div class="ed-gen-split">
+                        <div class="ed-gen-media">
+                            <img src="images/moulins_veyre_hero_editorial.jpg"
+                                alt="Moulin traditionnel du Haut-Ségala à rouet intérieur avec voûte de sortie d'eau et bief en pierre moussue">
+                        </div>
+                        <div class="ed-gen-copy">
+                            <p class="ed-kicker">Patrimoine Bâti · Architecture hydraulique</p>
+                            <h2 class="ed-gen-title">Les Moulins <em>du Veyre</em></h2>
+                            <p class="ed-gen-lead">
+                                Jadis essentiels à la vie agricole, les moulins jalonnent le cours du Veyre. Ces bâtisses en pierre racontent l'époque où chaque grain était moulu localement.
+                            </p>
+                            <div class="ed-gen-actions no-print">
+                                <a href="moulin_prat.html" class="ed-btn-forest">Moulin du Prat</a>
+                                <a href="moulin_ressegue.html" class="ed-inline-cta">Moulin de la Ressègue <span aria-hidden="true">→</span></a>
+                            </div>
+                        </div>
                     </div>
+                    <nav class="ed-gen-toc no-print" aria-label="Autres chapitres du patrimoine bâti">
+                        <button type="button" onclick="showSection('bati-moulins-general')">01 · Moulins du Veyre</button>
+                        <button type="button" onclick="showSection('bati-fours-general')">02 · Fours à Pain</button>
+                        <button type="button" onclick="showSection('bati-chateaux-general')">03 · Châteaux</button>
+                        <button type="button" onclick="showSection('bati-vernaculaire')">04 · Petit Patrimoine Vernaculaire</button>
+                    </nav>
+                </div>
+            </header>
+            <main class="max-w-6xl mx-auto px-6 py-16">
+                <div class="space-y-16">
 
                     <!-- Grid of Mills -->
                     <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8 reveal">
@@ -777,19 +735,19 @@
                                 Moulin du Prat</h3>
                             <p class="text-sm text-emerald-900/60 mt-2">Le témoin vivant de notre histoire.</p>
                         </a>
-                        <!-- Card: Moulin de la Réssegue -->
+                        <!-- Card: Moulin de la Ressègue -->
                         <a href="moulin_ressegue.html" class="group cursor-pointer block">
                             <div class="aspect-[4/3] overflow-hidden rounded-sm shadow-lg mb-4 relative bg-gray-50">
                                 <img src="images/ressegue1.jpg"
                                     class="w-full h-full object-cover opacity-90 group-hover:opacity-100 transition-opacity duration-500 hover-zoom-img transition-all duration-700"
-                                    alt="Moulin de la Réssegue">
+                                    alt="Moulin de la Ressègue">
                                 <div
                                     class="absolute inset-0 bg-emerald-950/20 group-hover:bg-transparent transition-all duration-500">
                                 </div>
                             </div>
                             <h3
                                 class="text-2xl font-serif text-emerald-950 italic group-hover:text-bronze-600 transition-colors">
-                                Moulin de la Réssegue</h3>
+                                Moulin de la Ressègue</h3>
                             <p class="text-sm text-emerald-900/60 mt-2">Patrimoine en sommeil.</p>
                         </a>
                         <!-- Card: Moulin de la Payssière -->
@@ -1231,7 +1189,7 @@
                                 <!-- Place your images here. Example: -->
                                 <!-- 
                                 <div class="aspect-video bg-emerald-900/5 rounded-sm overflow-hidden group">
-                                    <img src="images/your-image.jpg" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" alt="Description">
+                                    <img src="images/prat1.jpg" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" alt="Description">
                                 </div> 
                                 -->
                                 <!-- Placeholder 1 -->
@@ -1972,18 +1930,17 @@
         <div id="section-botanique" class="page-section hidden bg-transparent">
             <header class="h-[70vh] relative flex items-center justify-center bg-emerald-950 overflow-hidden">
                 <div class="absolute inset-0">
-                    <img src="images/segala_chataigneraie_header.png"
-                        class="w-full h-full object-cover opacity-60 animate-slow-zoom hover-zoom-img"
-                        alt="Paysage Châtaigneraie Ségala"
-                        onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&q=80&w=2000'">
-                    <div class="absolute inset-0 bg-gradient-to-b from-transparent to-alabaster-50"></div>
+                    <img src="images/botanique_hero.jpg"
+                        class="w-full h-full object-cover opacity-100"
+                        alt="Flore sauvage et sous-bois du Haut-Ségala">
+                    <div class="absolute inset-0 sh-botanique-hero-scrim"></div>
                 </div>
                 <div class="relative z-10 text-center max-w-4xl px-4 mt-20">
                     <span
-                        class="text-emerald-800 font-bold tracking-[0.3em] text-lg uppercase mb-6 block border-b border-emerald-800/20 pb-4 inline-block">Biodiversité</span>
-                    <h2 class="font-serif text-6xl md:text-8xl text-emerald-950 mb-8 italic font-medium leading-none">
+                        class="text-bronze-400 font-bold tracking-[0.3em] text-lg uppercase mb-6 block border-b border-bronze-400/30 pb-4 inline-block">Biodiversité</span>
+                    <h2 class="font-serif text-6xl md:text-8xl mb-8 italic font-medium leading-none" style="color:var(--sh-parchment)">
                         Fleurs Sauvages</h2>
-                    <p class="text-xl text-emerald-800 font-light max-w-2xl mx-auto">Partez à la découverte des
+                    <p class="text-xl font-light max-w-2xl mx-auto" style="color:rgba(246,243,236,0.92)">Partez à la découverte des
                         joyaux
                         floraux qui égayent nos campagnes au fil des saisons. Des orchidées délicates aux
                         plantes
@@ -2238,7 +2195,7 @@
                             class="bg-white rounded-xl shadow-xl shadow-emerald-900/5 border border-white/60 hover:shadow-2xl hover:shadow-emerald-900/10 transition-all duration-500 overflow-hidden group reveal flex flex-col md:flex-row-reverse min-h-[400px]">
                             <div class="w-full md:w-1/2 relative cursor-zoom-in h-64 md:h-auto overflow-hidden"
                                 onclick="openLightbox(this.querySelector('img').src, 'Asphodèle')">
-                                <img src="images/Asphodèle.jpg"
+                                <img src="images/fleur_asphodele.jpg"
                                     class="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
                                     alt="Asphodèle"
                                     onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1623842848900-54a86782ff19?auto=format&fit=crop&q=80&w=800'">
@@ -2794,8 +2751,8 @@
         <div id="section-humain" class="page-section hidden bg-stone-100">
             <div class="grid lg:grid-cols-2 min-h-screen">
                 <div class="bg-stone-200 lg:h-auto h-96 relative overflow-hidden">
-                    <img src="images/section_humain_histoires.png" class="absolute inset-0 w-full h-full object-cover "
-                        alt="Mains travaillant">
+                    <img src="images/humain_editorial.jpg" class="absolute inset-0 w-full h-full object-cover"
+                        alt="Intérieur ancien en pierre du Haut-Ségala : table en chêne, pain de seigle, poteries et linge en lin">
                     <div class="absolute inset-0 bg-stone-900/10"></div>
                 </div>
                 <div class="p-12 lg:p-24 flex flex-col justify-center bg-[#fdfbf7]">
@@ -2870,21 +2827,30 @@
         </div>
 
         <!-- SECTION MEMOIRE (Renamed from humain-photos) -->
-        <div id="section-memoire" class="page-section hidden bg-[#fdfbf7]">
-            <header class="h-[60vh] relative flex items-center justify-center bg-stone-900 overflow-hidden">
-                <img src="images/photos_autrefois_hero.jpg"
-                    class="absolute inset-0 w-full h-full object-cover opacity-60 animate-slow-zoom"
-                    alt="Village d'autrefois">
-                <div class="absolute inset-0 bg-gradient-to-b from-stone-900/50 to-[#fdfbf7]"></div>
-
-                <div class="relative z-10 text-center px-4 mt-10">
-                    <!-- Back link removed -->
-                    <h2
-                        class="font-serif text-6xl md:text-8xl text-stone-100 mb-6 italic font-medium leading-none drop-shadow-lg">
-                        Souvenirs d'Antan</h2>
-                    <p class="text-xl text-amber-100/90 font-light max-w-2xl mx-auto font-serif italic">
-                        "Une photographie, c'est un fragment de temps qui ne reviendra pas."
-                    </p>
+        <div id="section-memoire" class="page-section hidden">
+            <header class="ed-gen-hero">
+                <div class="ed-container">
+                    <div class="ed-gen-split">
+                        <div class="ed-gen-media">
+                            <img src="images/memoire_hero_editorial.jpg"
+                                alt="Tirages photographiques anciens, gants d'archivage en coton, loupe en laiton et boîte en lin sur table en noyer">
+                        </div>
+                        <div class="ed-gen-copy">
+                            <p class="ed-kicker">Archives photographiques · 55 tirages</p>
+                            <h2 class="ed-gen-title">Souvenirs <em>d'Antan</em></h2>
+                            <p class="ed-gen-lead">
+                                «&nbsp;Une photographie, c'est un fragment de temps qui ne reviendra pas.&nbsp;»
+                            </p>
+                            <div class="ed-gen-actions no-print">
+                                <button type="button" class="ed-btn-forest" onclick="showSection('association', 'contact-form')">
+                                    Confier une photo ancienne
+                                </button>
+                            </div>
+                            <p class="ed-memoire-hint">
+                                Cliquez sur chaque planche pour l'observer en grand format.
+                            </p>
+                        </div>
+                    </div>
                 </div>
             </header>
 
@@ -3510,71 +3476,46 @@
         </div>
 
         <!-- SECTION: DÉBUTER EN GÉNÉALOGIE (INITIATION) -->
-        <div id="section-genealogie-initiation" class="page-section hidden bg-[#fdfbf7] min-h-screen">
-            <!-- Hero -->
-            <header class="min-h-[58vh] py-16 relative flex items-center justify-center bg-stone-900 overflow-hidden">
-                <img src="images/acte-bapteme-1765.jpg"
-                    class="absolute inset-0 w-full h-full object-cover opacity-40 animate-slow-zoom"
-                    alt="Registre paroissial ancien et archives généalogiques">
-                <div class="absolute inset-0 bg-gradient-to-b from-stone-900/75 via-emerald-950/55 to-[#fdfbf7]"></div>
-
-                <div class="relative z-10 text-center px-4 max-w-4xl mx-auto mt-6">
-                    <div class="mb-5 flex flex-wrap items-center justify-center gap-2.5 no-print">
-                        <button type="button" onclick="showSection('genealogie-exemples')"
-                            class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/15 hover:bg-white/25 backdrop-blur-md border border-white/25 text-stone-100 text-xs font-semibold tracking-wider uppercase transition-all">
-                            <i class="fas fa-shield-alt"></i>
-                            <span>Maison de Cardaillac</span>
-                        </button>
-                        <button type="button" onclick="showSection('genealogie-rois')"
-                            class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-bronze-500/25 hover:bg-bronze-500/40 backdrop-blur-md border border-bronze-400/50 text-amber-100 text-xs font-semibold tracking-wider uppercase transition-all">
-                            <i class="fas fa-crown"></i>
-                            <span>Rois de France</span>
-                        </button>
-                        <button type="button" onclick="window.print()"
-                            class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/90 hover:bg-white text-emerald-950 text-xs font-bold tracking-wider uppercase shadow-sm transition-all">
-                            <i class="fas fa-print"></i>
-                            <span>Imprimer / PDF</span>
-                        </button>
+        <div id="section-genealogie-initiation" class="page-section hidden  min-h-screen">
+            <!-- Hero éditorial Généalogie (Revue du Patrimoine) -->
+            <header class="ed-gen-hero">
+                <div class="ed-container">
+                    <div class="ed-gen-split">
+                        <div class="ed-gen-media">
+                            <img src="images/genealogie_hero_editorial.jpg"
+                                alt="Registre paroissial ancien, portraits sépia, loupe en laiton et plume sur une table en chêne">
+                        </div>
+                        <div class="ed-gen-copy">
+                            <p class="ed-kicker">Archives &amp; Lignées · Guide pratique</p>
+                            <h2 class="ed-gen-title">Débuter en <em>Généalogie</em></h2>
+                            <p class="ed-gen-lead">
+                                Comprendre la méthode, retrouver ses premiers ancêtres dans les archives gratuites et choisir les bons outils pour bâtir son arbre familial.
+                            </p>
+                            <div class="ed-gen-actions no-print">
+                                <button type="button" class="ed-btn-forest" onclick="document.getElementById('init-bd').scrollIntoView({behavior: 'smooth', block: 'start'})">
+                                    Lire la BD illustrée (5 planches)
+                                </button>
+                                <button type="button" class="ed-inline-cta" onclick="window.print()">
+                                    Imprimer / PDF <span aria-hidden="true">↗</span>
+                                </button>
+                            </div>
+                            <div class="ed-gen-related no-print">
+                                <span>Dossiers liés :</span>
+                                <button type="button" onclick="showSection('genealogie-exemples')">Maison de Cardaillac</button>
+                                <button type="button" onclick="showSection('genealogie-rois')">Rois de France</button>
+                            </div>
+                        </div>
                     </div>
-                    <span class="inline-block text-bronze-400 uppercase tracking-[0.2em] text-xs font-semibold mb-3">Guide Pratique du Débutant</span>
-                    <h2 class="font-serif text-4xl sm:text-5xl md:text-6xl text-stone-100 mb-5 italic font-medium leading-tight drop-shadow-lg">
-                        Débuter en Généalogie
-                    </h2>
-                    <p class="text-base md:text-xl text-amber-100/95 font-light max-w-2xl mx-auto font-serif italic mb-8">
-                        « Comprendre la méthode, retrouver ses premiers ancêtres dans les archives gratuites et choisir les bons outils pour bâtir son arbre familial. »
-                    </p>
 
-                    <!-- Sommaire rapide (boutons pour préserver le routage SPA) -->
-                    <div class="flex flex-wrap items-center justify-center gap-2.5 no-print">
-                        <button type="button" onclick="document.getElementById('init-bd').scrollIntoView({behavior: 'smooth', block: 'start'})"
-                            class="px-4 py-2 rounded-full bg-amber-300 hover:bg-amber-200 text-emerald-950 text-xs font-bold shadow-sm transition-all">
-                            <i class="fas fa-book-open mr-1"></i> BD illustrée (5 planches)
-                        </button>
-                        <button type="button" onclick="document.getElementById('init-comprendre').scrollIntoView({behavior: 'smooth', block: 'start'})"
-                            class="px-4 py-2 rounded-full bg-white/90 hover:bg-white text-emerald-950 text-xs font-semibold shadow-sm border border-stone-200 transition-all">
-                            1. Comprendre
-                        </button>
-                        <button type="button" onclick="document.getElementById('init-etapes').scrollIntoView({behavior: 'smooth', block: 'start'})"
-                            class="px-4 py-2 rounded-full bg-white/90 hover:bg-white text-emerald-950 text-xs font-semibold shadow-sm border border-stone-200 transition-all">
-                            2. Les 5 étapes
-                        </button>
-                        <button type="button" onclick="document.getElementById('init-outils').scrollIntoView({behavior: 'smooth', block: 'start'})"
-                            class="px-4 py-2 rounded-full bg-white/90 hover:bg-white text-emerald-950 text-xs font-semibold shadow-sm border border-stone-200 transition-all">
-                            3. Les outils
-                        </button>
-                        <button type="button" onclick="document.getElementById('init-boite-outils').scrollIntoView({behavior: 'smooth', block: 'start'})"
-                            class="px-4 py-2 rounded-full bg-bronze-500 hover:bg-bronze-400 text-emerald-950 text-xs font-bold shadow-sm transition-all">
-                            <i class="fas fa-calculator mr-1"></i> Boîte à outils
-                        </button>
-                        <button type="button" onclick="document.getElementById('init-conseils').scrollIntoView({behavior: 'smooth', block: 'start'})"
-                            class="px-4 py-2 rounded-full bg-white/90 hover:bg-white text-emerald-950 text-xs font-semibold shadow-sm border border-stone-200 transition-all">
-                            4. Conseils d'or
-                        </button>
-                        <button type="button" onclick="document.getElementById('init-glossaire').scrollIntoView({behavior: 'smooth', block: 'start'})"
-                            class="px-4 py-2 rounded-full bg-white/90 hover:bg-white text-emerald-950 text-xs font-semibold shadow-sm border border-stone-200 transition-all">
-                            5. Glossaire
-                        </button>
-                    </div>
+                    <!-- Sommaire éditorial sobre sur une ligne -->
+                    <nav class="ed-gen-toc no-print" aria-label="Sommaire du guide de généalogie">
+                        <button type="button" onclick="document.getElementById('init-comprendre').scrollIntoView({behavior: 'smooth', block: 'start'})">01 · Comprendre</button>
+                        <button type="button" onclick="document.getElementById('init-etapes').scrollIntoView({behavior: 'smooth', block: 'start'})">02 · Les 5 étapes</button>
+                        <button type="button" onclick="document.getElementById('init-outils').scrollIntoView({behavior: 'smooth', block: 'start'})">03 · Les outils</button>
+                        <button type="button" onclick="document.getElementById('init-boite-outils').scrollIntoView({behavior: 'smooth', block: 'start'})">Boîte à outils</button>
+                        <button type="button" onclick="document.getElementById('init-conseils').scrollIntoView({behavior: 'smooth', block: 'start'})">04 · Conseils d'or</button>
+                        <button type="button" onclick="document.getElementById('init-glossaire').scrollIntoView({behavior: 'smooth', block: 'start'})">05 · Glossaire</button>
+                    </nav>
                 </div>
             </header>
 
@@ -6171,7 +6112,7 @@
                         <!-- Image Section -->
                         <div
                             class="relative h-64 md:h-auto order-1 md:order-2 bg-gray-50 flex items-center justify-center p-8">
-                            <img src="images/nouvlogo.jpg" alt="Logo Association Saint Hilaire"
+                            <img src="images/logo_sainthilaire46_2026.jpg" alt="Logo Association Saint Hilaire"
                                 class="w-full h-full object-contain mix-blend-multiply">
                         </div>
                     </div>
@@ -6335,30 +6276,34 @@
     </div>
 
     <!-- FOOTER -->
-    <footer class="bg-gray-950 text-gray-400 pt-24 pb-12 border-t-[5px] border-emerald-800">
+    <footer class="bg-gray-950 text-gray-400 pt-24 pb-12 border-t border-stone-700/30">
         <div class="max-w-7xl mx-auto px-4 grid md:grid-cols-4 gap-12 mb-16 border-b border-gray-800 pb-16">
             <div class="col-span-1 md:col-span-2 pr-10">
                 <div class="flex items-center gap-3 mb-6">
-                    <img src="images/logo_sainthilaire46.jpg"
-                        class="h-10 opacity-80 opacity-90 hover:opacity-100 transition-opacity duration-500 transition-all rounded"
-                        onerror="this.style.display='none'">
+                    <svg class="sh-brand-mark" viewBox="0 0 48 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <path d="M5 33C5 21.402 13.507 10 24 10C34.493 10 43 21.402 43 33" stroke="#C6A46E" stroke-width="1.15" stroke-linecap="round"/>
+  <circle cx="29.5" cy="17.5" r="2.6" stroke="#C6A46E" stroke-width="1"/>
+  <path d="M18.5 29.5V22.5L22.5 18.2L26.5 22.5V29.5" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/>
+  <path d="M22.5 18.2V15.5M21.2 16.7H23.8" stroke="currentColor" stroke-width="1.05" stroke-linecap="round"/>
+  <path d="M21.5 29.5V26.2C21.5 25.4 21.95 24.8 22.5 24.8C23.05 24.8 23.5 25.4 23.5 26.2V29.5" stroke="currentColor" stroke-width="1"/>
+  <path d="M12.5 29.5V25.2L15.2 23.5L18.5 25.2" stroke="currentColor" stroke-width="1.05" stroke-linejoin="round"/>
+  <path d="M26.5 25.8L31.5 23.8L34.5 26.4V29.5" stroke="currentColor" stroke-width="1.05" stroke-linejoin="round"/>
+  <path d="M3 33C10 29.2 18 28.8 25 31.2C31.5 29.2 38.5 29.6 45 33" stroke="currentColor" stroke-width="1.05" stroke-linecap="round" opacity="0.88"/>
+</svg>
                     <h4 class="text-white font-serif text-2xl italic">Saint Hilaire</h4>
                 </div>
-                <p class="text-sm leading-loose max-w-md mb-8 text-gray-500">
+                <p class="text-sm leading-loose max-w-md mb-8 text-stone-200/80">
                     Notre association "Mémoire et Patrimoine" œuvre au quotidien pour recenser, protéger et
                     valoriser
                     les richesses historiques et naturelles de notre commune.
                 </p>
                 <div class="flex space-x-4">
                     <a href="#"
-                        class="w-10 h-10 rounded-full bg-gray-900 border border-gray-800 flex items-center justify-center hover:bg-emerald-600 hover:border-emerald-600 hover:text-white transition-all transform hover:-translate-y-1"><i
-                            class="fab fa-facebook-f"></i></a>
+                        class="w-10 h-10 rounded-full bg-gray-900 border border-gray-800 flex items-center justify-center hover:bg-emerald-600 hover:border-emerald-600 hover:text-white transition-all transform hover:-translate-y-1"><i class="fab fa-facebook-f" aria-hidden="true"></i><span class="sr-only">Facebook</span></a>
                     <a href="#"
-                        class="w-10 h-10 rounded-full bg-gray-900 border border-gray-800 flex items-center justify-center hover:bg-emerald-600 hover:border-emerald-600 hover:text-white transition-all transform hover:-translate-y-1"><i
-                            class="fab fa-instagram"></i></a>
+                        class="w-10 h-10 rounded-full bg-gray-900 border border-gray-800 flex items-center justify-center hover:bg-emerald-600 hover:border-emerald-600 hover:text-white transition-all transform hover:-translate-y-1"><i class="fab fa-instagram" aria-hidden="true"></i><span class="sr-only">Instagram</span></a>
                     <a href="#"
-                        class="w-10 h-10 rounded-full bg-gray-900 border border-gray-800 flex items-center justify-center hover:bg-emerald-600 hover:border-emerald-600 hover:text-white transition-all transform hover:-translate-y-1"><i
-                            class="far fa-envelope"></i></a>
+                        class="w-10 h-10 rounded-full bg-gray-900 border border-gray-800 flex items-center justify-center hover:bg-emerald-600 hover:border-emerald-600 hover:text-white transition-all transform hover:-translate-y-1"><i class="far fa-envelope" aria-hidden="true"></i><span class="sr-only">Contact par e-mail</span></a>
                 </div>
             </div>
 
@@ -6387,10 +6332,10 @@
                     class="text-white font-bold uppercase tracking-wider text-xs mb-8 border-b border-gray-800 pb-2 inline-block">
                     Légal & Contact</h4>
                 <ul class="space-y-4 text-sm">
-                    <li><a href="#association" onclick="showSection('association')"
-                            class="hover:text-emerald-400 transition-colors">Mentions Légales</a></li>
-                    <li><a href="#association" onclick="showSection('association')"
-                            class="hover:text-emerald-400 transition-colors">Politique de Confidentialité</a></li>
+                    <li><a href="#mentions-legales" onclick="event.preventDefault(); openShLegal('mentions')"
+                            class="transition-colors">Mentions légales</a></li>
+                    <li><a href="#confidentialite" onclick="event.preventDefault(); openShLegal('rgpd')"
+                            class="transition-colors">Politique de confidentialité</a></li>
                     <li><a href="#association" onclick="showSection('association')"
                             class="bg-emerald-900/50 text-emerald-400 px-3 py-1 rounded hover:bg-emerald-800 transition-colors inline-block mt-2">Adhérer
                             à l'asso</a></li>
@@ -6398,8 +6343,8 @@
             </div>
         </div>
         <div
-            class="flex flex-col md:flex-row justify-between items-center text-xs text-gray-600 max-w-7xl mx-auto px-4">
-            <p>&copy; 2025 Saint-Hilaire Mémoire & Patrimoine. Tous droits réservés.</p>
+            class="flex flex-col md:flex-row justify-between items-center text-xs text-stone-300/80 max-w-7xl mx-auto px-4">
+            <p>&copy; 2026 Saint-Hilaire Mémoire & Patrimoine. Tous droits réservés.</p>
             <p class="mt-2 md:mt-0">Fait avec <i class="fas fa-heart text-red-900 mx-1"></i> pour le Lot <a href="atelier/" class="ml-3 text-gray-800 hover:text-gray-500 transition-colors" title="Espace privé"><i class="fas fa-lock text-[9px] mr-1"></i>Atelier</a></p>
         </div>
     </footer>
@@ -6739,9 +6684,10 @@
             if (!container || typeof L === 'undefined' || window.heritageMap) return;
 
             const map = L.map(container, { scrollWheelZoom: false }).setView([44.765, 2.085], 11);
-            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-                attribution: '&copy; OpenStreetMap',
-                maxZoom: 18
+            L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
+                attribution: '&copy; OpenStreetMap &copy; CARTO',
+                subdomains: 'abcd',
+                maxZoom: 19
             }).addTo(map);
 
             window.heritageMarkers = HERITAGE_MAP_SITES.map(site => {
@@ -7353,7 +7299,7 @@
     <!-- Floating Contact Pill -->
     <a href="#contact" onclick="event.preventDefault(); showSection('association', 'contact-form')"
         aria-label="Nous contacter"
-        class="no-print fixed bottom-5 right-5 z-40 inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-emerald-900/95 text-alabaster-50 border border-bronze-500/50 shadow-lg hover:bg-bronze-600 hover:scale-105 transition-all duration-300 text-xs font-sans font-semibold tracking-wider uppercase backdrop-blur-sm">
+        class="sh-hide-floating no-print fixed bottom-5 right-5 z-40 inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-emerald-900/95 text-alabaster-50 border border-bronze-500/50 shadow-lg hover:bg-bronze-600 hover:scale-105 transition-all duration-300 text-xs font-sans font-semibold tracking-wider uppercase backdrop-blur-sm">
         <i class="fas fa-envelope text-bronze-400"></i>
         <span>Nous contacter</span>
     </a>
@@ -7975,6 +7921,58 @@
     </script>
 
     <script data-goatcounter="https://sainthilaire46.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+
+<!-- Modale légale / RGPD (Revue du Patrimoine) -->
+<div class="sh-legal-backdrop" id="shLegalModal" role="dialog" aria-modal="true" aria-labelledby="shLegalTitle" aria-hidden="true">
+  <div class="sh-legal-dialog">
+    <button type="button" class="sh-legal-close" id="shLegalClose" aria-label="Fermer la fenêtre">&times;</button>
+    <h3 id="shLegalTitle">Mentions légales</h3>
+    <div id="shLegalBody"></div>
+  </div>
+</div>
+<script>
+(function(){
+  const modal = document.getElementById('shLegalModal');
+  const title = document.getElementById('shLegalTitle');
+  const body = document.getElementById('shLegalBody');
+  const closeBtn = document.getElementById('shLegalClose');
+  const content = {
+    mentions: {
+      title: 'Mentions légales',
+      html: '<p><strong>Éditeur :</strong> Association Saint-Hilaire — Mémoire &amp; Patrimoine (46210 Saint-Hilaire, Lot, France).</p><p><strong>Directeur de la publication :</strong> Président(e) de l’association — coordonnées à compléter avant mise en ligne.</p><p><strong>Hébergement :</strong> GitHub Pages (GitHub, Inc., 88 Colin P Kelly Jr St, San Francisco, CA 94107, États-Unis).</p><p><strong>Propriété intellectuelle :</strong> Les textes, photographies d’archives et documents présentés sur ce site sont la propriété de l’association ou de leurs ayants droit. Toute reproduction sans autorisation est interdite.</p>'
+    },
+    rgpd: {
+      title: 'Politique de confidentialité (RGPD)',
+      html: '<p>Les informations transmises via le formulaire de contact (nom, adresse e-mail, message) servent uniquement à répondre à votre demande et ne sont ni cédées ni revendues à des tiers.</p><p>Conformément au Règlement Général sur la Protection des Données (RGPD), vous disposez d’un droit d’accès, de rectification et de suppression de vos données en écrivant à l’association.</p>'
+    }
+  };
+  window.openShLegal = function(kind) {
+    const data = content[kind] || content.mentions;
+    title.textContent = data.title;
+    body.innerHTML = data.html;
+    modal.classList.add('is-open');
+    modal.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+  };
+  function closeShLegal() {
+    modal.classList.remove('is-open');
+    modal.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+  }
+  closeBtn.addEventListener('click', closeShLegal);
+  modal.addEventListener('click', function(e){ if (e.target === modal) closeShLegal(); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && modal.classList.contains('is-open')) closeShLegal(); });
+  if (typeof showSection === 'function') {
+    window.addEventListener('hashchange', function() {
+      const id = (location.hash || '').replace(/^#/, '');
+      if (id && document.getElementById('section-' + id)) {
+        showSection(id);
+      }
+    });
+  }
+})();
+</script>
+
 </body>
 
 </html>

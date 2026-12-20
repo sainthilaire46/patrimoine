@@ -96,6 +96,7 @@
             transform: translateY(0);
         }
     </style>
+    <link rel="stylesheet" href="css/patrimoine-theme.css">
 </head>
 
 <body
@@ -140,7 +141,7 @@
                 alt="Bernadette Benne"
                 onerror="this.onerror=null; this.parentElement.innerHTML='<div class=\'absolute inset-0 bg-stone-100 flex items-center justify-center italic text-stone-400 text-xl border-2 border-dashed border-stone-200\'>[Image: bernadette_20ans.jpg]</div>'">
 
-            <div class="absolute inset-0 bg-gradient-to-b from-transparent to-alabaster-50"></div>
+            <div class="absolute inset-0 sh-mill-hero-scrim"></div>
 
             <div class="relative z-10 text-center text-white px-4 animate-fade-in-up mt-10">
                 <span
@@ -598,7 +599,7 @@
         <div class="max-w-7xl mx-auto px-4 grid md:grid-cols-4 gap-12 mb-16 border-b border-gray-800 pb-16">
             <div class="col-span-1 md:col-span-2 pr-10">
                 <div class="flex items-center gap-3 mb-6">
-                    <img src="images/logo_sainthilaire46.jpg"
+                    <img src="images/logo_sainthilaire46_2026.jpg"
                         class="h-10 opacity-80 grayscale hover:grayscale-0 transition-all rounded"
                         onerror="this.style.display='none'">
                     <h4 class="text-white font-serif text-2xl italic">Saint Hilaire</h4>
@@ -757,6 +758,58 @@
         }
     </script>
     <script data-goatcounter="https://sainthilaire46.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+
+<!-- Modale légale / RGPD (Revue du Patrimoine) -->
+<div class="sh-legal-backdrop" id="shLegalModal" role="dialog" aria-modal="true" aria-labelledby="shLegalTitle" aria-hidden="true">
+  <div class="sh-legal-dialog">
+    <button type="button" class="sh-legal-close" id="shLegalClose" aria-label="Fermer la fenêtre">&times;</button>
+    <h3 id="shLegalTitle">Mentions légales</h3>
+    <div id="shLegalBody"></div>
+  </div>
+</div>
+<script>
+(function(){
+  const modal = document.getElementById('shLegalModal');
+  const title = document.getElementById('shLegalTitle');
+  const body = document.getElementById('shLegalBody');
+  const closeBtn = document.getElementById('shLegalClose');
+  const content = {
+    mentions: {
+      title: 'Mentions légales',
+      html: '<p><strong>Éditeur :</strong> Association Saint-Hilaire — Mémoire &amp; Patrimoine (46210 Saint-Hilaire, Lot, France).</p><p><strong>Directeur de la publication :</strong> Président(e) de l’association — coordonnées à compléter avant mise en ligne.</p><p><strong>Hébergement :</strong> GitHub Pages (GitHub, Inc., 88 Colin P Kelly Jr St, San Francisco, CA 94107, États-Unis).</p><p><strong>Propriété intellectuelle :</strong> Les textes, photographies d’archives et documents présentés sur ce site sont la propriété de l’association ou de leurs ayants droit. Toute reproduction sans autorisation est interdite.</p>'
+    },
+    rgpd: {
+      title: 'Politique de confidentialité (RGPD)',
+      html: '<p>Les informations transmises via le formulaire de contact (nom, adresse e-mail, message) servent uniquement à répondre à votre demande et ne sont ni cédées ni revendues à des tiers.</p><p>Conformément au Règlement Général sur la Protection des Données (RGPD), vous disposez d’un droit d’accès, de rectification et de suppression de vos données en écrivant à l’association.</p>'
+    }
+  };
+  window.openShLegal = function(kind) {
+    const data = content[kind] || content.mentions;
+    title.textContent = data.title;
+    body.innerHTML = data.html;
+    modal.classList.add('is-open');
+    modal.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+  };
+  function closeShLegal() {
+    modal.classList.remove('is-open');
+    modal.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+  }
+  closeBtn.addEventListener('click', closeShLegal);
+  modal.addEventListener('click', function(e){ if (e.target === modal) closeShLegal(); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && modal.classList.contains('is-open')) closeShLegal(); });
+  if (typeof showSection === 'function') {
+    window.addEventListener('hashchange', function() {
+      const id = (location.hash || '').replace(/^#/, '');
+      if (id && document.getElementById('section-' + id)) {
+        showSection(id);
+      }
+    });
+  }
+})();
+</script>
+
 </body>
 
 </html>

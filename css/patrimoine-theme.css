@@ -1,0 +1,2830 @@
+/* ==========================================================
+   SAINT-HILAIRE (LOT 46) — REVUE DU PATRIMOINE DESIGN SYSTEM
+   Partagé sur index.html, moulin_prat.html, moulin_ressegue.html,
+   bernadette_benne.html
+   Palette : Lin, Pierre calcaire, Ardoise, Vert Ségala, Laiton
+========================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Source+Sans+3:wght@300;400;500;600&display=swap');
+
+:root {
+  --sh-parchment: #F6F3EC;
+  --sh-stone: #ECE6DA;
+  --sh-paper: #FBF9F5;
+  --sh-ink: #1C211D;
+  --sh-ink-muted: #4E5650;
+  --sh-forest: #1F352B;
+  --sh-forest-deep: #15241D;
+  --sh-brass: #9A7440;
+  --sh-brass-light: #C6A46E;
+  --sh-hairline: rgba(28, 33, 29, 0.14);
+  --sh-hairline-light: rgba(246, 243, 236, 0.18);
+  --sh-serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --sh-sans: 'Source Sans 3', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --sh-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Base typographique éditoriale */
+html {
+  background-color: var(--sh-parchment) !important;
+  color: var(--sh-ink) !important;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  background-color: var(--sh-parchment) !important;
+  color: var(--sh-ink) !important;
+  font-family: var(--sh-sans) !important;
+  font-weight: 400;
+  line-height: 1.65;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, .font-serif {
+  font-family: var(--sh-serif) !important;
+  letter-spacing: -0.01em;
+}
+
+.font-sans {
+  font-family: var(--sh-sans) !important;
+}
+
+/* Couleurs affinées Tailwind -> Palette Revue du Patrimoine */
+.bg-alabaster-50,
+.bg-stone-50 {
+  background-color: var(--sh-parchment) !important;
+}
+
+.bg-alabaster-100,
+.bg-alabaster-200 {
+  background-color: var(--sh-stone) !important;
+}
+
+.bg-emerald-950 {
+  background-color: var(--sh-forest-deep) !important;
+}
+
+.bg-emerald-900 {
+  background-color: var(--sh-forest) !important;
+}
+
+.text-emerald-950,
+.text-emerald-900 {
+  color: var(--sh-ink) !important;
+}
+
+.text-bronze-500,
+.text-bronze-600 {
+  color: var(--sh-brass) !important;
+}
+
+.text-bronze-400 {
+  color: var(--sh-brass-light) !important;
+}
+
+.border-bronze-500,
+.border-bronze-400 {
+  border-color: var(--sh-brass-light) !important;
+}
+
+/* ==========================================================
+   NAVIGATION — OPAQUE, SOBRE, UNE SEULE LIGNE
+========================================================== */
+#navbar,
+.glass-nav {
+  background: var(--sh-parchment) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border-bottom: 1px solid var(--sh-hairline) !important;
+  box-shadow: 0 2px 20px rgba(21, 36, 29, 0.05) !important;
+  color: var(--sh-ink) !important;
+}
+
+#navbar .h-24 {
+  height: 78px !important;
+}
+
+#navbar > div:first-child > div:first-child {
+  height: 78px !important;
+}
+
+#mobile-menu,
+#mobile-menu > div {
+  height: auto !important;
+  background-color: var(--sh-parchment) !important;
+}
+
+#mobile-menu {
+  max-height: calc(100vh - 78px) !important;
+  overflow-y: auto !important;
+  border-top: 1px solid var(--sh-hairline) !important;
+  box-shadow: 0 24px 48px rgba(21, 36, 29, 0.22) !important;
+}
+
+#navbar ul {
+  gap: 1.45rem !important;
+}
+
+#navbar ul > li {
+  margin-left: 0 !important;
+}
+
+#navbar .nav-link,
+#navbar ul > li > a {
+  font-family: var(--sh-sans) !important;
+  font-size: 0.78rem !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.1em !important;
+  text-transform: uppercase !important;
+  white-space: nowrap !important;
+  color: var(--sh-ink) !important;
+  position: relative;
+}
+
+#navbar .nav-link:hover,
+#navbar ul > li > a:hover {
+  color: var(--sh-brass) !important;
+}
+
+/* Bouton CONTACT dans le header : texte ivoire net sur vert Ségala */
+#navbar ul > li > a[class*="bg-emerald"],
+#navbar a[class*="bg-emerald"] {
+  background-color: var(--sh-forest) !important;
+  color: var(--sh-parchment) !important;
+  border: 1px solid rgba(198, 164, 110, 0.45) !important;
+  border-radius: 999px !important;
+}
+
+#navbar ul > li > a[class*="bg-emerald"]:hover,
+#navbar a[class*="bg-emerald"]:hover {
+  background-color: var(--sh-brass) !important;
+  color: #ffffff !important;
+}
+
+/* Sous-menus déroulants 100 % OPAQUES */
+#navbar .group > div[class*="absolute"],
+#navbar ul li div.absolute,
+#navbar .dropdown-menu {
+  background: var(--sh-paper) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border: 1px solid var(--sh-hairline) !important;
+  box-shadow: 0 18px 40px rgba(21, 36, 29, 0.12) !important;
+  border-radius: 2px !important;
+}
+
+#navbar .group > div[class*="absolute"] a,
+#navbar ul li div.absolute a {
+  color: var(--sh-ink) !important;
+  font-size: 0.88rem !important;
+  font-weight: 400 !important;
+  text-transform: none !important;
+  letter-spacing: 0.01em !important;
+}
+
+#navbar .group > div[class*="absolute"] a:hover,
+#navbar ul li div.absolute a:hover {
+  background-color: var(--sh-stone) !important;
+  color: var(--sh-forest) !important;
+}
+
+/* Menu mobile 100 % OPAQUE */
+#mobile-menu,
+.mobile-menu-panel {
+  background: var(--sh-parchment) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border-top: 1px solid var(--sh-hairline) !important;
+  box-shadow: 0 24px 48px rgba(21, 36, 29, 0.16) !important;
+}
+
+/* Logo SVG Gravure fine */
+.sh-brand-mark {
+  width: 48px;
+  height: 40px;
+  flex-shrink: 0;
+  color: var(--sh-forest);
+  transition: transform 0.35s var(--sh-ease);
+}
+
+a:hover .sh-brand-mark {
+  transform: scale(1.03);
+}
+
+footer .sh-brand-mark {
+  color: var(--sh-parchment);
+}
+
+/* ==========================================================
+   CARTES & GLASS CARDS → PAPIER FIN + FILET
+========================================================== */
+.glass-card {
+  background: var(--sh-paper) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border: 1px solid var(--sh-hairline) !important;
+  box-shadow: none !important;
+  border-radius: 2px !important;
+}
+
+/* Boutons éditoriaux */
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--sh-brass);
+  outline-offset: 3px;
+}
+
+/* Lien d'évitement accessibilité */
+.sh-skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 9999;
+  background: var(--sh-forest);
+  color: var(--sh-parchment);
+  padding: 0.75rem 1.25rem;
+  font-size: 0.875rem;
+  text-decoration: none;
+}
+
+.sh-skip-link:focus {
+  left: 1rem;
+  top: 1rem;
+}
+
+/* ==========================================================
+   HERO DES PAGES MOULINS & SOUS-PAGES — CONTRASTE FORT
+========================================================== */
+.sh-mill-hero-scrim {
+  background: linear-gradient(
+    180deg,
+    rgba(21, 36, 29, 0.58) 0%,
+    rgba(21, 36, 29, 0.38) 45%,
+    rgba(21, 36, 29, 0.84) 100%
+  ) !important;
+}
+
+header.bg-emerald-950 > div.relative,
+header.bg-emerald-950 .animate-fade-in-up {
+  position: relative;
+  z-index: 20 !important;
+  opacity: 1 !important;
+  animation: none !important;
+  transform: none !important;
+}
+
+header.bg-emerald-950 h1 {
+  color: #FBF9F5 !important;
+  text-shadow: 0 3px 28px rgba(10, 18, 14, 0.65) !important;
+}
+
+header.bg-emerald-950 p {
+  color: rgba(246, 243, 236, 0.96) !important;
+  text-shadow: 0 2px 18px rgba(10, 18, 14, 0.55) !important;
+}
+
+/* ==========================================================
+   ACCUEIL — HERO & 3 CARTES « NOTRE HÉRITAGE » ALIGNÉES
+========================================================== */
+#home header,
+#home section:first-of-type {
+  position: relative;
+}
+
+.sh-heritage-card {
+  border: 0 !important;
+  border-radius: 2px !important;
+  box-shadow: none !important;
+  aspect-ratio: 4 / 5 !important;
+  overflow: hidden !important;
+  background-color: var(--sh-forest-deep) !important;
+}
+
+.sh-heritage-card img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  border: 0 !important;
+}
+
+.sh-heritage-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(21, 36, 29, 0.08) 0%,
+    rgba(21, 36, 29, 0.22) 45%,
+    rgba(21, 36, 29, 0.88) 100%
+  );
+  pointer-events: none;
+  z-index: 1;
+}
+
+.sh-heritage-card > *:not(img) {
+  position: relative;
+  z-index: 2;
+}
+
+/* ==========================================================
+   SUPPRESSION DU CHEVAUCHEMENT BOUTON FLOTTANT
+   (on garde le contact dans la nav + le footer, propre !)
+========================================================== */
+.sh-hide-floating,
+a[href="#contact"].fixed,
+a[href="index.html#contact"].fixed,
+a[aria-label="Nous contacter"].fixed,
+button.fixed.bottom-6.right-6.sh-floating-contact {
+  display: none !important;
+}
+
+/* Bouton retour en haut discret et cliquable */
+#backToTop,
+.sh-back-to-top {
+  background: var(--sh-forest) !important;
+  color: var(--sh-parchment) !important;
+  border: 1px solid rgba(198, 164, 110, 0.45) !important;
+  box-shadow: 0 8px 24px rgba(21, 36, 29, 0.22) !important;
+}
+
+/* ==========================================================
+   PIED DE PAGE — VERT SÉGALA PROFOND & LISIBLE
+========================================================== */
+footer.bg-emerald-950,
+footer {
+  background-color: var(--sh-forest) !important;
+  color: rgba(246, 243, 236, 0.88) !important;
+  border-top: 1px solid rgba(198, 164, 110, 0.25);
+}
+
+footer h3,
+footer h4 {
+  color: var(--sh-brass-light) !important;
+  font-family: var(--sh-sans) !important;
+  font-size: 0.72rem !important;
+  letter-spacing: 0.16em !important;
+  text-transform: uppercase !important;
+  font-weight: 600 !important;
+}
+
+footer a {
+  color: rgba(246, 243, 236, 0.82) !important;
+}
+
+footer a:hover {
+  color: #ffffff !important;
+}
+
+footer a[class*="bg-emerald"] {
+  background-color: var(--sh-brass-light) !important;
+  color: var(--sh-forest-deep) !important;
+  font-weight: 600 !important;
+  padding: 0.45rem 0.9rem !important;
+  border-radius: 2px !important;
+}
+
+footer a[class*="bg-emerald"]:hover {
+  background-color: #ffffff !important;
+  color: var(--sh-forest-deep) !important;
+}
+
+footer > div:last-child {
+  padding-right: 6.5rem !important;
+}
+
+/* Les 4 filtres de la carte interactive tiennent sur une seule ligne sur bureau */
+.ed-map-frame .flex.flex-wrap.gap-2 {
+  flex-wrap: nowrap !important;
+}
+
+.ed-map-frame button {
+  white-space: nowrap !important;
+}
+
+/* Modale légale / RGPD */
+.sh-legal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 9500;
+  background: rgba(21, 36, 29, 0.68);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem;
+}
+
+.sh-legal-backdrop.is-open {
+  display: flex;
+}
+
+.sh-legal-dialog {
+  width: 100%;
+  max-width: 640px;
+  max-height: 85vh;
+  overflow-y: auto;
+  background: var(--sh-paper);
+  color: var(--sh-ink);
+  border: 1px solid var(--sh-hairline);
+  padding: 2.25rem;
+  position: relative;
+  box-shadow: 0 28px 60px rgba(21, 36, 29, 0.28);
+}
+
+.sh-legal-dialog h3 {
+  font-family: var(--sh-serif);
+  font-size: 2rem;
+  font-weight: 500;
+  margin: 0 0 1rem;
+  color: var(--sh-forest);
+}
+
+.sh-legal-dialog p {
+  font-size: 0.96rem;
+  line-height: 1.72;
+  color: var(--sh-ink-muted);
+  margin: 0 0 0.95rem;
+}
+
+.sh-legal-close {
+  position: absolute;
+  top: 1.15rem;
+  right: 1.15rem;
+  width: 38px;
+  height: 38px;
+  border: 1px solid var(--sh-hairline);
+  background: transparent;
+  color: var(--sh-ink);
+  font-size: 1.25rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+/* Règles globales anti-débordement & qualité lecture */
+@media (max-width: 1024px) {
+  #navbar ul {
+    gap: 1rem !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-slow-zoom,
+  .reveal {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* ==========================================================
+   COMPOSANTS ÉDITORIAUX — FIDÉLITÉ EXACTE À LA MAQUETTE
+   (Hero plein écran asymétrique, Manifeste, 3 Piliers 4:5,
+    Monographies Moulins split + long-read + Fiche technique)
+========================================================== */
+.ed-container {
+  width: 100%;
+  max-width: 1240px;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4vw, 3rem);
+}
+
+/* Hero accueil — exactement comme la maquette */
+.ed-hero {
+  position: relative;
+  min-height: calc(92vh - 78px);
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+  background: var(--sh-forest-deep);
+  color: var(--sh-parchment);
+}
+
+.ed-hero-media {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.ed-hero-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 45%;
+  filter: none;
+}
+
+.ed-hero-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(21, 36, 29, 0.24) 0%,
+      rgba(21, 36, 29, 0.0) 48%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(21, 36, 29, 0.0) 0%,
+      rgba(21, 36, 29, 0.0) 52%,
+      rgba(21, 36, 29, 0.24) 78%,
+      rgba(21, 36, 29, 0.56) 100%
+    );
+}
+
+.ed-hero-content {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  padding-top: 7rem;
+  padding-bottom: clamp(3rem, 7vh, 5.25rem);
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: end;
+  gap: 2.5rem;
+}
+
+.ed-eyebrow {
+  font-size: 0.76rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  color: #DFBE82;
+  text-shadow: 0 1px 12px rgba(10, 18, 14, 0.55);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 0 0 1.15rem;
+}
+
+.ed-eyebrow::before {
+  content: "";
+  width: 32px;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.85;
+}
+
+.ed-hero h1 {
+  font-family: var(--sh-serif) !important;
+  font-size: clamp(3rem, 7vw, 5.8rem);
+  font-weight: 400;
+  line-height: 0.98;
+  letter-spacing: -0.015em;
+  margin: 0;
+  color: var(--sh-parchment) !important;
+  text-align: left;
+}
+
+.ed-hero h1 em {
+  display: block;
+  font-style: italic;
+  font-weight: 400;
+  font-size: 0.72em;
+  color: rgba(246, 243, 236, 0.92);
+  margin-top: 0.25rem;
+}
+
+.ed-hero-lead {
+  max-width: 52ch;
+  margin: 1.4rem 0 2rem;
+  font-size: clamp(1rem, 1.3vw, 1.16rem);
+  line-height: 1.65;
+  color: rgba(246, 243, 236, 0.9);
+  text-align: left;
+}
+
+.ed-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.9rem 1.7rem;
+  border: 1px solid rgba(246, 243, 236, 0.65);
+  color: var(--sh-parchment);
+  font-size: 0.8rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  text-decoration: none;
+  transition: background-color 0.3s var(--sh-ease), color 0.3s var(--sh-ease), border-color 0.3s var(--sh-ease);
+}
+
+.ed-cta:hover {
+  background: var(--sh-parchment);
+  color: var(--sh-forest);
+  border-color: var(--sh-parchment);
+}
+
+.ed-hero-meta {
+  text-align: right;
+  font-size: 0.74rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(246, 243, 236, 0.78);
+  border-left: 1px solid rgba(246, 243, 236, 0.28);
+  padding-left: 1.25rem;
+  line-height: 1.9;
+}
+
+/* Manifeste */
+.ed-manifeste {
+  padding-block: clamp(4.25rem, 7vw, 6.5rem);
+  border-bottom: 1px solid var(--sh-hairline);
+  background: var(--sh-parchment);
+}
+
+.ed-manifeste-inner {
+  max-width: 780px;
+  margin-inline: auto;
+  text-align: center;
+}
+
+.ed-rule-brass {
+  width: 48px;
+  height: 1px;
+  background: var(--sh-brass);
+  margin: 0 auto 2rem;
+}
+
+.ed-manifeste blockquote {
+  margin: 0;
+  font-family: var(--sh-serif);
+  font-size: clamp(1.7rem, 3.1vw, 2.55rem);
+  font-weight: 400;
+  font-style: italic;
+  line-height: 1.32;
+  color: var(--sh-ink);
+}
+
+.ed-manifeste-caption {
+  margin-top: 1.5rem;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: var(--sh-ink-muted);
+}
+
+/* Notre Héritage — 3 cartes 4:5 toujours lisibles */
+.ed-section {
+  padding-block: clamp(4.25rem, 7.5vw, 7rem);
+}
+
+.ed-section-stone {
+  background: var(--sh-stone);
+  border-top: 1px solid var(--sh-hairline);
+  border-bottom: 1px solid var(--sh-hairline);
+}
+
+.ed-section-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 2rem;
+  margin-bottom: clamp(2.5rem, 5vw, 3.5rem);
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid var(--sh-hairline);
+}
+
+.ed-kicker {
+  font-size: 0.74rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.17em;
+  color: var(--sh-brass);
+  margin: 0 0 0.55rem;
+}
+
+.ed-section-title {
+  font-family: var(--sh-serif);
+  font-size: clamp(2.1rem, 4vw, 3.35rem);
+  font-weight: 400;
+  line-height: 1.06;
+  margin: 0;
+  color: var(--sh-ink);
+}
+
+.ed-section-desc {
+  max-width: 40ch;
+  margin: 0;
+  font-size: 0.98rem;
+  color: var(--sh-ink-muted);
+  line-height: 1.6;
+}
+
+.ed-pillars-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(1.25rem, 2.5vw, 2.25rem);
+}
+
+.ed-pillar-card {
+  position: relative;
+  display: block;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background: var(--sh-forest-deep);
+  color: var(--sh-parchment);
+  cursor: pointer;
+  border: 0;
+}
+
+.ed-pillar-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.8s var(--sh-ease);
+}
+
+.ed-pillar-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(21, 36, 29, 0.52) 0%,
+    rgba(21, 36, 29, 0.08) 26%,
+    rgba(21, 36, 29, 0.22) 48%,
+    rgba(21, 36, 29, 0.88) 100%
+  );
+  pointer-events: none;
+}
+
+.ed-pillar-card:hover img {
+  transform: scale(1.045);
+}
+
+.ed-pillar-index {
+  position: absolute;
+  top: 1.35rem;
+  left: 1.5rem;
+  z-index: 2;
+  font-family: var(--sh-serif);
+  font-size: 1.05rem;
+  font-style: italic;
+  color: rgba(246, 243, 236, 0.94);
+  border-bottom: 1px solid rgba(198, 164, 110, 0.78);
+  padding-bottom: 0.2rem;
+}
+
+.ed-pillar-body {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 2;
+  padding: 1.85rem 1.65rem 1.75rem;
+}
+
+.ed-pillar-label {
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: #E8CA8F;
+  text-shadow: 0 1px 10px rgba(10, 18, 14, 0.75);
+  margin-bottom: 0.4rem;
+  display: block;
+}
+
+.ed-pillar-card h3 {
+  font-family: var(--sh-serif);
+  font-size: clamp(1.65rem, 2.2vw, 2.05rem);
+  font-weight: 400;
+  line-height: 1.1;
+  margin: 0 0 0.6rem;
+  color: var(--sh-parchment);
+}
+
+.ed-pillar-card p {
+  margin: 0 0 1rem;
+  font-size: 0.92rem;
+  line-height: 1.5;
+  color: rgba(246, 243, 236, 0.88);
+}
+
+.ed-pillar-more {
+  font-size: 0.74rem;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--sh-parchment);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+/* Monographies Moulins — exactement comme la maquette */
+.ed-monograph-wrap {
+  padding-top: clamp(3rem, 5vw, 4.5rem);
+  padding-bottom: clamp(3.5rem, 6vw, 5.5rem);
+  background: var(--sh-stone);
+  border-bottom: 1px solid var(--sh-hairline);
+}
+
+.ed-back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--sh-forest);
+  margin-bottom: 2.25rem;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(31, 53, 43, 0.25);
+  padding-bottom: 0.25rem;
+}
+
+.ed-back-link:hover {
+  color: var(--sh-brass);
+  border-bottom-color: var(--sh-brass);
+}
+
+.ed-monograph-header {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: clamp(2rem, 5vw, 4.5rem);
+  align-items: center;
+  margin-bottom: clamp(3rem, 6vw, 4.5rem);
+}
+
+.ed-monograph-media {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  background: var(--sh-forest-deep);
+}
+
+.ed-monograph-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.ed-monograph-caption {
+  margin-top: 0.7rem;
+  font-size: 0.8rem;
+  color: var(--sh-ink-muted);
+  font-style: italic;
+}
+
+.ed-monograph-meta-line {
+  font-size: 0.74rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: var(--sh-brass);
+  margin: 0 0 1rem;
+}
+
+.ed-monograph-title {
+  font-family: var(--sh-serif);
+  font-size: clamp(2.4rem, 4.6vw, 4rem);
+  font-weight: 400;
+  line-height: 1.02;
+  margin: 0 0 1.25rem;
+  color: var(--sh-ink);
+}
+
+.ed-monograph-standfirst {
+  font-family: var(--sh-serif);
+  font-size: 1.35rem;
+  font-style: italic;
+  line-height: 1.48;
+  color: var(--sh-ink-muted);
+  margin: 0;
+}
+
+.ed-monograph-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(280px, 0.65fr);
+  gap: clamp(2.5rem, 6vw, 5rem);
+  align-items: start;
+}
+
+.ed-prose {
+  max-width: 65ch;
+  font-size: 1.06rem;
+  line-height: 1.78;
+  color: var(--sh-ink);
+}
+
+.ed-prose p {
+  margin: 0 0 1.4rem;
+}
+
+.ed-prose h3 {
+  font-family: var(--sh-serif);
+  font-size: 1.9rem;
+  font-weight: 400;
+  font-style: italic;
+  color: var(--sh-forest);
+  margin: 2.5rem 0 1rem;
+}
+
+.ed-prose p.ed-dropcap::first-letter {
+  font-family: var(--sh-serif);
+  font-size: 4.1rem;
+  line-height: 0.82;
+  float: left;
+  padding-right: 0.65rem;
+  padding-top: 0.25rem;
+  color: var(--sh-forest);
+  font-weight: 500;
+}
+
+.ed-pull-quote {
+  margin: 2.25rem 0;
+  padding: 0.4rem 0 0.4rem 1.75rem;
+  border-left: 2px solid var(--sh-brass);
+  font-family: var(--sh-serif);
+  font-size: 1.48rem;
+  font-style: italic;
+  line-height: 1.4;
+  color: var(--sh-forest);
+}
+
+.ed-note-box {
+  margin-top: 2.75rem;
+  background: var(--sh-paper);
+  border: 1px solid var(--sh-hairline);
+  border-left: 3px solid var(--sh-brass);
+  padding: 2rem 2.25rem;
+}
+
+.ed-note-box h3 {
+  margin-top: 0;
+}
+
+.ed-spec-card {
+  background: var(--sh-paper);
+  border: 1px solid var(--sh-hairline);
+  padding: 2rem;
+  position: sticky;
+  top: 102px;
+}
+
+.ed-spec-card-title {
+  font-size: 0.74rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.17em;
+  color: var(--sh-brass);
+  padding-bottom: 1rem;
+  margin: 0 0 1.25rem;
+  border-bottom: 1px solid var(--sh-hairline);
+}
+
+.ed-spec-list {
+  margin: 0;
+  display: grid;
+  gap: 1rem;
+}
+
+.ed-spec-row {
+  display: grid;
+  gap: 0.15rem;
+  padding-bottom: 0.9rem;
+  border-bottom: 1px solid rgba(28, 33, 29, 0.08);
+}
+
+.ed-spec-row:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.ed-spec-row dt {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--sh-ink-muted);
+}
+
+.ed-spec-row dd {
+  margin: 0;
+  font-family: var(--sh-serif);
+  font-size: 1.18rem;
+  color: var(--sh-ink);
+}
+
+@media (max-width: 1024px) {
+  .ed-pillars-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .ed-monograph-header,
+  .ed-monograph-grid {
+    grid-template-columns: 1fr;
+  }
+  .ed-spec-card {
+    position: static;
+  }
+}
+
+@media (max-width: 680px) {
+  .ed-hero-content {
+    grid-template-columns: 1fr;
+  }
+  .ed-hero-meta {
+    text-align: left;
+    border-left: 0;
+    border-top: 1px solid rgba(246, 243, 236, 0.25);
+    padding-left: 0;
+    padding-top: 1rem;
+  }
+  .ed-section-head {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .ed-pillars-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ==========================================================
+   HOME D'AGENCE — RYTHME ÉDITORIAL (Chiffres clés, Split 50/50,
+   Le Saviez-vous sobre, Carte sobre, Bandeau d'appel final)
+========================================================== */
+.ed-stats-bar {
+  background: var(--sh-paper);
+  border-bottom: 1px solid var(--sh-hairline);
+}
+
+.ed-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.ed-stat {
+  padding: 2.25rem 1.5rem;
+  text-align: center;
+  border-right: 1px solid var(--sh-hairline);
+}
+
+.ed-stat:last-child {
+  border-right: 0;
+}
+
+.ed-stat-num {
+  font-family: var(--sh-serif);
+  font-size: clamp(2.15rem, 3.4vw, 3rem);
+  font-weight: 500;
+  line-height: 1;
+  color: var(--sh-forest);
+  letter-spacing: -0.02em;
+}
+
+.ed-stat-label {
+  margin-top: 0.55rem;
+  font-size: 0.72rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: var(--sh-ink-muted);
+}
+
+/* Bloc éditorial asymétrique 50 / 50 */
+.ed-split {
+  padding-block: clamp(4.5rem, 8vw, 7rem);
+  background: var(--sh-stone);
+  border-top: 1px solid var(--sh-hairline);
+  border-bottom: 1px solid var(--sh-hairline);
+}
+
+.ed-split-grid {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: clamp(2.5rem, 6vw, 5.5rem);
+  align-items: center;
+}
+
+.ed-split-media {
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: var(--sh-forest-deep);
+}
+
+.ed-split-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.9s var(--sh-ease);
+}
+
+.ed-split-media:hover img {
+  transform: scale(1.035);
+}
+
+.ed-split-title {
+  font-family: var(--sh-serif);
+  font-size: clamp(2.1rem, 3.6vw, 3.1rem);
+  font-weight: 400;
+  line-height: 1.08;
+  color: var(--sh-ink);
+  margin: 0 0 1.4rem;
+}
+
+.ed-split-title em {
+  font-style: italic;
+  color: var(--sh-forest);
+}
+
+.ed-split-text {
+  font-size: 1.02rem;
+  line-height: 1.75;
+  color: var(--sh-ink-muted);
+  margin: 0 0 1.25rem;
+  max-width: 52ch;
+}
+
+.ed-inline-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin-top: 0.75rem;
+  padding-bottom: 0.35rem;
+  border-bottom: 1px solid var(--sh-forest);
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--sh-forest);
+  cursor: pointer;
+  background: transparent;
+  border-top: 0;
+  border-left: 0;
+  border-right: 0;
+  transition: color 0.25s, border-color 0.25s;
+}
+
+.ed-inline-cta:hover {
+  color: var(--sh-brass);
+  border-bottom-color: var(--sh-brass);
+}
+
+/* Bandeau Le Saviez-vous ? — sobre, sans rotation ni badge gadget */
+.ed-fact-band {
+  padding-block: clamp(3.75rem, 6vw, 5.25rem);
+  background: var(--sh-parchment);
+  border-bottom: 1px solid var(--sh-hairline);
+}
+
+.ed-fact-inner {
+  display: grid;
+  grid-template-columns: 240px 1fr auto;
+  gap: clamp(1.5rem, 4vw, 3.5rem);
+  align-items: center;
+}
+
+.ed-fact-head h2 {
+  font-family: var(--sh-serif);
+  font-size: 1.85rem;
+  font-weight: 400;
+  font-style: italic;
+  color: var(--sh-forest);
+  margin: 0.35rem 0 0;
+}
+
+.ed-fact-body {
+  border-left: 2px solid var(--sh-brass);
+  padding-left: 1.75rem;
+  font-size: 1.02rem;
+  line-height: 1.7;
+  color: var(--sh-ink);
+}
+
+.ed-fact-body p {
+  margin: 0;
+  font-family: var(--sh-sans) !important;
+  font-size: 1rem !important;
+  line-height: 1.7 !important;
+  color: var(--sh-ink) !important;
+}
+
+.ed-fact-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  border: 1px solid var(--sh-hairline);
+  background: var(--sh-paper);
+  color: var(--sh-forest);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.25s, color 0.25s, transform 0.45s var(--sh-ease);
+}
+
+.ed-fact-btn:hover {
+  background: var(--sh-forest);
+  color: var(--sh-parchment);
+  transform: rotate(180deg);
+}
+
+/* Écrin sobre pour la carte interactive */
+.ed-map-frame {
+  background: var(--sh-paper) !important;
+  border: 1px solid var(--sh-hairline) !important;
+  border-radius: 2px !important;
+  box-shadow: none !important;
+}
+
+/* Bandeau d'appel à contribution final avant le footer */
+.ed-cta-band {
+  background: var(--sh-forest-deep);
+  color: var(--sh-parchment);
+  padding-block: clamp(4rem, 7vw, 5.75rem);
+  border-top: 1px solid rgba(198, 164, 110, 0.28);
+}
+
+.ed-cta-band-inner {
+  display: grid;
+  grid-template-columns: 1.3fr auto;
+  gap: 2.5rem;
+  align-items: center;
+}
+
+.ed-cta-band h2 {
+  font-family: var(--sh-serif);
+  font-size: clamp(1.9rem, 3.2vw, 2.75rem);
+  font-weight: 400;
+  line-height: 1.15;
+  color: var(--sh-parchment) !important;
+  margin: 0.4rem 0 0;
+  max-width: 24ch;
+}
+
+.ed-cta-band h2 em {
+  font-style: italic;
+  color: var(--sh-brass-light);
+}
+
+.ed-cta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: center;
+}
+
+.ed-btn-brass {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.95rem 1.75rem;
+  background: var(--sh-brass-light);
+  color: var(--sh-forest-deep);
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  border: 1px solid var(--sh-brass-light);
+  cursor: pointer;
+  text-decoration: none;
+  transition: background-color 0.25s, border-color 0.25s;
+}
+
+.ed-btn-brass:hover {
+  background: #ffffff;
+  border-color: #ffffff;
+}
+
+.ed-btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.95rem 1.5rem;
+  background: transparent;
+  color: var(--sh-parchment);
+  font-size: 0.78rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  border: 1px solid rgba(246, 243, 236, 0.35);
+  text-decoration: none;
+  transition: border-color 0.25s, color 0.25s;
+}
+
+.ed-btn-ghost:hover {
+  border-color: var(--sh-parchment);
+  color: #ffffff;
+}
+
+@media (max-width: 960px) {
+  .ed-stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .ed-stat:nth-child(2) {
+    border-right: 0;
+  }
+  .ed-stat:nth-child(1),
+  .ed-stat:nth-child(2) {
+    border-bottom: 1px solid var(--sh-hairline);
+  }
+  .ed-split-grid,
+  .ed-fact-inner,
+  .ed-cta-band-inner {
+    grid-template-columns: 1fr;
+  }
+  .ed-fact-body {
+    border-left: 0;
+    border-top: 2px solid var(--sh-brass);
+    padding-left: 0;
+    padding-top: 1.25rem;
+  }
+}
+
+@media (max-width: 560px) {
+  .ed-stats-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* ==========================================================
+   PASSAGE HAUT CONTRASTE — VRAI RENDU AGENCE / LUXE ÉDITORIAL
+   (Zéro beige-sur-beige terne, zéro filet vert néon, noirs francs,
+    blancs purs, bandeau chiffres clés sombre pour casser le rythme)
+========================================================== */
+:root {
+  --sh-parchment: #FFFFFF;
+  --sh-stone: #ECE5D8;
+  --sh-paper: #FFFFFF;
+  --sh-ink: #111613;
+  --sh-ink-muted: #353D38;
+  --sh-forest: #12241C;
+  --sh-forest-deep: #0C1812;
+  --sh-brass: #8A6228;
+  --sh-brass-light: #DBB87A;
+  --sh-hairline: rgba(17, 22, 19, 0.18);
+  --sh-hairline-light: rgba(219, 184, 122, 0.24);
+}
+
+/* Header : blanc pur ultra-net, liens francs */
+#navbar,
+.glass-nav {
+  background: #FFFFFF !important;
+  border-bottom: 1px solid rgba(17, 22, 19, 0.16) !important;
+  box-shadow: 0 4px 24px rgba(12, 24, 18, 0.06) !important;
+}
+
+#navbar .nav-link,
+#navbar ul > li > a {
+  color: #111613 !important;
+  font-weight: 600 !important;
+}
+
+#navbar .nav-link:hover,
+#navbar ul > li > a:hover {
+  color: var(--sh-brass) !important;
+}
+
+/* Bandeau chiffres clés : FOND VERT SOMBRE + CHIFFRES BLANCS NETS */
+.ed-stats-bar {
+  background: var(--sh-forest) !important;
+  border-top: 0 !important;
+  border-bottom: 1px solid rgba(219, 184, 122, 0.25) !important;
+}
+
+.ed-stat {
+  border-right: 1px solid rgba(255, 255, 255, 0.14) !important;
+  padding: 2.35rem 1.5rem !important;
+}
+
+.ed-stat-num {
+  color: #FFFFFF !important;
+  font-weight: 500 !important;
+}
+
+.ed-stat-label {
+  color: var(--sh-brass-light) !important;
+  font-weight: 600 !important;
+}
+
+/* Notre Héritage : fond blanc pur, titres noirs tranchés */
+.ed-section {
+  background: #FFFFFF !important;
+}
+
+.ed-kicker {
+  color: var(--sh-brass) !important;
+  font-weight: 700 !important;
+}
+
+.ed-section-title,
+.ed-split-title {
+  color: #111613 !important;
+  font-weight: 500 !important;
+}
+
+.ed-section-desc,
+.ed-split-text {
+  color: #353D38 !important;
+}
+
+.ed-pillar-card {
+  box-shadow: 0 18px 40px rgba(12, 24, 18, 0.16) !important;
+}
+
+/* Bloc 50/50 : pierre chaude contrastée vs blanc */
+.ed-split {
+  background: #ECE5D8 !important;
+  border-top: 1px solid rgba(17, 22, 19, 0.14) !important;
+  border-bottom: 1px solid rgba(17, 22, 19, 0.14) !important;
+}
+
+.ed-split-media {
+  box-shadow: 0 22px 48px rgba(12, 24, 18, 0.18) !important;
+}
+
+/* Le Saviez-vous : fond blanc pur, filet or foncé net */
+.ed-fact-band {
+  background: #FFFFFF !important;
+  border-bottom: 1px solid rgba(17, 22, 19, 0.14) !important;
+}
+
+.ed-fact-body {
+  border-left: 3px solid var(--sh-brass) !important;
+}
+
+.ed-fact-body p {
+  color: #111613 !important;
+}
+
+/* Carte interactive : filet net */
+.ed-map-frame {
+  background: #FFFFFF !important;
+  border: 1px solid rgba(17, 22, 19, 0.22) !important;
+  box-shadow: 0 16px 38px rgba(12, 24, 18, 0.08) !important;
+}
+
+/* Bandeau d'appel à contribution + Footer : CONTINUITÉ NOIRE-VERT SANS BARRE NÉON */
+.ed-cta-band {
+  background: var(--sh-forest-deep) !important;
+  border-top: 0 !important;
+  border-bottom: 1px solid rgba(219, 184, 122, 0.24) !important;
+}
+
+.ed-cta-band h2 {
+  color: #FFFFFF !important;
+}
+
+footer.bg-emerald-950,
+footer {
+  background-color: var(--sh-forest-deep) !important;
+  border-top: 0 !important;
+  color: rgba(255, 255, 255, 0.88) !important;
+}
+
+/* Supprime la bordure vert néon Tailwind (border-emerald-*) sur le footer */
+footer.border-t,
+footer[class*="border-emerald"],
+footer > div[class*="border-emerald"] {
+  border-top-color: rgba(219, 184, 122, 0.18) !important;
+  border-color: rgba(219, 184, 122, 0.18) !important;
+}
+
+footer p,
+footer li,
+footer a {
+  color: rgba(244, 241, 234, 0.86) !important;
+}
+
+footer a:hover {
+  color: var(--sh-brass-light) !important;
+}
+
+footer h4 {
+  color: var(--sh-brass-light) !important;
+}
+
+footer .sh-brand-mark {
+  color: #FFFFFF !important;
+}
+
+footer .text-white,
+footer h4.font-serif {
+  color: #FFFFFF !important;
+}
+
+/* Mobile menu fond blanc pur opaque */
+#mobile-menu,
+#mobile-menu > div {
+  background-color: #FFFFFF !important;
+}
+
+#mobile-menu a,
+#mobile-menu button {
+  color: #111613 !important;
+}
+
+/* ==========================================================
+   PALETTE HARMONISÉE FINALE — 1 TOILE UNIQUE + 1 ANCRE SOMBRE
+   Fin du patchwork vert / blanc / beige :
+   - Toile unique lumineuse sur tout le corps : #FAF8F4
+   - Séparations par filets fins 1px (jamais de blocs colorés)
+   - Ancre vert forêt profond réservée au bas de page : #112119
+========================================================== */
+:root {
+  --sh-canvas: #FAF8F4;
+  --sh-ink: #111613;
+  --sh-ink-muted: #3A423D;
+  --sh-forest: #112119;
+  --sh-forest-deep: #112119;
+  --sh-brass: #8A6228;
+  --sh-brass-light: #DBB87A;
+  --sh-rule: rgba(17, 22, 19, 0.14);
+}
+
+html,
+body,
+#navbar,
+.glass-nav,
+#mobile-menu,
+#mobile-menu > div,
+.ed-stats-bar,
+.ed-section,
+.ed-split,
+.ed-fact-band {
+  background-color: var(--sh-canvas) !important;
+  background: var(--sh-canvas) !important;
+}
+
+#navbar,
+.glass-nav {
+  border-bottom: 1px solid var(--sh-rule) !important;
+  box-shadow: none !important;
+}
+
+/* Chiffres clés : intégrés à la toile unique, filets fins */
+.ed-stats-bar {
+  border-top: 0 !important;
+  border-bottom: 1px solid var(--sh-rule) !important;
+}
+
+.ed-stat {
+  border-right: 1px solid var(--sh-rule) !important;
+}
+
+.ed-stat:last-child {
+  border-right: 0 !important;
+}
+
+.ed-stat-num {
+  color: var(--sh-forest) !important;
+}
+
+.ed-stat-label {
+  color: var(--sh-brass) !important;
+}
+
+/* Bloc 50/50 : même toile unique, séparé par un filet */
+.ed-split {
+  border-top: 1px solid var(--sh-rule) !important;
+  border-bottom: 1px solid var(--sh-rule) !important;
+}
+
+.ed-split-media {
+  box-shadow: none !important;
+}
+
+/* Cartes Notre Héritage : nettes sur toile unique */
+.ed-pillar-card {
+  box-shadow: none !important;
+}
+
+/* Le Saviez-vous : même toile unique */
+.ed-fact-band {
+  border-bottom: 1px solid var(--sh-rule) !important;
+}
+
+/* Carte interactive : seul écrin blanc pur posé sur la toile ivoire */
+.ed-map-frame {
+  background: #FFFFFF !important;
+  border: 1px solid var(--sh-rule) !important;
+  box-shadow: none !important;
+}
+
+/* Bas de page unifié (CTA + Footer dans le même vert forêt profond) */
+.ed-cta-band,
+footer.bg-emerald-950,
+footer {
+  background: var(--sh-forest) !important;
+  background-color: var(--sh-forest) !important;
+}
+
+.ed-cta-band {
+  border-top: 0 !important;
+  border-bottom: 1px solid rgba(219, 184, 122, 0.22) !important;
+}
+
+footer {
+  border-top: 0 !important;
+}
+
+/* ==========================================================
+   ALIGNMENT EXACT SUR LA MAQUETTE D'HIER SOIR (port 8765)
+   Palette exacte :
+   - Lin        : #F6F3EC
+   - Pierre     : #ECE6DA
+   - Papier     : #FBF9F5
+   - Encre      : #1C211D
+   - Encre douce: #515852
+   - Vert Ségala: #1F352B
+   - Vert profond: #15241D
+   - Laiton     : #9A7440
+   - Laiton clair: #C6A46E
+   - Filet      : rgba(28, 33, 29, 0.14)
+========================================================== */
+:root {
+  --sh-parchment: #F6F3EC;
+  --sh-stone: #ECE6DA;
+  --sh-paper: #FBF9F5;
+  --sh-canvas: #F6F3EC;
+  --sh-ink: #1C211D;
+  --sh-ink-muted: #515852;
+  --sh-forest: #1F352B;
+  --sh-forest-deep: #15241D;
+  --sh-brass: #9A7440;
+  --sh-brass-light: #C6A46E;
+  --sh-hairline: rgba(28, 33, 29, 0.14);
+  --sh-hairline-light: rgba(246, 243, 236, 0.18);
+  --sh-rule: rgba(28, 33, 29, 0.14);
+}
+
+html,
+body,
+#navbar,
+.glass-nav,
+#mobile-menu,
+#mobile-menu > div {
+  background: #F6F3EC !important;
+  background-color: #F6F3EC !important;
+  color: #1C211D !important;
+}
+
+#navbar,
+.glass-nav {
+  border-bottom: 1px solid rgba(28, 33, 29, 0.14) !important;
+  box-shadow: none !important;
+}
+
+#navbar .nav-link,
+#navbar ul > li > a {
+  color: #1C211D !important;
+  font-weight: 500 !important;
+  font-size: 0.78rem !important;
+  letter-spacing: 0.11em !important;
+}
+
+#navbar .nav-link:hover,
+#navbar ul > li > a:hover {
+  color: #9A7440 !important;
+}
+
+#navbar ul > li > a[class*="bg-emerald"],
+#navbar a[class*="bg-emerald"] {
+  background: #1F352B !important;
+  color: #F6F3EC !important;
+  border: 1px solid rgba(198, 164, 110, 0.45) !important;
+}
+
+/* Chiffres clés : lin #F6F3EC + filets fins */
+.ed-stats-bar {
+  background: #F6F3EC !important;
+  border-top: 0 !important;
+  border-bottom: 1px solid rgba(28, 33, 29, 0.14) !important;
+}
+
+.ed-stat {
+  border-right: 1px solid rgba(28, 33, 29, 0.14) !important;
+}
+
+.ed-stat:last-child {
+  border-right: 0 !important;
+}
+
+.ed-stat-num {
+  color: #1C211D !important;
+  font-weight: 400 !important;
+}
+
+.ed-stat-label {
+  color: #9A7440 !important;
+  font-weight: 500 !important;
+}
+
+/* Notre Héritage : lin #F6F3EC, titres Cormorant 400 */
+.ed-section {
+  background: #F6F3EC !important;
+}
+
+.ed-kicker {
+  color: #9A7440 !important;
+  font-weight: 600 !important;
+}
+
+.ed-section-title,
+.ed-split-title,
+.ed-monograph-title {
+  color: #1C211D !important;
+  font-weight: 400 !important;
+}
+
+.ed-section-desc,
+.ed-split-text,
+.ed-monograph-standfirst {
+  color: #515852 !important;
+}
+
+/* Finition typographique exacte de la maquette : Cormorant Garamond 400 + Source Sans 3 */
+body, p, li, a, button, span {
+  font-family: 'Source Sans 3', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+h1, h2, h3, h4, blockquote, .font-serif, .ed-stat-num, .ed-pillar-index, .ed-monograph-standfirst, .ed-spec-row dd {
+  font-family: 'Cormorant Garamond', Georgia, 'Times New Roman', serif !important;
+  font-feature-settings: "liga" 1, "kern" 1;
+}
+
+.ed-hero h1 {
+  font-size: clamp(3.1rem, 7vw, 5.8rem) !important;
+  font-weight: 400 !important;
+  line-height: 0.98 !important;
+  letter-spacing: -0.015em !important;
+}
+
+.ed-section-title,
+.ed-split-title,
+.ed-monograph-title {
+  font-weight: 400 !important;
+  letter-spacing: -0.01em !important;
+  line-height: 1.06 !important;
+}
+
+.ed-pillar-card h3 {
+  font-weight: 400 !important;
+  line-height: 1.1 !important;
+}
+
+#navbar .nav-link,
+#navbar ul > li > a {
+  font-family: 'Source Sans 3', sans-serif !important;
+}
+
+/* Bloc 50/50 & Monographies Moulins : pierre #ECE6DA */
+.ed-split,
+.ed-monograph-wrap {
+  background: #ECE6DA !important;
+  border-top: 1px solid rgba(28, 33, 29, 0.14) !important;
+  border-bottom: 1px solid rgba(28, 33, 29, 0.14) !important;
+}
+
+/* Le Saviez-vous : lin #F6F3EC, filet laiton #9A7440 */
+.ed-fact-band {
+  background: #F6F3EC !important;
+  border-bottom: 1px solid rgba(28, 33, 29, 0.14) !important;
+}
+
+.ed-fact-head h2 {
+  color: #1F352B !important;
+}
+
+.ed-fact-body {
+  border-left: 2px solid #9A7440 !important;
+}
+
+.ed-fact-body p {
+  color: #1C211D !important;
+}
+
+/* Carte interactive & fiches techniques : papier #FBF9F5 + filet */
+.ed-map-frame,
+.ed-spec-card,
+.ed-note-box {
+  background: #FBF9F5 !important;
+  border: 1px solid rgba(28, 33, 29, 0.14) !important;
+  box-shadow: none !important;
+}
+
+/* CTA + Pied de page : Vert Ségala exact #1F352B de la maquette */
+.ed-cta-band,
+footer.bg-emerald-950,
+footer {
+  background: #1F352B !important;
+  background-color: #1F352B !important;
+  color: rgba(246, 243, 236, 0.88) !important;
+}
+
+.ed-cta-band {
+  border-top: 0 !important;
+  border-bottom: 1px solid rgba(246, 243, 236, 0.18) !important;
+}
+
+footer {
+  border-top: 0 !important;
+}
+
+footer h4 {
+  color: #C6A46E !important;
+  font-weight: 600 !important;
+}
+
+footer p,
+footer li,
+footer a {
+  color: rgba(246, 243, 236, 0.82) !important;
+}
+
+footer a:hover {
+  color: #FFFFFF !important;
+}
+
+footer a[class*="bg-emerald"] {
+  background: #C6A46E !important;
+  color: #15241D !important;
+  font-weight: 600 !important;
+}
+
+.ed-btn-brass {
+  background: #C6A46E !important;
+  border-color: #C6A46E !important;
+  color: #15241D !important;
+}
+
+.ed-btn-brass:hover {
+  background: #F6F3EC !important;
+  border-color: #F6F3EC !important;
+}
+
+/* ==========================================================
+   SECTION NATUREL / BOTANIQUE — HERBIER DE MUSÉE
+   (Revue du Patrimoine : filets laiton, planches propres,
+    typographie lisible, zéro barre vert vif, zéro ombre floue)
+========================================================== */
+#section-botanique {
+  background: #F6F3EC !important;
+}
+
+#section-botanique .border-l-4.border-emerald-500,
+#section-botanique [class*="border-emerald-500"] {
+  border-left: 2px solid #9A7440 !important;
+  border-color: #9A7440 !important;
+}
+
+#section-botanique h3 {
+  font-family: 'Cormorant Garamond', Georgia, serif !important;
+  font-weight: 400 !important;
+  font-size: clamp(2rem, 3.2vw, 2.75rem) !important;
+  line-height: 1.1 !important;
+  color: #1C211D !important;
+}
+
+#section-botanique .glass-card {
+  background: #FBF9F5 !important;
+  border: 1px solid rgba(28, 33, 29, 0.14) !important;
+  border-radius: 2px !important;
+  box-shadow: none !important;
+  min-height: 360px !important;
+}
+
+#section-botanique .glass-card:hover {
+  box-shadow: none !important;
+  border-color: rgba(154, 116, 64, 0.45) !important;
+}
+
+#section-botanique .glass-card h4 {
+  font-family: 'Cormorant Garamond', Georgia, serif !important;
+  font-weight: 400 !important;
+  font-size: clamp(2rem, 2.8vw, 2.6rem) !important;
+  line-height: 1.08 !important;
+  color: #1C211D !important;
+  margin-bottom: 1rem !important;
+}
+
+#section-botanique .glass-card span[class*="tracking-"] {
+  font-family: 'Source Sans 3', sans-serif !important;
+  font-size: 0.72rem !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.16em !important;
+  text-transform: uppercase !important;
+  color: #9A7440 !important;
+}
+
+#section-botanique .glass-card p {
+  font-family: 'Source Sans 3', sans-serif !important;
+  font-size: 1rem !important;
+  line-height: 1.72 !important;
+  color: #515852 !important;
+}
+
+#section-botanique .space-y-16 {
+  display: grid;
+  gap: 2.25rem !important;
+}
+
+#section-botanique section {
+  padding-block: clamp(3.5rem, 6vw, 5rem) !important;
+  border-bottom: 1px solid rgba(28, 33, 29, 0.1);
+}
+
+#section-botanique section:last-of-type {
+  border-bottom: 0;
+}
+
+/* ==========================================================
+   BOTANIQUE / NATUREL — HERO LUMINEUX & ZÉRO VERT PÂLE
+========================================================== */
+.sh-botanique-hero-scrim {
+  background: linear-gradient(
+    180deg,
+    rgba(21, 36, 29, 0.14) 0%,
+    rgba(21, 36, 29, 0.28) 52%,
+    rgba(21, 36, 29, 0.68) 100%
+  ) !important;
+}
+
+#section-botanique header {
+  background: #1F352B !important;
+}
+
+#section-botanique header img {
+  opacity: 1 !important;
+  object-position: center 42% !important;
+}
+
+#section-botanique header h2 {
+  color: #FBF9F5 !important;
+  text-shadow: 0 2px 24px rgba(10, 18, 14, 0.45) !important;
+}
+
+#section-botanique header p {
+  color: rgba(251, 249, 245, 0.94) !important;
+  text-shadow: 0 1px 14px rgba(10, 18, 14, 0.42) !important;
+}
+
+/* Suppression de tous les verts pâles Tailwind dans Naturel */
+#section-botanique [class*="bg-emerald-300"],
+#section-botanique [class*="bg-emerald-400"],
+#section-botanique [class*="bg-emerald-600"] {
+  background-color: #9A7440 !important;
+}
+
+#section-botanique [class*="bg-emerald-900/"] {
+  background-color: rgba(28, 33, 29, 0.08) !important;
+}
+
+#section-botanique [class*="border-emerald-100"],
+#section-botanique [class*="border-emerald-500"] {
+  border-color: rgba(154, 116, 64, 0.45) !important;
+}
+
+#section-botanique [class*="text-emerald-700"],
+#section-botanique [class*="text-emerald-800"] {
+  color: #1F352B !important;
+}
+
+/* Remplace le vert menthe artificiel bg-[#d0e6d6] par un vert Ségala profond qui contraste */
+#section-botanique section[class*="bg-[#d0e6d6]"],
+#section-botanique .bg-\[\#d0e6d6\] {
+  background-color: #22382C !important;
+  border-top: 1px solid rgba(198, 164, 110, 0.28) !important;
+  border-bottom: 1px solid rgba(198, 164, 110, 0.28) !important;
+}
+
+#section-botanique section[class*="bg-[#d0e6d6]"] h3,
+#section-botanique .bg-\[\#d0e6d6\] h3 {
+  color: #F6F3EC !important;
+}
+
+#section-botanique section[class*="bg-[#d0e6d6]"] .text-gray-500,
+#section-botanique .bg-\[\#d0e6d6\] .text-gray-500 {
+  color: #C6A46E !important;
+}
+
+#section-botanique section[class*="bg-emerald-900/5"] {
+  background-color: #D9DED2 !important;
+  border-top: 1px solid rgba(31, 53, 43, 0.14) !important;
+  border-bottom: 1px solid rgba(31, 53, 43, 0.14) !important;
+}
+
+/* ==========================================================
+   HARMONISATION GLOBALE — SUPPRESSION DES VERTS PÂLES / PASTEL
+   SUR TOUT LE SITE (Humain, Association, Blog, Généalogie, etc.)
+========================================================== */
+#main-content .bg-emerald-100,
+#main-content .bg-emerald-200 {
+  background-color: #ECE6DA !important;
+  color: #1F352B !important;
+  border: 1px solid rgba(154, 116, 64, 0.35) !important;
+}
+
+#main-content .bg-emerald-100:hover,
+#main-content .bg-emerald-200:hover {
+  background-color: #1F352B !important;
+  color: #F6F3EC !important;
+}
+
+#main-content .border-emerald-500,
+#main-content .border-emerald-400 {
+  border-color: #9A7440 !important;
+}
+
+#main-content .text-emerald-600,
+#main-content .text-emerald-700,
+#main-content .text-emerald-800 {
+  color: #1F352B !important;
+}
+
+#main-content .bg-emerald-600,
+#main-content .bg-emerald-500 {
+  background-color: #1F352B !important;
+  color: #F6F3EC !important;
+}
+
+#main-content .bg-emerald-400,
+#main-content .bg-emerald-300\/50 {
+  background-color: #9A7440 !important;
+}
+
+/* Badges de catégories Blog / Humain propres */
+#section-blog span.bg-emerald-100,
+#section-humain .bg-emerald-100 {
+  background-color: #ECE6DA !important;
+  color: #9A7440 !important;
+  border: 1px solid rgba(154, 116, 64, 0.35) !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.1em !important;
+}
+
+/* ==========================================================
+   FIX : blockquote > footer NE DOIT JAMAIS PRENDRE LE STYLE
+   DU PIED DE PAGE GLOBAL (bug Bernadette Benne dans Humain)
+========================================================== */
+blockquote footer,
+#main-content footer {
+  background: transparent !important;
+  background-color: transparent !important;
+  border: 0 !important;
+  padding: 0 !important;
+  color: #1C211D !important;
+}
+
+blockquote footer div,
+#main-content footer div {
+  color: #1C211D !important;
+}
+
+blockquote footer .text-stone-500,
+#main-content footer .text-stone-500 {
+  color: #515852 !important;
+}
+
+blockquote[class*="border-amber"] {
+  border-left: 2px solid #9A7440 !important;
+}
+
+blockquote i.fa-quote-left {
+  color: rgba(154, 116, 64, 0.25) !important;
+}
+
+#section-humain a[href="bernadette_benne.html"] {
+  background: transparent !important;
+  border: 0 !important;
+  border-bottom: 1px solid #9A7440 !important;
+  border-radius: 0 !important;
+  padding: 0.25rem 0 !important;
+  color: #1F352B !important;
+  font-size: 0.78rem !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.12em !important;
+  text-transform: uppercase !important;
+}
+
+#section-humain a[href="bernadette_benne.html"]:hover {
+  background: transparent !important;
+  color: #9A7440 !important;
+}
+
+/* ==========================================================
+   GÉNÉALOGIE — EN-TÊTE ÉDITORIAL SPLIT + SOMMAIRE SOBRE
+========================================================== */
+#section-genealogie-initiation {
+  background: #F6F3EC !important;
+}
+
+.ed-gen-hero {
+  background: #ECE6DA;
+  border-bottom: 1px solid rgba(28, 33, 29, 0.14);
+  padding-top: clamp(3rem, 5vw, 4.5rem);
+  padding-bottom: 0;
+}
+
+.ed-gen-split {
+  display: grid;
+  grid-template-columns: 1.08fr 0.92fr;
+  gap: clamp(2rem, 5vw, 4.5rem);
+  align-items: center;
+  padding-bottom: clamp(2.5rem, 4.5vw, 3.75rem);
+}
+
+.ed-gen-media {
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: #15241D;
+  border: 1px solid rgba(28, 33, 29, 0.12);
+}
+
+.ed-gen-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.ed-gen-title {
+  font-family: 'Cormorant Garamond', Georgia, serif !important;
+  font-size: clamp(2.5rem, 4.6vw, 4rem) !important;
+  font-weight: 400 !important;
+  line-height: 1.02 !important;
+  color: #1C211D !important;
+  margin: 0 0 1.25rem !important;
+}
+
+.ed-gen-title em {
+  font-style: italic;
+  color: #1F352B;
+}
+
+.ed-gen-lead {
+  font-family: 'Cormorant Garamond', Georgia, serif !important;
+  font-size: 1.32rem !important;
+  font-style: italic;
+  line-height: 1.48 !important;
+  color: #515852 !important;
+  margin: 0 0 1.75rem !important;
+  max-width: 44ch;
+}
+
+.ed-gen-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.35rem;
+  margin-bottom: 1.5rem;
+}
+
+.ed-btn-forest {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.85rem 1.55rem;
+  background: #1F352B;
+  color: #F6F3EC;
+  border: 1px solid #1F352B;
+  font-family: 'Source Sans 3', sans-serif !important;
+  font-size: 0.76rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.13em;
+  cursor: pointer;
+  transition: background-color 0.25s, color 0.25s, border-color 0.25s;
+}
+
+.ed-btn-forest:hover {
+  background: #9A7440;
+  border-color: #9A7440;
+  color: #FFFFFF;
+}
+
+.ed-gen-related {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  padding-top: 1.15rem;
+  border-top: 1px solid rgba(28, 33, 29, 0.14);
+  font-size: 0.8rem;
+  color: #515852;
+}
+
+.ed-gen-related button {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #1F352B;
+  text-decoration: underline;
+  text-decoration-color: rgba(154, 116, 64, 0.55);
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.ed-gen-related button:hover {
+  color: #9A7440;
+}
+
+.ed-gen-toc {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.25rem 2.25rem;
+  padding: 1.1rem 0;
+  border-top: 1px solid rgba(28, 33, 29, 0.14);
+}
+
+.ed-gen-toc button {
+  background: transparent;
+  border: 0;
+  padding: 0.35rem 0;
+  font-family: 'Source Sans 3', sans-serif !important;
+  font-size: 0.74rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.13em;
+  color: #1C211D;
+  cursor: pointer;
+  border-bottom: 1px solid transparent;
+  transition: color 0.2s, border-color 0.2s;
+}
+
+.ed-gen-toc button:hover {
+  color: #9A7440;
+  border-bottom-color: #9A7440;
+}
+
+/* Harmonisation des cartes internes de la section Généalogie */
+#section-genealogie-initiation .rounded-2xl,
+#section-genealogie-initiation .rounded-xl {
+  border-radius: 2px !important;
+}
+
+#section-genealogie-initiation .shadow-lg,
+#section-genealogie-initiation .shadow-xl {
+  box-shadow: none !important;
+}
+
+@media (max-width: 960px) {
+  .ed-gen-split {
+    grid-template-columns: 1fr;
+  }
+  .ed-gen-toc {
+    justify-content: flex-start;
+    gap: 0.35rem 1.25rem;
+  }
+}
+
+/* ==========================================================
+   LISIBILITÉ RENFORCÉE — GÉNÉALOGIE / MÉTHODE PAS À PAS
+   (Confort de lecture WCAG AAA pour malvoyants / seniors)
+========================================================== */
+#section-genealogie-initiation p,
+#section-genealogie-initiation li,
+#section-genealogie-initiation dd,
+#section-genealogie-initiation label {
+  color: #1A201C !important;
+  font-size: 1.05rem !important;
+  line-height: 1.72 !important;
+  font-weight: 400 !important;
+}
+
+#section-genealogie-initiation .text-stone-400,
+#section-genealogie-initiation .text-stone-500,
+#section-genealogie-initiation .text-stone-600,
+#section-genealogie-initiation .text-stone-700,
+#section-genealogie-initiation .text-gray-500,
+#section-genealogie-initiation .text-gray-600,
+#section-genealogie-initiation .text-emerald-900\/60,
+#section-genealogie-initiation .text-emerald-900\/70 {
+  color: #262E29 !important;
+}
+
+#section-genealogie-initiation .text-bronze-400,
+#section-genealogie-initiation .text-bronze-500,
+#section-genealogie-initiation .text-bronze-600,
+#section-genealogie-initiation .text-bronze-700,
+#section-genealogie-initiation .text-amber-700,
+#section-genealogie-initiation .text-amber-800 {
+  color: #6F4D1B !important;
+  font-weight: 600 !important;
+}
+
+#section-genealogie-initiation .text-sm,
+#section-genealogie-initiation .text-xs {
+  font-size: 0.94rem !important;
+  line-height: 1.62 !important;
+}
+
+#init-etapes h3,
+#init-etapes h4,
+#section-genealogie-initiation h3,
+#section-genealogie-initiation h4 {
+  color: #111613 !important;
+  font-weight: 500 !important;
+}
+
+/* Badges numérotés des 5 étapes bien contrastés */
+#init-etapes span[class*="rounded-full"],
+#init-etapes div[class*="rounded-full"] {
+  background-color: #1F352B !important;
+  color: #FFFFFF !important;
+  font-weight: 700 !important;
+}
+
+/* Conserve le contraste blanc sur les boutons sombres */
+#section-genealogie-initiation .ed-btn-forest,
+#section-genealogie-initiation button.bg-emerald-900,
+#section-genealogie-initiation a.bg-emerald-900 {
+  color: #FFFFFF !important;
+}
+
+/* Garde-fou : texte clair préservé sur les éventuels blocs sombres */
+#section-genealogie-initiation .bg-emerald-900 p,
+#section-genealogie-initiation .bg-emerald-950 p,
+#section-genealogie-initiation .bg-stone-900 p,
+#section-genealogie-initiation .bg-emerald-900 li,
+#section-genealogie-initiation .bg-emerald-950 li {
+  color: #F6F3EC !important;
+}
+
+/* ==========================================================
+   D'ANTAN / MÉMOIRE — GALERIE EXPOSITION DE MUSÉE
+   (Passe-partout papier #FBF9F5 + numérotation PL. 01 → PL. 55)
+========================================================== */
+#section-memoire {
+  background: #F6F3EC !important;
+}
+
+.ed-memoire-hint {
+  font-size: 0.9rem;
+  color: #515852;
+  margin: 0;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(28, 33, 29, 0.14);
+}
+
+#section-memoire main > div.grid {
+  counter-reset: archive-plate;
+  gap: 2.25rem !important;
+}
+
+#section-memoire main > div.grid > div.group {
+  counter-increment: archive-plate;
+  background: #FBF9F5 !important;
+  border: 1px solid rgba(28, 33, 29, 0.15) !important;
+  border-radius: 0 !important;
+  box-shadow: 0 10px 26px rgba(21, 36, 29, 0.06) !important;
+  padding: 14px 14px 44px 14px !important;
+  aspect-ratio: auto !important;
+  filter: none !important;
+  overflow: visible !important;
+  transition: transform 0.35s var(--sh-ease), border-color 0.35s var(--sh-ease), box-shadow 0.35s var(--sh-ease) !important;
+}
+
+#section-memoire main > div.grid > div.group:hover {
+  transform: translateY(-4px) !important;
+  border-color: #9A7440 !important;
+  box-shadow: 0 18px 38px rgba(21, 36, 29, 0.12) !important;
+}
+
+#section-memoire main > div.grid > div.group > img {
+  position: relative !important;
+  inset: auto !important;
+  width: 100% !important;
+  aspect-ratio: 4 / 3 !important;
+  height: auto !important;
+  object-fit: cover !important;
+  display: block !important;
+  filter: contrast(1.04) saturate(0.92);
+  border: 1px solid rgba(28, 33, 29, 0.08);
+  transition: transform 0.6s var(--sh-ease), filter 0.4s var(--sh-ease) !important;
+}
+
+#section-memoire main > div.grid > div.group:hover > img {
+  transform: scale(1.015) !important;
+  filter: contrast(1.06) saturate(1);
+}
+
+#section-memoire main > div.grid > div.group > div {
+  display: none !important;
+}
+
+#section-memoire main > div.grid > div.group::after {
+  content: "PL. " counter(archive-plate, decimal-leading-zero);
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 13px;
+  font-family: 'Source Sans 3', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #9A7440;
+  text-align: center;
+}
+
+/* ==========================================================
+   SECTION BÂTI — HARMONISATION COMPLÈTE (MOULINS, FOURS,
+   CHÂTEAUX, PETIT PATRIMOINE VERNACULAIRE)
+========================================================== */
+[id^="section-bati-"] {
+  background: #F6F3EC !important;
+  color: #1C211D !important;
+}
+
+[id^="section-bati-"] main h2,
+[id^="section-bati-"] main h3,
+[id^="section-bati-"] main h4 {
+  font-family: 'Cormorant Garamond', Georgia, serif !important;
+  font-weight: 400 !important;
+  color: #1C211D !important;
+}
+
+[id^="section-bati-"] main p {
+  font-family: 'Source Sans 3', sans-serif !important;
+  color: #3A423D !important;
+  line-height: 1.72 !important;
+}
+
+/* Cartes de la grille des Moulins, Fours & Châteaux */
+[id^="section-bati-"] .group > div.aspect-\[4\/3\] {
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  border: 1px solid rgba(28, 33, 29, 0.14) !important;
+  background: #FBF9F5 !important;
+  padding: 8px !important;
+}
+
+[id^="section-bati-"] .group:hover > div.aspect-\[4\/3\] {
+  border-color: #9A7440 !important;
+}
+
+[id^="section-bati-"] .group > h3 {
+  font-size: 1.72rem !important;
+  line-height: 1.12 !important;
+  margin-top: 0.9rem !important;
+  color: #1C211D !important;
+  transition: color 0.25s !important;
+}
+
+[id^="section-bati-"] .group:hover > h3 {
+  color: #9A7440 !important;
+}
+
+[id^="section-bati-"] .group > p {
+  font-size: 0.94rem !important;
+  color: #515852 !important;
+  margin-top: 0.35rem !important;
+}
+
+/* Harmonisation des cartes blanches / vernaculaires */
+[id^="section-bati-"] .bg-white,
+[id^="section-bati-"] .glass-card {
+  background: #FBF9F5 !important;
+  border: 1px solid rgba(28, 33, 29, 0.14) !important;
+  border-radius: 2px !important;
+  box-shadow: none !important;
+}
+
+[id^="section-bati-"] .rounded-2xl,
+[id^="section-bati-"] .rounded-3xl {
+  border-radius: 2px !important;
+}
+
+/* Boutons flottants "Retour" dans les sous-vues Bâti → sobres */
+[id^="section-bati-"] .fixed.top-24.left-6 button {
+  background: #FBF9F5 !important;
+  border: 1px solid rgba(28, 33, 29, 0.2) !important;
+  border-radius: 2px !important;
+  color: #1F352B !important;
+  font-size: 0.72rem !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.14em !important;
+  box-shadow: 0 4px 14px rgba(21, 36, 29, 0.08) !important;
+}
+
+[id^="section-bati-"] .fixed.top-24.left-6 button:hover {
+  border-color: #9A7440 !important;
+  color: #9A7440 !important;
+}
+
+/* ==========================================================
+   SECTION HUMAIN — HARMONISATION REVUE DU PATRIMOINE
+   (Mêmes fonds lin/pierre, filet laiton, citations lisibles)
+========================================================== */
+#section-humain {
+  background: #F6F3EC !important;
+}
+
+#section-humain > div.grid {
+  max-width: 1240px;
+  margin-inline: auto;
+  min-height: auto !important;
+  gap: clamp(2rem, 5vw, 4.5rem);
+  padding: clamp(3rem, 5vw, 4.5rem) clamp(1.25rem, 4vw, 3rem) clamp(4rem, 7vw, 6rem);
+  align-items: start;
+}
+
+#section-humain > div.grid > div:first-child {
+  background: #15241D !important;
+  border: 1px solid rgba(28, 33, 29, 0.14);
+  aspect-ratio: 4 / 5 !important;
+  height: auto !important;
+  min-height: 0 !important;
+  position: sticky;
+  top: 102px;
+  overflow: hidden;
+}
+
+#section-humain > div.grid > div:first-child img {
+  object-position: center center !important;
+  transform: none;
+}
+
+#section-humain > div.grid > div:nth-child(2) {
+  background: transparent !important;
+  padding: 0 !important;
+}
+
+#section-humain span.text-amber-700 {
+  font-family: 'Source Sans 3', sans-serif !important;
+  font-size: 0.74rem !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.18em !important;
+  color: #9A7440 !important;
+  margin-bottom: 1rem !important;
+}
+
+#section-humain span.bg-amber-700 {
+  background-color: #9A7440 !important;
+}
+
+#humain-recits {
+  font-family: 'Cormorant Garamond', Georgia, serif !important;
+  font-weight: 400 !important;
+  font-size: clamp(2.5rem, 4.2vw, 3.6rem) !important;
+  line-height: 1.04 !important;
+  color: #1C211D !important;
+  margin-bottom: 2.5rem !important;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid rgba(28, 33, 29, 0.14);
+}
+
+#section-humain blockquote {
+  background: #FBF9F5 !important;
+  border: 1px solid rgba(28, 33, 29, 0.12) !important;
+  border-left: 2px solid #9A7440 !important;
+  padding: 2rem 2.25rem !important;
+  margin: 0 !important;
+}
+
+#section-humain blockquote i.fa-quote-left {
+  display: none !important;
+}
+
+#section-humain blockquote p {
+  font-family: 'Cormorant Garamond', Georgia, serif !important;
+  font-size: clamp(1.3rem, 1.8vw, 1.58rem) !important;
+  font-style: italic !important;
+  line-height: 1.48 !important;
+  color: #1C211D !important;
+  margin-bottom: 1.5rem !important;
+}
+
+#section-humain blockquote footer {
+  background: transparent !important;
+  padding-top: 1.15rem !important;
+  border-top: 1px solid rgba(28, 33, 29, 0.1) !important;
+}
+
+#section-humain blockquote footer .w-12 {
+  border: 1px solid rgba(28, 33, 29, 0.18);
+}
+
+#section-humain .space-y-16 {
+  display: grid;
+  gap: 1.75rem !important;
+}
+
+@media (max-width: 1024px) {
+  #section-humain > div.grid > div:first-child {
+    position: static;
+    aspect-ratio: 4 / 3 !important;
+  }
+}
+
+/* ==========================================================
+   SECTION L'ASSOCIATION & CONTACT — HARMONISATION COMPLÈTE
+   (Bandeau Vert Ségala sobre, cartes papier #FBF9F5, filet
+    laiton, formulaire éditorial épuré)
+========================================================== */
+#section-association {
+  background: #F6F3EC !important;
+}
+
+#section-association > div.bg-emerald-900 {
+  background: #1F352B !important;
+  border-bottom: 1px solid rgba(198, 164, 110, 0.35) !important;
+  padding-top: 6rem !important;
+  padding-bottom: 8.5rem !important;
+}
+
+#section-association > div.bg-emerald-900 > div:first-child {
+  display: none !important;
+}
+
+#section-association > div.bg-emerald-900 h2 {
+  font-family: 'Cormorant Garamond', Georgia, serif !important;
+  font-weight: 400 !important;
+  font-size: clamp(2.8rem, 5vw, 4.4rem) !important;
+  color: #F6F3EC !important;
+  margin-bottom: 1rem !important;
+}
+
+#section-association > div.bg-emerald-900 p {
+  font-family: 'Source Sans 3', sans-serif !important;
+  color: rgba(246, 243, 236, 0.88) !important;
+  font-size: 1.12rem !important;
+  line-height: 1.65 !important;
+}
+
+#section-association main > div.grid > div {
+  background: #FBF9F5 !important;
+  border: 1px solid rgba(28, 33, 29, 0.14) !important;
+  border-top: 2px solid #9A7440 !important;
+  border-radius: 2px !important;
+  box-shadow: none !important;
+}
+
+#section-association main h3 {
+  font-family: 'Cormorant Garamond', Georgia, serif !important;
+  font-weight: 400 !important;
+  font-size: 2.2rem !important;
+  color: #1C211D !important;
+  margin-bottom: 1.5rem !important;
+}
+
+#section-association main p,
+#section-association main li {
+  font-family: 'Source Sans 3', sans-serif !important;
+  color: #3A423D !important;
+  line-height: 1.7 !important;
+}
+
+#section-association main ul li .rounded-full {
+  background: #ECE6DA !important;
+  color: #1F352B !important;
+  border: 1px solid rgba(154, 116, 64, 0.35) !important;
+  width: 38px;
+  height: 38px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+#section-association main ul li span.font-bold {
+  font-family: 'Cormorant Garamond', Georgia, serif !important;
+  font-size: 1.32rem !important;
+  font-weight: 600 !important;
+  color: #1C211D !important;
+  margin-bottom: 0.1rem;
+}
+
+/* Formulaire de contact sobre & net */
+#section-association input,
+#section-association textarea,
+#section-association select {
+  background: #FFFFFF !important;
+  border: 1px solid rgba(28, 33, 29, 0.2) !important;
+  border-radius: 2px !important;
+  color: #1C211D !important;
+  font-family: 'Source Sans 3', sans-serif !important;
+}
+
+#section-association input:focus,
+#section-association textarea:focus,
+#section-association select:focus {
+  border-color: #9A7440 !important;
+  box-shadow: 0 0 0 2px rgba(154, 116, 64, 0.18) !important;
+  outline: none !important;
+}
+
+#section-association label {
+  font-size: 0.76rem !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.12em !important;
+  text-transform: uppercase !important;
+  color: #515852 !important;
+}
+
+#section-association a[href="bulletin_adhesion.html"] {
+  background: transparent !important;
+  border: 1px solid #1F352B !important;
+  border-radius: 0 !important;
+  color: #1F352B !important;
+  font-size: 0.78rem !important;
+  font-weight: 600 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.12em !important;
+  padding: 0.85rem 1.5rem !important;
+}
+
+#section-association a[href="bulletin_adhesion.html"]:hover {
+  background: #1F352B !important;
+  color: #F6F3EC !important;
+}
+
+#section-association button[type="submit"] {
+  background: #1F352B !important;
+  color: #F6F3EC !important;
+  border: 1px solid #1F352B !important;
+  border-radius: 0 !important;
+  font-size: 0.8rem !important;
+  font-weight: 600 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.14em !important;
+  padding: 0.95rem 1.75rem !important;
+}
+
+#section-association button[type="submit"]:hover {
+  background: #9A7440 !important;
+  border-color: #9A7440 !important;
+  color: #FFFFFF !important;
+}
+
+/* ==========================================================
+   SECTION BLOG & AGENDA — HARMONISATION REVUE DU PATRIMOINE
+========================================================== */
+#section-blog {
+  background: #F6F3EC !important;
+}
+
+#section-blog > header {
+  background: #ECE6DA !important;
+  border-bottom: 1px solid rgba(28, 33, 29, 0.14) !important;
+  padding-top: 5.5rem !important;
+  padding-bottom: 4.5rem !important;
+}
+
+#section-blog > header span {
+  font-family: 'Source Sans 3', sans-serif !important;
+  color: #9A7440 !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.18em !important;
+}
+
+#section-blog > header h2 {
+  font-family: 'Cormorant Garamond', Georgia, serif !important;
+  font-weight: 400 !important;
+  font-size: clamp(2.8rem, 4.8vw, 4.2rem) !important;
+  color: #1C211D !important;
+  margin-bottom: 0.9rem !important;
+}
+
+#section-blog > header p {
+  font-family: 'Source Sans 3', sans-serif !important;
+  color: #515852 !important;
+  font-size: 1.08rem !important;
+}
+
+#section-blog article {
+  background: #FBF9F5 !important;
+  border: 1px solid rgba(28, 33, 29, 0.14) !important;
+  border-top: 2px solid #9A7440 !important;
+  border-radius: 2px !important;
+  box-shadow: none !important;
+}
+
+#section-blog article h3,
+#section-blog article h4 {
+  font-family: 'Cormorant Garamond', Georgia, serif !important;
+  font-weight: 400 !important;
+  color: #1C211D !important;
+}
+
+#section-blog article p,
+#section-blog article li {
+  font-family: 'Source Sans 3', sans-serif !important;
+  color: #3A423D !important;
+  line-height: 1.72 !important;
+}
+
+#section-blog article .bg-amber-100,
+#section-blog article .bg-emerald-100 {
+  background: #ECE6DA !important;
+  color: #1F352B !important;
+  border: 1px solid rgba(154, 116, 64, 0.4) !important;
+  border-radius: 2px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.1em !important;
+}
+
+#section-blog article .text-gray-400,
+#section-blog article .text-gray-500 {
+  color: #515852 !important;
+}
+
+#section-blog article a[class*="bg-emerald"],
+#section-blog article button[class*="bg-emerald"] {
+  background: #1F352B !important;
+  color: #F6F3EC !important;
+  border-radius: 0 !important;
+}

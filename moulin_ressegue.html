@@ -96,6 +96,7 @@
             transform: translateY(0);
         }
     </style>
+    <link rel="stylesheet" href="css/patrimoine-theme.css">
 </head>
 
 <body
@@ -106,16 +107,16 @@
         <div class="max-w-7xl mx-auto px-6 lg:px-12">
             <div class="flex justify-between items-center h-24">
                 <!-- Logo -->
-                <a href="index.html" class="flex items-center group gap-4">
-                    <div class="flex flex-col">
-                        <span
-                            class="font-serif text-lg text-emerald-950 tracking-tight leading-none group-hover:text-bronze-600 transition-colors duration-300">Saint
-                            Hilaire</span>
-                        <span
-                            class="text-[0.6rem] uppercase tracking-[0.2em] text-emerald-800/60 leading-none mt-1 group-hover:text-emerald-800 transition-colors">Patrimoine
-                            Bâti</span>
-                    </div>
-                </a>
+                <a href="index.html" class="flex items-center group gap-3"><svg class="sh-brand-mark" viewBox="0 0 48 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <path d="M5 33C5 21.402 13.507 10 24 10C34.493 10 43 21.402 43 33" stroke="#C6A46E" stroke-width="1.15" stroke-linecap="round"/>
+  <circle cx="29.5" cy="17.5" r="2.6" stroke="#C6A46E" stroke-width="1"/>
+  <path d="M18.5 29.5V22.5L22.5 18.2L26.5 22.5V29.5" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/>
+  <path d="M22.5 18.2V15.5M21.2 16.7H23.8" stroke="currentColor" stroke-width="1.05" stroke-linecap="round"/>
+  <path d="M21.5 29.5V26.2C21.5 25.4 21.95 24.8 22.5 24.8C23.05 24.8 23.5 25.4 23.5 26.2V29.5" stroke="currentColor" stroke-width="1"/>
+  <path d="M12.5 29.5V25.2L15.2 23.5L18.5 25.2" stroke="currentColor" stroke-width="1.05" stroke-linejoin="round"/>
+  <path d="M26.5 25.8L31.5 23.8L34.5 26.4V29.5" stroke="currentColor" stroke-width="1.05" stroke-linejoin="round"/>
+  <path d="M3 33C10 29.2 18 28.8 25 31.2C31.5 29.2 38.5 29.6 45 33" stroke="currentColor" stroke-width="1.05" stroke-linecap="round" opacity="0.88"/>
+</svg><span class="flex flex-col leading-none"><span class="font-serif text-[1.35rem] font-medium tracking-tight" style="color:var(--sh-ink)">Saint-Hilaire</span><span class="text-[0.6rem] uppercase tracking-[0.18em] mt-1" style="color:var(--sh-brass)">Patrimoine Bâti</span></span></a>
 
                 <!-- Desktop Menu -->
                 <ul
@@ -130,80 +131,75 @@
     </nav>
 
     <!-- CONTENT WRAPPER -->
-    <div id="main-content" class="pt-20">
-        <!-- Navigation Back -->
-        <div class="fixed top-24 left-6 z-50">
-            <a href="index.html#bati-moulins-general"
-                class="text-sm text-emerald-900/80 hover:text-emerald-950 transition-colors uppercase tracking-widest flex items-center gap-2 bg-white/50 backdrop-blur-sm px-4 py-2 rounded-full shadow-sm hover:shadow-md border border-white/20">
-                <span>←</span> Retour aux Moulins
-            </a>
-        </div>
+    <div id="main-content" style="padding-top: 78px;">
+        <section class="ed-monograph-wrap">
+            <div class="ed-container">
+                <a href="index.html#bati-moulins-general" class="ed-back-link">
+                    <span aria-hidden="true">←</span> Retour aux Moulins du Veyre
+                </a>
 
-        <!-- Header Hero -->
-        <header class="h-[60vh] relative flex items-center justify-center bg-emerald-950 overflow-hidden">
-            <!-- Background Image -->
-            <img src="images/ressegue1.jpg"
-                class="absolute inset-0 w-full h-full object-cover opacity-60 animate-slow-zoom"
-                alt="Moulin de la Ressègue"
-                onerror="this.onerror=null; this.parentElement.innerHTML='<div class=\'absolute inset-0 bg-stone-100 flex items-center justify-center italic text-stone-400 text-xl border-2 border-dashed border-stone-200\'>[Image: ressegue1.jpg]</div>'">
-
-            <div class="absolute inset-0 bg-gradient-to-b from-transparent to-alabaster-50"></div>
-
-            <div class="relative z-10 text-center text-white px-4 animate-fade-in-up mt-10">
-                <span
-                    class="text-bronze-400 font-bold tracking-[0.3em] text-xs uppercase mb-6 block border-b border-bronze-400/30 pb-4 inline-block">Patrimoine
-                    Hydraulique</span>
-                <h1 class="font-serif text-5xl md:text-7xl italic mb-6 font-medium text-alabaster-50">Le Moulin de la
-                    Ressègue
-                </h1>
-                <p class="text-xl font-light text-emerald-100 max-w-2xl mx-auto tracking-wide leading-loose">
-                    À la croisée des chemins et des histoires</p>
-            </div>
-        </header>
-
-        <main class="max-w-4xl mx-auto px-6 py-20">
-
-            <!-- Introduction -->
-            <div class="glass-card p-10 md:p-14 rounded-sm border-l-4 border-bronze-500 mb-20 reveal relative">
-                <i class="fas fa-history text-4xl text-bronze-500/20 absolute top-6 right-6"></i>
-                <p class="font-bold mb-4 uppercase text-xs tracking-[0.2em] text-bronze-600">Localisation & Évolution
-                </p>
-                <p class="mb-6 font-serif text-xl text-emerald-950 leading-relaxed">
-                    Le moulin se situe au niveau du pont de la RESSEGUE à l’intersection de 2 départements, 2 régions et
-                    3 communes.
-                </p>
-                <p class="text-emerald-900/70 font-light leading-loose text-justify">
-                    Après en 1921, le bâtiment initial a été agrandi (bâtiment qui forme la partie d’angle du moulin)
-                    avec un rouet supplémentaire. A ce temps, le moulin faisait l’huile et le grain (farine).
-                </p>
-            </div>
-
-            <!-- Main Content -->
-            <section class="mb-12 reveal">
-                <div
-                    class="prose prose-lg prose-emerald text-emerald-900/70 font-light leading-loose text-justify max-w-none">
-
-                    <h3 class="font-serif text-2xl text-emerald-950 italic mt-12 mb-6">L'anecdote historique</h3>
-
-                    <div class="bg-white p-8 border border-stone-100 shadow-lg relative my-8">
-                        <i class="fas fa-quote-left text-3xl text-bronze-500/20 absolute top-4 left-4"></i>
-                        <p class="italic text-emerald-900 leading-relaxed pt-4">
-                            Petite anecdote racontée par Gilbert ROUDIER, dès notre arrivée : « A l’époque du temps de
-                            la royauté la population masculine était censée faire les corvées de la commune. Il n’y
-                            avait pas de services, et les hommes passaient devant un docteur qui représentait la royauté
-                            et qui indiquait si tel ou tel était valide ou invalide. Le docteur de la royauté passait en
-                            revue des listes de 150 à 200 hommes. A cette époque les gens avaient beaucoup de handicaps.
-                            Il y avait bien des gaillards mais pas tant que ça. »
-                        </p>
+                <div class="ed-monograph-header">
+                    <div>
+                        <div class="ed-monograph-media">
+                            <img src="images/ressegue1.jpg" alt="Le Moulin de la Ressègue">
+                        </div>
+                        <p class="ed-monograph-caption">Le Moulin de la Ressègue — à la croisée des chemins et des histoires.</p>
                     </div>
 
-                    <p>Et dans cette liste, il y avait mentionné monsieur « X » de la RESSEGUE (Gilbert ne se souvient
-                        plus de son nom). Cette personne vivait dans le moulin de la RESSEGUE qui alors n’était pas
-                        comme aujourd’hui (moitié moins grand). Le bâtiment de cette époque avait déjà l’étang construit
-                        avec deux sorties d’eau.</p>
+                    <div>
+                        <p class="ed-monograph-meta-line">Dossier Patrimoine · Monographie n°02</p>
+                        <h1 class="ed-monograph-title">Le Moulin de la Ressègue</h1>
+                        <p class="ed-monograph-standfirst">
+                            Au niveau du pont de la Ressègue, à l'intersection de deux départements, deux régions et trois communes.
+                        </p>
+                    </div>
                 </div>
-            </section>
 
+                <div class="ed-monograph-grid">
+                    <article class="ed-prose">
+                        <p class="ed-dropcap">
+                            Le moulin se situe au niveau du pont de la Ressègue, à l'intersection de deux départements, deux régions et trois communes. En 1921, le bâtiment initial a été agrandi — la partie formant aujourd'hui l'angle du moulin — avec l'ajout d'un rouet supplémentaire. À ce temps, le moulin faisait l'huile et le grain (farine).
+                        </p>
+
+                        <h3>L'anecdote historique</h3>
+                        <blockquote class="ed-pull-quote">
+                            «&nbsp;À l'époque de la royauté, la population masculine était censée faire les corvées de la commune. Le docteur de la royauté passait en revue des listes de 150 à 200 hommes pour indiquer qui était valide ou invalide.&nbsp;»
+                        </blockquote>
+                        <p>
+                            Petite anecdote racontée par Gilbert Roudier dès notre arrivée : sur cette liste figurait mentionné monsieur «&nbsp;X&nbsp;» de la Ressègue. Il vivait dans le moulin de la Ressègue qui n'était alors pas comme aujourd'hui (moitié moins grand). Le bâtiment de cette époque avait déjà l'étang construit avec deux sorties d'eau.
+                        </p>
+                    </article>
+
+                    <aside class="ed-spec-card" aria-label="Fiche technique du Moulin de la Ressègue">
+                        <h2 class="ed-spec-card-title">Fiche technique</h2>
+                        <dl class="ed-spec-list">
+                            <div class="ed-spec-row">
+                                <dt>Situation géographique</dt>
+                                <dd>Pont de la Ressègue (2 départements, 2 régions, 3 communes)</dd>
+                            </div>
+                            <div class="ed-spec-row">
+                                <dt>Agrandissement notable</dt>
+                                <dd>1921 (aile d'angle &amp; second rouet)</dd>
+                            </div>
+                            <div class="ed-spec-row">
+                                <dt>Productions historiques</dt>
+                                <dd>Huile &amp; farine de grain</dd>
+                            </div>
+                            <div class="ed-spec-row">
+                                <dt>Ouvrage hydraulique</dt>
+                                <dd>Étang à deux sorties d'eau</dd>
+                            </div>
+                            <div class="ed-spec-row">
+                                <dt>Témoignage recueilli</dt>
+                                <dd>Gilbert Roudier</dd>
+                            </div>
+                        </dl>
+                    </aside>
+                </div>
+            </div>
+        </section>
+
+        <main class="max-w-4xl mx-auto px-6 py-16">
             <!-- Image Section -->
             <figure class="my-16 max-w-3xl mx-auto group reveal">
                 <div class="overflow-hidden rounded-sm shadow-2xl shadow-emerald-900/10">
@@ -839,7 +835,7 @@
         <div class="max-w-7xl mx-auto px-4 grid md:grid-cols-4 gap-12 mb-16 border-b border-gray-800 pb-16">
             <div class="col-span-1 md:col-span-2 pr-10">
                 <div class="flex items-center gap-3 mb-6">
-                    <img src="images/logo_sainthilaire46.jpg"
+                    <img src="images/logo_sainthilaire46_2026.jpg"
                         class="h-10 opacity-80 grayscale hover:grayscale-0 transition-all rounded"
                         onerror="this.style.display='none'">
                     <h4 class="text-white font-serif text-2xl italic">Saint Hilaire</h4>
@@ -876,13 +872,13 @@
                     class="text-white font-bold uppercase tracking-wider text-xs mb-8 border-b border-gray-800 pb-2 inline-block">
                     Légal & Contact</h4>
                 <ul class="space-y-4 text-sm">
-                    <li><a href="#" class="hover:text-emerald-400 transition-colors">Mentions Légales</a></li>
+                    <li><a href="#mentions-legales" onclick="event.preventDefault(); openShLegal('mentions')" class="transition-colors">Mentions légales</a></li>
                 </ul>
             </div>
         </div>
         <div
             class="flex flex-col md:flex-row justify-between items-center text-xs text-gray-600 max-w-7xl mx-auto px-4">
-            <p>&copy; 2025 Saint-Hilaire Mémoire & Patrimoine. Tous droits réservés.</p>
+            <p>&copy; 2026 Saint-Hilaire Mémoire & Patrimoine. Tous droits réservés.</p>
             <p class="mt-2 md:mt-0">Fait avec <i class="fas fa-heart text-red-900 mx-1"></i> pour le Lot</p>
         </div>
     </footer>
@@ -928,6 +924,58 @@
         }
     </script>
     <script data-goatcounter="https://sainthilaire46.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+
+<!-- Modale légale / RGPD (Revue du Patrimoine) -->
+<div class="sh-legal-backdrop" id="shLegalModal" role="dialog" aria-modal="true" aria-labelledby="shLegalTitle" aria-hidden="true">
+  <div class="sh-legal-dialog">
+    <button type="button" class="sh-legal-close" id="shLegalClose" aria-label="Fermer la fenêtre">&times;</button>
+    <h3 id="shLegalTitle">Mentions légales</h3>
+    <div id="shLegalBody"></div>
+  </div>
+</div>
+<script>
+(function(){
+  const modal = document.getElementById('shLegalModal');
+  const title = document.getElementById('shLegalTitle');
+  const body = document.getElementById('shLegalBody');
+  const closeBtn = document.getElementById('shLegalClose');
+  const content = {
+    mentions: {
+      title: 'Mentions légales',
+      html: '<p><strong>Éditeur :</strong> Association Saint-Hilaire — Mémoire &amp; Patrimoine (46210 Saint-Hilaire, Lot, France).</p><p><strong>Directeur de la publication :</strong> Président(e) de l’association — coordonnées à compléter avant mise en ligne.</p><p><strong>Hébergement :</strong> GitHub Pages (GitHub, Inc., 88 Colin P Kelly Jr St, San Francisco, CA 94107, États-Unis).</p><p><strong>Propriété intellectuelle :</strong> Les textes, photographies d’archives et documents présentés sur ce site sont la propriété de l’association ou de leurs ayants droit. Toute reproduction sans autorisation est interdite.</p>'
+    },
+    rgpd: {
+      title: 'Politique de confidentialité (RGPD)',
+      html: '<p>Les informations transmises via le formulaire de contact (nom, adresse e-mail, message) servent uniquement à répondre à votre demande et ne sont ni cédées ni revendues à des tiers.</p><p>Conformément au Règlement Général sur la Protection des Données (RGPD), vous disposez d’un droit d’accès, de rectification et de suppression de vos données en écrivant à l’association.</p>'
+    }
+  };
+  window.openShLegal = function(kind) {
+    const data = content[kind] || content.mentions;
+    title.textContent = data.title;
+    body.innerHTML = data.html;
+    modal.classList.add('is-open');
+    modal.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+  };
+  function closeShLegal() {
+    modal.classList.remove('is-open');
+    modal.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+  }
+  closeBtn.addEventListener('click', closeShLegal);
+  modal.addEventListener('click', function(e){ if (e.target === modal) closeShLegal(); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && modal.classList.contains('is-open')) closeShLegal(); });
+  if (typeof showSection === 'function') {
+    window.addEventListener('hashchange', function() {
+      const id = (location.hash || '').replace(/^#/, '');
+      if (id && document.getElementById('section-' + id)) {
+        showSection(id);
+      }
+    });
+  }
+})();
+</script>
+
 </body>
 
 </html>

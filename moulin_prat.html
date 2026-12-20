@@ -96,6 +96,7 @@
             transform: translateY(0);
         }
     </style>
+    <link rel="stylesheet" href="css/patrimoine-theme.css">
 </head>
 
 <body
@@ -106,16 +107,16 @@
         <div class="max-w-7xl mx-auto px-6 lg:px-12">
             <div class="flex justify-between items-center h-24">
                 <!-- Logo -->
-                <a href="index.html" class="flex items-center group gap-4">
-                    <div class="flex flex-col">
-                        <span
-                            class="font-serif text-lg text-emerald-950 tracking-tight leading-none group-hover:text-bronze-600 transition-colors duration-300">Saint
-                            Hilaire</span>
-                        <span
-                            class="text-[0.6rem] uppercase tracking-[0.2em] text-emerald-800/60 leading-none mt-1 group-hover:text-emerald-800 transition-colors">Patrimoine
-                            Bâti</span>
-                    </div>
-                </a>
+                <a href="index.html" class="flex items-center group gap-3"><svg class="sh-brand-mark" viewBox="0 0 48 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <path d="M5 33C5 21.402 13.507 10 24 10C34.493 10 43 21.402 43 33" stroke="#C6A46E" stroke-width="1.15" stroke-linecap="round"/>
+  <circle cx="29.5" cy="17.5" r="2.6" stroke="#C6A46E" stroke-width="1"/>
+  <path d="M18.5 29.5V22.5L22.5 18.2L26.5 22.5V29.5" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/>
+  <path d="M22.5 18.2V15.5M21.2 16.7H23.8" stroke="currentColor" stroke-width="1.05" stroke-linecap="round"/>
+  <path d="M21.5 29.5V26.2C21.5 25.4 21.95 24.8 22.5 24.8C23.05 24.8 23.5 25.4 23.5 26.2V29.5" stroke="currentColor" stroke-width="1"/>
+  <path d="M12.5 29.5V25.2L15.2 23.5L18.5 25.2" stroke="currentColor" stroke-width="1.05" stroke-linejoin="round"/>
+  <path d="M26.5 25.8L31.5 23.8L34.5 26.4V29.5" stroke="currentColor" stroke-width="1.05" stroke-linejoin="round"/>
+  <path d="M3 33C10 29.2 18 28.8 25 31.2C31.5 29.2 38.5 29.6 45 33" stroke="currentColor" stroke-width="1.05" stroke-linecap="round" opacity="0.88"/>
+</svg><span class="flex flex-col leading-none"><span class="font-serif text-[1.35rem] font-medium tracking-tight" style="color:var(--sh-ink)">Saint-Hilaire</span><span class="text-[0.6rem] uppercase tracking-[0.18em] mt-1" style="color:var(--sh-brass)">Patrimoine Bâti</span></span></a>
 
                 <!-- Desktop Menu -->
                 <ul
@@ -130,123 +131,113 @@
     </nav>
 
     <!-- CONTENT WRAPPER -->
-    <div id="main-content" class="pt-20">
-        <!-- Navigation Back -->
-        <div class="fixed top-24 left-6 z-50">
-            <a href="index.html#bati-moulins-general"
-                class="text-sm text-emerald-900/80 hover:text-emerald-950 transition-colors uppercase tracking-widest flex items-center gap-2 bg-white/50 backdrop-blur-sm px-4 py-2 rounded-full shadow-sm hover:shadow-md border border-white/20">
-                <span>←</span> Retour aux Moulins
-            </a>
-        </div>
+    <div id="main-content" style="padding-top: 78px;">
+        <section class="ed-monograph-wrap">
+            <div class="ed-container">
+                <a href="index.html#bati-moulins-general" class="ed-back-link">
+                    <span aria-hidden="true">←</span> Retour aux Moulins du Veyre
+                </a>
 
-        <!-- Header Hero -->
-        <header class="h-[60vh] relative flex items-center justify-center bg-emerald-950 overflow-hidden">
-            <!-- Background Image -->
-            <img src="images/prat1.jpg" class="absolute inset-0 w-full h-full object-cover opacity-60 animate-slow-zoom"
-                alt="Moulin du Prat"
-                onerror="this.onerror=null; this.parentElement.innerHTML='<div class=\'absolute inset-0 bg-stone-100 flex items-center justify-center italic text-stone-400 text-xl border-2 border-dashed border-stone-200\'>[Image: prat1.jpg]</div>'">
-
-            <div class="absolute inset-0 bg-gradient-to-b from-transparent to-alabaster-50"></div>
-
-            <div class="relative z-10 text-center text-white px-4 animate-fade-in-up mt-10">
-                <span
-                    class="text-bronze-400 font-bold tracking-[0.3em] text-xs uppercase mb-6 block border-b border-bronze-400/30 pb-4 inline-block">Patrimoine
-                    Hydraulique</span>
-                <h1 class="font-serif text-5xl md:text-7xl italic mb-6 font-medium text-alabaster-50">Le Moulin du Prat
-                </h1>
-                <p class="text-xl font-light text-emerald-100 max-w-2xl mx-auto tracking-wide leading-loose">
-                    Un témoin authentique de l'économie rurale du Ségala</p>
-            </div>
-        </header>
-
-        <main class="max-w-4xl mx-auto px-6 py-20">
-
-            <!-- Introduction -->
-            <div class="glass-card p-10 md:p-14 rounded-sm border-l-4 border-bronze-500 mb-20 reveal relative">
-                <i class="fas fa-water text-4xl text-bronze-500/20 absolute top-6 right-6"></i>
-                <p class="font-bold mb-4 uppercase text-xs tracking-[0.2em] text-bronze-600">Localisation & Histoire</p>
-                <p class="mb-6 font-serif text-xl text-emerald-950 leading-relaxed">
-                    Ce moulin a été construit vraisemblablement au milieu du 18ème siècle (1745 sur un linteau) est
-                    situé à BESSONIES sur l'OMBRE aux confins de Midi-Pyrénées, aux portes de l'Auvergne, dans un cadre
-                    rural très protégé. Il a cessé de fonctionner en 1990.
-                </p>
-            </div>
-
-            <!-- Main Content -->
-            <section class="mb-12 reveal">
-                <div
-                    class="prose prose-lg prose-emerald text-emerald-900/70 font-light leading-loose text-justify max-w-none">
-                    <p>Il est particulièrement représentatif de l'économie rurale du XIXème siècle et de la première
-                        partie du XXème siècle avec son équipement pour moudre les grains (seigle, sarrasin, maïs,
-                        avoine, orge) qui est encore en place. Dans le passé, il a été un moulin à huile. Il dégage une
-                        atmosphère exceptionnelle d'authenticité.</p>
-
-                    <h3 class="font-serif text-2xl text-emerald-950 italic mt-12 mb-6">Détails Techniques</h3>
-
-                    <p>Traditionnellement, le moulin du PRAT travaillait à façon en livrant avec une mule la farine chez
-                        les clients. La préoccupation permanente du meunier Persouyre était d'amener de l'eau à son
-                        moulin de sorte qu'à la prise de l'eau sur l'Ombre, il a fallu ajouter une prise d'eau sur le
-                        ruisseau de Broussil venant augmenter le débit du canal d'amenée dans le bief qui mesure 50
-                        mètres a une largeur allant en croissant d'un mètre cinquante jusqu'à neuf mètres.</p>
-
-                    <p>L'état général du bâtiment qui abrite le moulin est bon, il souffre cependant d'un état
-                        pathologique d'humidité. A proximité se trouvent une grange et un hangar.</p>
-                </div>
-
-                <figure class="my-16 max-w-3xl mx-auto group reveal">
-                    <div class="overflow-hidden rounded-sm shadow-2xl shadow-emerald-900/10">
-                        <img src="images/prat1.jpg" alt="Le Moulin du Prat"
-                            class="w-full hover-zoom-img transition-all duration-1000"
-                            onerror="this.onerror=null; this.parentElement.innerHTML='<div class=\'bg-stone-100 p-12 text-center italic text-stone-400 border-2 border-dashed border-stone-200\'>[Image: prat1.jpg]</div>'">
+                <div class="ed-monograph-header">
+                    <div>
+                        <div class="ed-monograph-media">
+                            <img src="images/prat1.jpg" alt="Le Moulin du Prat à Bessonies">
+                        </div>
+                        <p class="ed-monograph-caption">Le Moulin du Prat — patrimoine hydraulique préservé du Haut-Ségala.</p>
                     </div>
-                </figure>
 
-                <div
-                    class="prose prose-lg prose-emerald text-emerald-900/70 font-light leading-loose text-justify max-w-none reveal">
-                    <p>Le moulin est entraîné par un rouet volant en bois à cuillères (18) en excellent état qui tourne
-                        à la vitesse de 70 tours par minute. Il a été refait à l'identique en 2001. La partie motrice,
-                        bien conservée, est un témoin en état d’une technique traditionnelle simple et efficace. Sur
-                        deux paires de meules une seule fonctionne.</p>
-
-                    <p>L'ancienne huilerie a été transformée en pressoir à pomme avec un levier. L'équipement pour
-                        moudre les grains est encore en place, en bon état, notamment la trémie et son auget.</p>
-
-                    <p>Il y a encore, présente dans le moulin, une bluterie utilisée pour les céréales panifiables. La
-                        trompe en bois qui alimente en eau le rouet ainsi que les sommiers qui supportent les meules,
-                        ont été refaits. L'étang étant rempli en eau le moulin est susceptible de fonctionner.</p>
-
-                    <p>Le propriétaire, âgé, n'a pas de projet particulier si ce n'est de maintenir en état ce
-                        magnifique moulin. Sa famille porte un grand intérêt à ce lieu unique en Ségala. Il faudrait
-                        cependant faire le nécessaire pour conserver ce moulin en état de marche.</p>
-                </div>
-            </section>
-
-            <!-- La Trémie Section -->
-            <section class="mb-24 reveal">
-                <div class="bg-white p-10 shadow-xl shadow-emerald-900/5 border-t-4 border-emerald-500 mb-12">
-                    <h3 class="font-serif text-2xl text-emerald-950 italic mb-6">Le Saviez-vous ? La Trémie</h3>
-                    <div
-                        class="prose prose-lg prose-emerald text-emerald-900/70 font-light leading-loose text-justify max-w-none">
-                        <p>Cette sorte d’entonnoir positionné au dessus des meules à l’aide du berceau pouvait contenir
-                            environ 50 kg de blé (parfois plus encore). Le meunier déversait son blé dans la trémie et
-                            pouvait ainsi laisser travailler son moulin. Il pouvait vaquer à d’autres occupations, la
-                            sieste d’après les plus médisants.</p>
-
-                        <p>Pour rappeler aux étourdis le travail de mouture en cours, la trémie était équipée d’un
-                            système d’alarme simple mais efficace : une pelote de chiffons reliée à une ficelle
-                            maintenant une cloche. Lorsque la trémie était presque vide, la pelote était libérée faisant
-                            ainsi basculer la cloche.</p>
-
-                        <p>Celle-ci une fois actionnée appelait ou réveillait le meunier pour venir rajouter du grain ou
-                            arrêter sa roue. Des moulins auraient brûlé faute d’attention ! Tout le monde connaît la
-                            chanson : <span class="italic text-emerald-800">« Meunier tu dors, ton moulin va trop vite
-                                !...Meunier tu dors, ton moulin va trop fort ! »</span>. En effet faute de grain entre
-                            les meules, celles-ci s’emballaient. En se frottant l’une contre l’autre, elles créaient des
-                            gerbes d’étincelles pouvant communiquer le feu au moulin.</p>
+                    <div>
+                        <p class="ed-monograph-meta-line">Dossier Patrimoine · Monographie n°01</p>
+                        <h1 class="ed-monograph-title">Le Moulin du Prat</h1>
+                        <p class="ed-monograph-standfirst">
+                            Un témoin authentique de l'économie rurale du Ségala, implanté sur l'Ombre aux confins du Lot et de l'Auvergne.
+                        </p>
                     </div>
                 </div>
-            </section>
 
+                <div class="ed-monograph-grid">
+                    <article class="ed-prose">
+                        <p class="ed-dropcap">
+                            Ce moulin a été construit vraisemblablement au milieu du XVIII<sup>e</sup> siècle (daté de 1745 sur un linteau). Il est situé à Bessonies sur l'Ombre, aux confins de Midi-Pyrénées et aux portes de l'Auvergne, dans un cadre rural très protégé. Il a cessé de fonctionner en 1990.
+                        </p>
+                        <p>
+                            Il est particulièrement représentatif de l'économie rurale du XIX<sup>e</sup> siècle et de la première partie du XX<sup>e</sup> siècle avec son équipement pour moudre les grains (seigle, sarrasin, maïs, avoine, orge) qui est encore en place. Dans le passé, il a été un moulin à huile. Il dégage une atmosphère exceptionnelle d'authenticité.
+                        </p>
+
+                        <h3>Détails techniques</h3>
+                        <p>
+                            Traditionnellement, le moulin du Prat travaillait à façon en livrant avec une mule la farine chez les clients. La préoccupation permanente du meunier Persouyre était d'amener de l'eau à son moulin, de sorte qu'à la prise d'eau sur l'Ombre, il a fallu ajouter une prise d'eau sur le ruisseau de Broussil venant augmenter le débit du canal d'amenée dans le bief, qui mesure 50 mètres pour une largeur allant en croissant d'un mètre cinquante jusqu'à neuf mètres.
+                        </p>
+                        <p>
+                            L'état général du bâtiment qui abrite le moulin est bon ; il souffre cependant d'un état pathologique d'humidité. À proximité se trouvent une grange et un hangar.
+                        </p>
+
+                        <blockquote class="ed-pull-quote">
+                            «&nbsp;La partie motrice, bien conservée, est un témoin en état d'une technique traditionnelle simple et efficace.&nbsp;»
+                        </blockquote>
+
+                        <p>
+                            Le moulin est entraîné par un rouet volant en bois à 18 cuillères en excellent état qui tourne à la vitesse de 70 tours par minute. Il a été refait à l'identique en 2001. Sur deux paires de meules, une seule fonctionne.
+                        </p>
+                        <p>
+                            L'ancienne huilerie a été transformée en pressoir à pommes avec un levier. L'équipement pour moudre les grains est encore en place, en bon état, notamment la trémie et son auget. Il y a encore, présente dans le moulin, une bluterie utilisée pour les céréales panifiables. La trompe en bois qui alimente en eau le rouet ainsi que les sommiers qui supportent les meules ont été refaits. L'étang étant rempli d'eau, le moulin est susceptible de fonctionner.
+                        </p>
+                        <p>
+                            Le propriétaire, âgé, n'a pas de projet particulier si ce n'est de maintenir en état ce magnifique moulin. Sa famille porte un grand intérêt à ce lieu unique en Ségala.
+                        </p>
+
+                        <div class="ed-note-box">
+                            <h3>Le Saviez-vous&nbsp;? La Trémie</h3>
+                            <p>
+                                Cette sorte d'entonnoir positionné au-dessus des meules à l'aide du berceau pouvait contenir environ 50 kg de blé (parfois plus encore). Le meunier déversait son blé dans la trémie et pouvait ainsi laisser travailler son moulin tout en vaquant à d'autres occupations — la sieste d'après les plus médisants.
+                            </p>
+                            <p>
+                                Pour rappeler aux étourdis le travail de mouture en cours, la trémie était équipée d'un système d'alarme simple mais efficace : une pelote de chiffons reliée à une ficelle maintenant une cloche. Lorsque la trémie était presque vide, la pelote était libérée, faisant ainsi basculer la cloche.
+                            </p>
+                            <p style="margin-bottom:0;">
+                                Celle-ci appelait ou réveillait le meunier pour rajouter du grain ou arrêter sa roue : <em>«&nbsp;Meunier tu dors, ton moulin va trop vite…&nbsp;»</em> Faute de grain entre les meules, celles-ci s'emballaient et pouvaient provoquer des gerbes d'étincelles.
+                            </p>
+                        </div>
+                    </article>
+
+                    <aside class="ed-spec-card" aria-label="Fiche technique du Moulin du Prat">
+                        <h2 class="ed-spec-card-title">Fiche technique</h2>
+                        <dl class="ed-spec-list">
+                            <div class="ed-spec-row">
+                                <dt>Repère chronologique</dt>
+                                <dd>1745 (date portée sur un linteau)</dd>
+                            </div>
+                            <div class="ed-spec-row">
+                                <dt>Cessation d'activité</dt>
+                                <dd>1990</dd>
+                            </div>
+                            <div class="ed-spec-row">
+                                <dt>Localisation</dt>
+                                <dd>Bessonies — Cours d'eau : l'Ombre</dd>
+                            </div>
+                            <div class="ed-spec-row">
+                                <dt>Système moteur</dt>
+                                <dd>Rouet en bois à 18 cuillères (refait en 2001)</dd>
+                            </div>
+                            <div class="ed-spec-row">
+                                <dt>Vitesse &amp; bief</dt>
+                                <dd>70 tr/min · Bief de 50 m (1,5 m à 9 m)</dd>
+                            </div>
+                            <div class="ed-spec-row">
+                                <dt>Anciennes activités</dt>
+                                <dd>Grains, huile, pressoir à pommes</dd>
+                            </div>
+                            <div class="ed-spec-row">
+                                <dt>Meunier cité</dt>
+                                <dd>Famille Persouyre</dd>
+                            </div>
+                        </dl>
+                    </aside>
+                </div>
+            </div>
+        </section>
+
+        <main class="max-w-6xl mx-auto px-6 py-16">
             <!-- Gallery Section -->
             <section class="max-w-6xl mx-auto px-4 py-20 border-t border-emerald-900/5">
                 <h3 class="font-serif text-3xl text-emerald-950 italic text-center mb-16">Galerie Photos</h3>
@@ -679,7 +670,7 @@
         <div class="max-w-7xl mx-auto px-4 grid md:grid-cols-4 gap-12 mb-16 border-b border-gray-800 pb-16">
             <div class="col-span-1 md:col-span-2 pr-10">
                 <div class="flex items-center gap-3 mb-6">
-                    <img src="images/logo_sainthilaire46.jpg"
+                    <img src="images/logo_sainthilaire46_2026.jpg"
                         class="h-10 opacity-80 grayscale hover:grayscale-0 transition-all rounded"
                         onerror="this.style.display='none'">
                     <h4 class="text-white font-serif text-2xl italic">Saint Hilaire</h4>
@@ -716,13 +707,13 @@
                     class="text-white font-bold uppercase tracking-wider text-xs mb-8 border-b border-gray-800 pb-2 inline-block">
                     Légal & Contact</h4>
                 <ul class="space-y-4 text-sm">
-                    <li><a href="#" class="hover:text-emerald-400 transition-colors">Mentions Légales</a></li>
+                    <li><a href="#mentions-legales" onclick="event.preventDefault(); openShLegal('mentions')" class="transition-colors">Mentions légales</a></li>
                 </ul>
             </div>
         </div>
         <div
             class="flex flex-col md:flex-row justify-between items-center text-xs text-gray-600 max-w-7xl mx-auto px-4">
-            <p>&copy; 2025 Saint-Hilaire Mémoire & Patrimoine. Tous droits réservés.</p>
+            <p>&copy; 2026 Saint-Hilaire Mémoire & Patrimoine. Tous droits réservés.</p>
             <p class="mt-2 md:mt-0">Fait avec <i class="fas fa-heart text-red-900 mx-1"></i> pour le Lot</p>
         </div>
     </footer>
@@ -768,6 +759,58 @@
         }
     </script>
     <script data-goatcounter="https://sainthilaire46.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+
+<!-- Modale légale / RGPD (Revue du Patrimoine) -->
+<div class="sh-legal-backdrop" id="shLegalModal" role="dialog" aria-modal="true" aria-labelledby="shLegalTitle" aria-hidden="true">
+  <div class="sh-legal-dialog">
+    <button type="button" class="sh-legal-close" id="shLegalClose" aria-label="Fermer la fenêtre">&times;</button>
+    <h3 id="shLegalTitle">Mentions légales</h3>
+    <div id="shLegalBody"></div>
+  </div>
+</div>
+<script>
+(function(){
+  const modal = document.getElementById('shLegalModal');
+  const title = document.getElementById('shLegalTitle');
+  const body = document.getElementById('shLegalBody');
+  const closeBtn = document.getElementById('shLegalClose');
+  const content = {
+    mentions: {
+      title: 'Mentions légales',
+      html: '<p><strong>Éditeur :</strong> Association Saint-Hilaire — Mémoire &amp; Patrimoine (46210 Saint-Hilaire, Lot, France).</p><p><strong>Directeur de la publication :</strong> Président(e) de l’association — coordonnées à compléter avant mise en ligne.</p><p><strong>Hébergement :</strong> GitHub Pages (GitHub, Inc., 88 Colin P Kelly Jr St, San Francisco, CA 94107, États-Unis).</p><p><strong>Propriété intellectuelle :</strong> Les textes, photographies d’archives et documents présentés sur ce site sont la propriété de l’association ou de leurs ayants droit. Toute reproduction sans autorisation est interdite.</p>'
+    },
+    rgpd: {
+      title: 'Politique de confidentialité (RGPD)',
+      html: '<p>Les informations transmises via le formulaire de contact (nom, adresse e-mail, message) servent uniquement à répondre à votre demande et ne sont ni cédées ni revendues à des tiers.</p><p>Conformément au Règlement Général sur la Protection des Données (RGPD), vous disposez d’un droit d’accès, de rectification et de suppression de vos données en écrivant à l’association.</p>'
+    }
+  };
+  window.openShLegal = function(kind) {
+    const data = content[kind] || content.mentions;
+    title.textContent = data.title;
+    body.innerHTML = data.html;
+    modal.classList.add('is-open');
+    modal.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+  };
+  function closeShLegal() {
+    modal.classList.remove('is-open');
+    modal.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+  }
+  closeBtn.addEventListener('click', closeShLegal);
+  modal.addEventListener('click', function(e){ if (e.target === modal) closeShLegal(); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && modal.classList.contains('is-open')) closeShLegal(); });
+  if (typeof showSection === 'function') {
+    window.addEventListener('hashchange', function() {
+      const id = (location.hash || '').replace(/^#/, '');
+      if (id && document.getElementById('section-' + id)) {
+        showSection(id);
+      }
+    });
+  }
+})();
+</script>
+
 </body>
 
 </html>
