@@ -3043,3 +3043,56 @@ blockquote i.fa-quote-left {
 .ed-memoire-hint {
   color: #262E29 !important;
 }
+
+/* ==========================================================
+   FIX FINAL LISIBILITÉ BERNADETTE BENNE
+   1) Zéro fade-in .reveal (texte 100% opaque dès l'ouverture)
+   2) Graisse 500 + lissage standard macOS (traits bien pleins)
+   3) Garde-fou texte blanc dans l'encadré sombre "Mandats et Vie Publique"
+========================================================== */
+.ed-bio-page .reveal,
+.ed-bio-main .reveal {
+  opacity: 1 !important;
+  transform: none !important;
+  transition: none !important;
+}
+
+.ed-bio-page,
+.ed-bio-main {
+  -webkit-font-smoothing: auto !important;
+  -moz-osx-font-smoothing: auto !important;
+}
+
+.ed-bio-main .prose p,
+.ed-bio-main p,
+.ed-bio-main li,
+.ed-bio-main figcaption {
+  font-weight: 500 !important;
+  color: #0D110F !important;
+}
+
+/* Garde-fou encadrés sombres (ex. Mandats et Vie Publique, chapitre IV) */
+.ed-bio-main .bg-emerald-950,
+.ed-bio-main .bg-emerald-900,
+.ed-bio-main .bg-stone-900 {
+  color: #F6F3EC !important;
+}
+
+.ed-bio-main .bg-emerald-950 p,
+.ed-bio-main .bg-emerald-900 p,
+.ed-bio-main .bg-stone-900 p,
+.ed-bio-main .bg-emerald-950 li,
+.ed-bio-main .bg-emerald-900 li,
+.ed-bio-main .bg-emerald-950 span,
+.ed-bio-main .bg-emerald-900 span {
+  color: #F6F3EC !important;
+  font-weight: 400 !important;
+}
+
+.ed-bio-main .bg-emerald-950 h2,
+.ed-bio-main .bg-emerald-950 h3,
+.ed-bio-main .bg-emerald-950 h4,
+.ed-bio-main .bg-emerald-900 h3,
+.ed-bio-main .bg-emerald-900 h4 {
+  color: #DBB87A !important;
+}
