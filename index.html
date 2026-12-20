@@ -36,7 +36,7 @@
           "@type": "Organization",
           "name": "Saint-Hilaire & ses alentours — Mémoire & Patrimoine",
           "url": "https://sainthilaire46.fr/",
-          "logo": "https://sainthilaire46.fr/images/logo_sainthilaire46_2026.jpg",
+          "logo": "https://sainthilaire46.fr/images/logo_sainthilaire46.jpg",
           "image": "https://sainthilaire46.fr/images/sainthilairedrone.jpg",
           "address": {
             "@type": "PostalAddress",
@@ -6112,7 +6112,7 @@
                         <!-- Image Section -->
                         <div
                             class="relative h-64 md:h-auto order-1 md:order-2 bg-gray-50 flex items-center justify-center p-8">
-                            <img src="images/logo_sainthilaire46_2026.jpg" alt="Logo Association Saint Hilaire"
+                            <img src="images/logo_sainthilaire46.jpg" alt="Logo Association Saint Hilaire"
                                 class="w-full h-full object-contain mix-blend-multiply">
                         </div>
                     </div>
@@ -6684,10 +6684,9 @@
             if (!container || typeof L === 'undefined' || window.heritageMap) return;
 
             const map = L.map(container, { scrollWheelZoom: false }).setView([44.765, 2.085], 11);
-            L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
-                attribution: '&copy; OpenStreetMap &copy; CARTO',
-                subdomains: 'abcd',
-                maxZoom: 19
+            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                attribution: '&copy; OpenStreetMap',
+                maxZoom: 18
             }).addTo(map);
 
             window.heritageMarkers = HERITAGE_MAP_SITES.map(site => {

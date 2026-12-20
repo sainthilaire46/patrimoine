@@ -2828,3 +2828,8 @@ blockquote i.fa-quote-left {
   color: #F6F3EC !important;
   border-radius: 0 !important;
 }
+
+/* Teinte chaude & douce sur la carte OpenStreetMap (zéro clé API) */
+#heritage-map .leaflet-tile-pane {
+  filter: sepia(0.18) saturate(0.74) contrast(0.96) brightness(1.02);
+}
