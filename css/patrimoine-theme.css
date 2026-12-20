@@ -2965,3 +2965,81 @@ blockquote i.fa-quote-left {
   color: #9A7440 !important;
   text-align: center !important;
 }
+
+/* ==========================================================
+   CONTRASTE RENFORCÉ POUR MALVOYANTS (WCAG AAA)
+   — Bernadette Benne & confort de lecture global
+========================================================== */
+.ed-bio-page,
+.ed-bio-main {
+  color: #0D110F !important;
+}
+
+.ed-bio-main .prose p,
+.ed-bio-main p,
+.ed-bio-main li {
+  color: #0D110F !important;
+  font-size: 1.14rem !important;
+  line-height: 1.8 !important;
+  font-weight: 400 !important;
+}
+
+.ed-bio-main h2,
+.ed-bio-main h3,
+.ed-bio-main h4,
+.ed-bio-page .ed-monograph-title,
+.ed-bio-main section > div:first-child > h2 {
+  color: #0D110F !important;
+  font-weight: 500 !important;
+}
+
+.ed-bio-page .ed-monograph-standfirst,
+.ed-bio-colophon,
+.ed-bio-main figcaption,
+.ed-bio-main .text-emerald-900\/50,
+.ed-bio-main .text-emerald-900\/60,
+.ed-bio-main .text-emerald-900\/70 {
+  color: #202723 !important;
+  font-weight: 400 !important;
+}
+
+.ed-bio-page .ed-monograph-meta-line,
+.ed-bio-dates,
+.ed-bio-main section > div:first-child > span,
+.ed-bio-main .text-bronze-600,
+.ed-bio-main .flex.flex-col.md\:flex-row.gap-8 p,
+.ed-bio-page .ed-back-link {
+  color: #5E3E10 !important;
+  font-weight: 700 !important;
+}
+
+.ed-bio-main figcaption {
+  font-size: 0.96rem !important;
+}
+
+/* Renfort global doux de lisibilité sur tout le site */
+.ed-prose p,
+.ed-split-text,
+.ed-section-desc,
+.ed-fact-body p,
+#section-humain blockquote p,
+#section-botanique .glass-card p,
+#section-association main p,
+#section-association main li,
+#section-blog article p,
+[id^="section-bati-"] main p {
+  color: #161C18 !important;
+  font-weight: 400 !important;
+}
+
+.ed-kicker,
+.ed-monograph-meta-line,
+.ed-monograph-caption,
+.ed-memoire-hint {
+  color: #5E3E10 !important;
+}
+
+.ed-monograph-caption,
+.ed-memoire-hint {
+  color: #262E29 !important;
+}
