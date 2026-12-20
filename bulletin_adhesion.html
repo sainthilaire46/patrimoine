@@ -45,6 +45,16 @@
 
 <body class="bg-gray-50 text-gray-800 font-sans p-8 md:p-16 min-h-screen">
 
+    <!-- Back Button (masqué à l'impression) -->
+    <div class="fixed top-6 left-6 no-print z-50">
+        <a href="index.html#association"
+            onclick="if (document.referrer && document.referrer.indexOf(location.host) !== -1 && history.length > 1) { event.preventDefault(); history.back(); }"
+            class="bg-white text-emerald-900 border border-emerald-900/30 px-5 py-3 rounded-lg shadow-lg hover:bg-emerald-900 hover:text-white transition-all font-bold flex items-center gap-2">
+            <span aria-hidden="true">←</span>
+            Retour au site
+        </a>
+    </div>
+
     <!-- Print Button -->
     <div class="fixed top-6 right-6 no-print">
         <button onclick="window.print()"
