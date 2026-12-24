@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Arbre généalogique Marie &amp; Thibaut Guillemant — Des mines aux plateaux</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+  <link rel="stylesheet" href="styles.css?v=2d-orig-4">
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- Persistent Top Bar -->
+    <header class="topbar">
+      <button type="button" class="brand" id="btnHome" title="Retour à l'éventail">
+        <span class="brand-main">Arbre généalogique Marie &amp; Thibaut Guillemant</span>
+        <span class="brand-sub">Des mines aux plateaux</span>
+      </button>
+      <div class="topbar-actions">
+        <button type="button" class="icon-btn" id="btnKinship" title="Calculateur de liens & ancêtre commun" aria-label="Calculateur de liens">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+            <circle cx="9" cy="12" r="5"></circle>
+            <circle cx="15" cy="12" r="5"></circle>
+          </svg>
+        </button>
+        <button type="button" class="icon-btn" id="btnSearch" title="Rechercher un ancêtre, un lieu ou un récit (⌘K)" aria-label="Rechercher">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+            <circle cx="11" cy="11" r="7"></circle>
+            <line x1="16.5" y1="16.5" x2="21" y2="21"></line>
+          </svg>
+        </button>
+        <button type="button" class="icon-btn" id="btnAuditShortcut" title="Le contrôle de l'arbre" aria-label="Contrôle de l'arbre">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="5" y="3" width="14" height="18" rx="2"></rect>
+            <line x1="9" y1="3" x2="9" y2="21"></line>
+            <line x1="12.5" y1="8" x2="16" y2="8"></line>
+            <line x1="12.5" y1="12" x2="16" y2="12"></line>
+            <line x1="12.5" y1="16" x2="15" y2="16"></line>
+          </svg>
+        </button>
+        <a class="icon-btn" href="../index.html" title="Ouvrir l'arbre classique" aria-label="Arbre classique">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+            <polyline points="15 3 21 3 21 9"></polyline>
+            <line x1="10" y1="14" x2="21" y2="3"></line>
+          </svg>
+        </a>
+      </div>
+    </header>
+
+    <!-- Main View Container -->
+    <main class="viewport" id="viewport">
+
+      <!-- ==================== TAB 1: ARBRE ==================== -->
+      <section class="view active" id="view-arbre" aria-label="Arbre généalogique">
+        <div class="arbre-stage" id="arbreStage">
+          <!-- KPI Top Left -->
+          <div class="kpi-overlay">
+            <div class="kpi-num" id="kpiProofCount">—</div>
+            <div class="kpi-label" id="kpiLabel">
+              ancêtres sur <span id="kpiTotalCount">—</span> lus<br>
+              sur un acte<br>
+              reproduit ici
+            </div>
+            <div class="kpi-chips">
+              <button type="button" class="reset-root-btn hidden" id="btnResetRoot">↺ Retour à Moi</button>
+              <button type="button" class="reset-root-btn hidden" id="btnClearYear">✕ Quitter l’année</button>
+            </div>
+          </div>
+
+          <!-- Legend Top Right -->
+          <div class="lineage-legend" id="lineageLegend"></div>
+
+          <!-- SVG Fan Chart / Classic Circle -->
+          <div class="chart-host" id="chartHost">
+            <svg id="fanSvg" viewBox="0 28 960 590" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Éventail chronologique"></svg>
+          </div>
+
+          <!-- Arbre 2D Interactive (full parity with classic app, prune/gold theme) -->
+          <div class="view2d-host hidden" id="view2dHost">
+            <div class="subbar-floating">
+              <button type="button" class="chip active" id="btn2dDir" title="Changer le sens de l'arbre">↑ Bas → Haut</button>
+              <button type="button" class="chip active" id="btn2dAuto" title="Avancer automatiquement en survolant Suite">Auto-suite</button>
+              <button type="button" class="chip" id="btn2dHome" title="Revenir à Marie & Thibaut (Sosa 1)">Marie (Sosa 1)</button>
+              <button type="button" class="chip" id="btn2dFit" title="Tout cadrer">Tout cadrer</button>
+            </div>
+            <div class="t2d-viewport" id="tree2dViewport">
+              <div class="t2d-stage-inner" id="tree2dStageInner">
+                <svg id="tree2dSvg" class="t2d-svg"></svg>
+                <div id="tree2dNodes" class="t2d-nodes"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Vue 3D Amphithéâtre & Chêne (from classic app, unified theme) -->
+          <div class="view3d-host hidden" id="view3dHost">
+            <div class="subbar-floating">
+              <div class="segmented">
+                <button type="button" class="seg-btn active" data-3d-mode="amphitheater">Amphithéâtre</button>
+                <button type="button" class="seg-btn" data-3d-mode="oak">Chêne</button>
+              </div>
+              <button type="button" class="chip active" id="btn3dRotate">Rotation</button>
+              <button type="button" class="chip" data-3d-cam="overview">Ensemble</button>
+              <button type="button" class="chip" data-3d-cam="top">Dessus</button>
+              <button type="button" class="chip" data-3d-cam="marie">Depuis Marie</button>
+            </div>
+            <canvas id="canvas3d"></canvas>
+          </div>
+
+          <!-- Vies (Parallel Lifespans & Unusual Stats) -->
+          <div class="vies-host hidden" id="viesHost"></div>
+
+          <!-- Matrice GeneaQuilts (Inria diagonal matrix) -->
+          <div class="quilt-host hidden" id="quiltHost"></div>
+
+          <!-- Tooltip -->
+          <div class="floating-tooltip hidden" id="fanTooltip"></div>
+
+          <!-- Bottom Floating Controls -->
+          <div class="stage-controls">
+            <div class="segmented" role="tablist" aria-label="Mode de vue">
+              <button type="button" class="seg-btn active" data-arbre-mode="eventail">Éventail</button>
+              <button type="button" class="seg-btn" data-arbre-mode="2d">2D</button>
+              <button type="button" class="seg-btn" data-arbre-mode="3d">3D</button>
+              <button type="button" class="seg-btn" data-arbre-mode="vies">Vies</button>
+              <button type="button" class="seg-btn" data-arbre-mode="quilt" title="Matrice diagonale GeneaQuilts (Inria)">Matrice</button>
+            </div>
+            <div class="depth-stepper" aria-label="Profondeur de générations">
+              <button type="button" id="btnGenMinus" title="Moins de générations">−</button>
+              <span id="genLabel">Toutes</span>
+              <button type="button" id="btnGenPlus" title="Plus de générations">+</button>
+            </div>
+            <button type="button" class="toggle-pill" id="btnCloseFamily" title="Afficher les 4 générations proches">
+              Proche
+            </button>
+            <button type="button" class="toggle-pill active" id="btnTogglePreuves" aria-pressed="true">
+              Preuves
+            </button>
+            <div class="zoom-controls" aria-label="Zoom éventail">
+              <button type="button" id="btnFanZoomOut" title="Dézoomer">−</button>
+              <button type="button" id="btnFanZoomReset" title="Réinitialiser zoom">100 %</button>
+              <button type="button" id="btnFanZoomIn" title="Zoomer">+</button>
+            </div>
+            <button type="button" class="toggle-pill" id="btnExportSvg" title="Télécharger l'éventail en SVG haute définition">
+              Export SVG
+            </button>
+            <button type="button" class="fullscreen-btn" id="btnFullscreen" title="Plein écran" aria-label="Plein écran">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="15 3 21 3 21 9"></polyline>
+                <polyline points="9 21 3 21 3 15"></polyline>
+                <polyline points="21 15 21 21 15 21"></polyline>
+                <polyline points="3 9 3 3 9 3"></polyline>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Bottom Stacked Timeline (interactive scrubber) -->
+        <div class="timeline-strip" id="arbreTimelineWrap" title="Cliquer ou glisser pour illuminer une année · double-clic pour effacer">
+          <div class="timeline-year-flag hidden" id="arbreYearFlag">1789</div>
+          <div class="timeline-today-tag" id="arbreTodayTag">aujourd’hui</div>
+          <svg id="densitySvg" viewBox="0 0 1000 92" preserveAspectRatio="none" aria-label="Densité d'ancêtres par année"></svg>
+          <div class="timeline-tooltip hidden" id="densityTooltip"></div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 2: ACTES ==================== -->
+      <section class="view" id="view-actes" aria-label="Actes, index et contrôle">
+        <div class="view-scroll" id="actesScroll">
+          <div class="subtab-bar">
+            <button type="button" class="subtab-btn active" data-actes-tab="preuves">Galerie &amp; Preuves</button>
+            <button type="button" class="subtab-btn" data-actes-tab="index">Index à chercher</button>
+            <button type="button" class="subtab-btn" data-actes-tab="controle">Le contrôle de l’arbre</button>
+          </div>
+
+          <!-- Subtab: Preuves / Galerie -->
+          <div class="actes-panel active" id="actes-preuves">
+            <div class="featured-proof" id="featuredProof"></div>
+            <div class="filter-bar-split">
+              <div class="filter-row" id="galleryFilters">
+                <button type="button" class="chip active" data-gal-filter="all">Tout</button>
+                <button type="button" class="chip" data-gal-filter="naissance">Naissances</button>
+                <button type="button" class="chip" data-gal-filter="mariage">Mariages</button>
+                <button type="button" class="chip" data-gal-filter="deces">Décès</button>
+                <button type="button" class="chip" data-gal-filter="transcription">Transcriptions</button>
+                <button type="button" class="chip" data-gal-filter="pas_de_calais">Pas-de-Calais</button>
+                <button type="button" class="chip" data-gal-filter="lot_cantal">Lot &amp; Cantal</button>
+                <button type="button" class="chip" data-gal-filter="charente_maritime">Charente-Maritime</button>
+              </div>
+              <button type="button" class="chip active" id="btnToggleChrono" title="Grouper les actes par période">
+                Chronologie
+              </button>
+            </div>
+            <div id="galleryHost"></div>
+          </div>
+
+          <!-- Subtab: Index à chercher -->
+          <div class="actes-panel" id="actes-index">
+            <div class="editorial-header">
+              <h1 class="ed-title"><span class="hl" id="indexMissingCount">—</span> fiches pour savoir où chercher</h1>
+              <p class="ed-sub" id="indexSubtitle">Index généré en direct depuis les données locales — repérage des actes manquants et des dates incertaines.</p>
+            </div>
+            <div class="index-toolbar">
+              <input type="search" id="indexSearch" class="dark-input" placeholder="Filtrer par nom, Sosa, commune…">
+              <select id="indexFilter" class="dark-select">
+                <option value="missing">Sans acte reproduit</option>
+                <option value="doubt">Avec doute / date incomplète (?)</option>
+                <option value="verified">Avec acte reproduit</option>
+                <option value="all">Toutes les fiches</option>
+              </select>
+            </div>
+            <div class="index-table-wrap">
+              <table class="index-table">
+                <thead>
+                  <tr>
+                    <th>sosa</th>
+                    <th>année</th>
+                    <th>nom &amp; prénoms</th>
+                    <th>commune</th>
+                    <th>lignée</th>
+                    <th class="col-doubt">doute</th>
+                  </tr>
+                </thead>
+                <tbody id="indexTableBody"></tbody>
+              </table>
+            </div>
+            <p class="index-motto">
+              <strong class="hl" id="indexDoubtSummary">—</strong> L’index dit quelle page ouvrir. Il ne prouve jamais rien.
+            </p>
+          </div>
+
+          <!-- Subtab: Le contrôle de l'arbre -->
+          <div class="actes-panel" id="actes-controle">
+            <div class="editorial-header">
+              <h1 class="ed-title">Le contrôle de l’arbre</h1>
+              <p class="ed-sub" id="auditSubtitle">—</p>
+            </div>
+            <div class="audit-list" id="auditList"></div>
+          </div>
+        </div>
+
+        <!-- Bottom Timeline for Actes -->
+        <div class="timeline-strip mini-recits-strip" id="actesTimelineWrap" title="Cliquer une époque pour sauter aux actes correspondants">
+          <div class="timeline-year-flag hidden" id="actesYearFlag">1780</div>
+          <svg id="actesTimelineSvg" viewBox="0 0 1000 72" preserveAspectRatio="none"></svg>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 3: RÉCITS ==================== -->
+      <section class="view" id="view-recits" aria-label="Récits historiques, records et complétude">
+        <div class="view-scroll recits-scroll" id="recitsScroll">
+          <div class="subtab-bar" style="max-width:1080px;margin:0 auto 24px;">
+            <button type="button" class="subtab-btn active" data-recits-tab="chronique">Chronique &amp; Récits</button>
+            <button type="button" class="subtab-btn" data-recits-tab="records">Records &amp; Complétude (G1–G13)</button>
+          </div>
+          <div class="recits-panel active" id="recits-chronique">
+            <div class="recits-timeline-track" id="recitsContainer"></div>
+            <div class="recits-stories-section">
+              <div class="section-divider">
+                <h2 class="ed-h2">Récits de vie &amp; portraits <span class="hl" id="storiesCount">—</span></h2>
+                <div class="filter-row" id="storyFilters">
+                  <button type="button" class="chip active" data-story-branch="all">Toutes lignées</button>
+                  <button type="button" class="chip" data-story-branch="guillemant">Guillemant</button>
+                  <button type="button" class="chip" data-story-branch="delmaire">Delmaire</button>
+                  <button type="button" class="chip" data-story-branch="lherm">Lherm</button>
+                  <button type="button" class="chip" data-story-branch="morin">Morin</button>
+                </div>
+              </div>
+              <div class="stories-grid" id="storiesGrid"></div>
+            </div>
+          </div>
+          <div class="recits-panel" id="recits-records">
+            <div class="records-wrap" id="recordsHost"></div>
+          </div>
+        </div>
+        <div class="timeline-strip mini-recits-strip" id="recitsTimelineWrap">
+          <div class="timeline-year-flag" id="recitsFlag">1693</div>
+          <svg id="recitsTimelineSvg" viewBox="0 0 1000 72" preserveAspectRatio="none"></svg>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 4: LIEUX ==================== -->
+      <section class="view" id="view-lieux" aria-label="Carte des lieux">
+        <div class="lieux-stage">
+          <div class="map-kpi-stack">
+            <div class="map-kpi">
+              <span class="map-kpi-num" id="mapEventCount">—</span>
+              <span class="map-kpi-label" id="mapEventLabel">événements autour de 1789</span>
+            </div>
+            <div class="map-anchor-badge" id="mapAnchorBadge"></div>
+          </div>
+          <div class="map-attrib" id="mapAttrib">Contours communaux IGN (geo.api.gouv.fr) · Esri</div>
+
+          <div class="map-host" id="mapHost">
+            <div id="leafletMap" aria-label="Carte interactive des villages et ancêtres"></div>
+            <svg id="franceMapSvg" class="hidden" viewBox="0 0 900 760" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Carte hors-ligne des ancêtres"></svg>
+          </div>
+
+          <div class="floating-tooltip hidden" id="mapTooltip"></div>
+
+          <!-- Selected Commune Drawer -->
+          <div class="commune-popover hidden" id="communePopover">
+            <div class="popover-head">
+              <div>
+                <div class="popover-title" id="communeTitle">—</div>
+                <div class="popover-sub" id="communeSub">—</div>
+              </div>
+              <button type="button" class="icon-btn small" id="btnCloseCommune" aria-label="Fermer">✕</button>
+            </div>
+            <div class="popover-list" id="communeList"></div>
+          </div>
+
+          <div class="stage-controls map-controls">
+            <div class="segmented" role="tablist" aria-label="Fond de carte">
+              <button type="button" class="seg-btn active" data-map-base="vectoriel" title="Instantané 60 fps sans tuiles">Vectoriel</button>
+              <button type="button" class="seg-btn" data-map-base="moderne" title="Routes et hameaux Esri">Moderne</button>
+              <button type="button" class="seg-btn" data-map-base="cassini" title="Carte historique de Cassini (XVIIIe siècle, IGN)">Cassini XVIIIe</button>
+            </div>
+            <button type="button" class="toggle-pill active" id="btnMapMigrations" aria-pressed="true" title="Afficher les flèches de migration par lignée">
+              Migrations
+            </button>
+            <button type="button" class="toggle-pill" id="btnMapPlay" title="Animer l'évolution des villages de 1600 à 2000">
+              ▶ Lecture
+            </button>
+            <button type="button" class="toggle-pill" id="btnMapRadius" aria-pressed="false" title="Afficher les cercles d'ancrage de 15 km">
+              Rayon 15 km
+            </button>
+          </div>
+        </div>
+
+        <!-- Scrubber Timeline -->
+        <div class="timeline-strip map-timeline-strip" id="mapTimelineWrap">
+          <div class="timeline-year-flag" id="mapYearFlag">1789</div>
+          <svg id="mapTimelineSvg" viewBox="0 0 1000 84" preserveAspectRatio="none"></svg>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 5: LIVRE ==================== -->
+      <section class="view" id="view-livre" aria-label="Le Grand Livre de Famille">
+        <div class="view-scroll livre-scroll">
+          <div class="livre-hero">
+            <div class="livre-cover">
+              <div class="livre-cover-kicker">Édition familiale</div>
+              <div class="livre-cover-title">Le Grand Livre de Famille</div>
+              <div class="livre-cover-sub">Marie &amp; Thibaut Guillemant<br>1595 — 2026</div>
+            </div>
+            <div class="livre-meta">
+              <h1 class="ed-title">Des mines aux plateaux</h1>
+              <p class="ed-sub">
+                Synthèse éditoriale reliant trois terroirs — le bassin minier du Pas-de-Calais, les plateaux du Lot et du Cantal, et la Saintonge maritime — appuyée sur les actes originaux et les récits vérifiés.
+              </p>
+              <div class="livre-actions">
+                <a class="btn-yellow" href="../Le_Grand_Livre_de_Famille_Marie_et_Thibaut_Guillemant.pdf" target="_blank" rel="noopener">
+                  Ouvrir le PDF du Livre
+                </a>
+                <a class="btn-ghost" href="../cousinade_issertes_serres.html" target="_blank" rel="noopener">
+                  Cousinade Issertes–Serres
+                </a>
+                <a class="btn-ghost" href="../index.html">
+                  Ancienne version (archive)
+                </a>
+              </div>
+              <div class="livre-stats" id="livreStats"></div>
+            </div>
+          </div>
+
+          <h2 class="ed-h2" style="margin-top:32px;">Les quatre lignées</h2>
+          <div class="branch-cards" id="livreBranchCards"></div>
+
+          <h2 class="ed-h2" style="margin-top:32px;">Trois terroirs</h2>
+          <div class="terroir-grid">
+            <article class="terroir-card">
+              <img src="../assets/illus_pas_de_calais.jpg" alt="Pas-de-Calais" loading="lazy">
+              <div class="terroir-caption">
+                <strong>Pas-de-Calais &amp; Nord</strong>
+                <span>Lillers, Auchel, Bray-Dunes · Lignées Guillemant &amp; Delmaire</span>
+              </div>
+            </article>
+            <article class="terroir-card">
+              <img src="../assets/illus_lot_cantal.jpg" alt="Lot et Cantal" loading="lazy">
+              <div class="terroir-caption">
+                <strong>Lot &amp; Cantal</strong>
+                <span>Saint-Hilaire, Bessonies, Pers, Aurillac · Lignée Lherm</span>
+              </div>
+            </article>
+            <article class="terroir-card">
+              <img src="../assets/illus_charente_maritime.jpg" alt="Charente-Maritime" loading="lazy">
+              <div class="terroir-caption">
+                <strong>Charente-Maritime</strong>
+                <span>Saint-Romain-de-Benet, Arces · Lignée Morin</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Bottom Navigation Bar (5 tabs) -->
+    <nav class="bottom-nav" aria-label="Navigation principale">
+      <button type="button" class="nav-btn active" data-tab="arbre">Arbre</button>
+      <button type="button" class="nav-btn" data-tab="actes">Actes</button>
+      <button type="button" class="nav-btn" data-tab="recits">Récits</button>
+      <button type="button" class="nav-btn" data-tab="lieux">Lieux</button>
+      <button type="button" class="nav-btn" data-tab="livre">Livre</button>
+    </nav>
+  </div>
+
+  <!-- Person Detail Drawer -->
+  <div class="drawer-backdrop hidden" id="drawerBackdrop"></div>
+  <aside class="person-drawer hidden" id="personDrawer" aria-label="Fiche ancêtre">
+    <div class="drawer-head">
+      <div class="drawer-badges" id="drawerBadges"></div>
+      <button type="button" class="icon-btn small" id="btnCloseDrawer" aria-label="Fermer la fiche">✕</button>
+    </div>
+    <div class="drawer-body" id="drawerBody"></div>
+  </aside>
+
+  <!-- Global Search Modal -->
+  <div class="modal-backdrop hidden" id="searchModal" role="dialog" aria-modal="true" aria-label="Recherche globale">
+    <div class="search-dialog">
+      <div class="search-input-row">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="7"></circle>
+          <line x1="16.5" y1="16.5" x2="21" y2="21"></line>
+        </svg>
+        <input type="search" id="globalSearchInput" placeholder="Rechercher un nom, un Sosa, une commune, un métier…" autocomplete="off">
+        <button type="button" class="icon-btn small" id="btnCloseSearch" aria-label="Fermer">✕</button>
+      </div>
+      <div class="search-results" id="globalSearchResults"></div>
+    </div>
+  </div>
+
+  <!-- Kinship / Relationship Calculator Modal (Idée 4) -->
+  <div class="modal-backdrop hidden" id="kinshipModal" role="dialog" aria-modal="true" aria-label="Calculateur de liens">
+    <div class="kinship-dialog">
+      <div class="kinship-head">
+        <div>
+          <h3 class="kinship-title">Que représentent deux ancêtres l’un pour l’autre ?</h3>
+          <p class="kinship-sub">Calcul instantané de lien direct, d’ancêtre commun et des chiffres clés par lignée.</p>
+        </div>
+        <button type="button" class="icon-btn small" id="btnCloseKinship" aria-label="Fermer">✕</button>
+      </div>
+      <div class="filter-row" id="kinLineageFilters" style="margin-bottom:14px;">
+        <button type="button" class="chip active" data-kin-lin="all">Toutes lignées</button>
+        <button type="button" class="chip" data-kin-lin="guillemant">Guillemant</button>
+        <button type="button" class="chip" data-kin-lin="delmaire">Delmaire</button>
+        <button type="button" class="chip" data-kin-lin="lherm">Lherm</button>
+        <button type="button" class="chip" data-kin-lin="morin">Morin</button>
+      </div>
+      <div class="kinship-pickers">
+        <label class="kinship-field">
+          <span>Ancêtre A</span>
+          <select id="kinSelectA" class="dark-select"></select>
+        </label>
+        <button type="button" class="kinship-swap" id="btnKinSwap" title="Inverser A et B">⇄</button>
+        <label class="kinship-field">
+          <span>Ancêtre B</span>
+          <select id="kinSelectB" class="dark-select"></select>
+        </label>
+      </div>
+      <div class="kinship-result" id="kinshipResult"></div>
+      <div class="kinship-cousinade-box" id="kinshipCousinade">
+        <div class="kin-branch-label" style="margin-top:0;color:var(--yellow);">★ Cousinade vérifiée : olgu46_w ↔ sev474</div>
+        <div class="kin-desc" style="margin-bottom:8px;">
+          Couple ancêtre commun : <strong>Jean Issertes (Sosa 428) × Anne Jeanne Serres (Sosa 429)</strong> — parents d’<strong>Étienne Issertes</strong> (branche Marie &amp; Thibaut) et de <strong>Pierre Issertes (1760)</strong> (branche Séverine Cassan &amp; Timéo, absent de la base Sosa directe car branche collatérale).
+        </div>
+        <div class="drawer-actions-row" style="margin:0;">
+          <button type="button" class="drawer-act-btn" data-kin-jump="428">Jean Issertes (428)</button>
+          <button type="button" class="drawer-act-btn" data-kin-jump="429">Anne Jeanne Serres (429)</button>
+          <button type="button" class="drawer-act-btn" data-kin-jump="214">Étienne Issertes (214)</button>
+          <a class="drawer-act-btn primary" href="../cousinade_issertes_serres.html" target="_blank" rel="noopener" style="text-decoration:none;">Arbre de cousinade Issertes–Serres ↗</a>
+        </div>
+      </div>
+      <div class="kinship-lineage-stats" id="kinshipLineageStats"></div>
+    </div>
+  </div>
+
+  <!-- Split-Pane Annotated Archive Viewer -->
+  <div class="lightbox hidden" id="lightbox" role="dialog" aria-modal="true" aria-label="Visionneuse d'acte">
+    <button type="button" class="lightbox-close" id="btnCloseLightbox" aria-label="Fermer">✕</button>
+    <div class="split-viewer">
+      <div class="split-scan-pane" id="scanPane">
+        <div class="scan-zoom-bar">
+          <button type="button" id="btnScanZoomOut" title="Dézoomer">−</button>
+          <span id="scanZoomLabel">100 %</span>
+          <button type="button" id="btnScanZoomIn" title="Zoomer">+</button>
+          <button type="button" id="btnScanZoom250" title="Zoom lecture 250 %">250 %</button>
+          <button type="button" id="btnScanHighlight" class="active" title="Afficher/masquer le surlignage jaune">Surligner</button>
+          <button type="button" id="btnScanZoomReset" title="Réinitialiser">↺</button>
+        </div>
+        <div class="scan-stage" id="scanStage">
+          <div class="scan-transform-wrap" id="scanTransformWrap">
+            <img id="lightboxImg" src="" alt="" draggable="false">
+            <div class="scan-highlight-band" id="scanHighlightBand" title="Glisser verticalement sur la ligne à lire"></div>
+          </div>
+        </div>
+        <div class="scan-context-bar hidden" id="scanContextBar"></div>
+      </div>
+      <div class="split-meta-pane">
+        <div class="split-kicker" id="lightboxKicker">Archive reproduite</div>
+        <h3 class="split-title" id="lightboxTitle"></h3>
+        <div class="split-sub" id="lightboxSub"></div>
+        <div class="split-people-block hidden" id="lightboxPeopleBlock">
+          <div class="split-section-label">Personnes citées dans l’arbre</div>
+          <div class="split-people-chips" id="lightboxPeopleChips"></div>
+        </div>
+        <div class="split-extra" id="lightboxExtra"></div>
+        <p class="split-tip">Molette pour zoomer jusqu’à 400 % · glisser le scan pour explorer · glisser la bande jaune pour isoler une ligne manuscrite.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Leaflet for interactive zoomable village & communal polygon map -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <!-- Pre-simplified local IGN commune polygons (instant offline vector map) -->
+  <script src="communes_locales.js"></script>
+  <!-- Reuse existing tree data (read-only) -->
+  <!-- Decrypted data inherited from parent window on sainthilaire46.fr -->
+  <script src="view-2d.js?v=2d-orig-4"></script>
+  <script src="view-3d.js"></script>
+  <script src="app.js?v=2d-orig-5"></script>
+</body>
+</html>

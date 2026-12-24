@@ -1863,7 +1863,6 @@
 
     <div class="v2-actions">
       <button type="button" id="btnSurprise" class="v2-btn v2-btn-surprise" title="Tirer un ancêtre au hasard">🎲 Surprise</button>
-      <button type="button" id="btnTheme" class="v2-btn" title="Basculer entre mode Jour et mode Veillée">🌙 Veillée</button>
       <button type="button" id="btnFullscreen" class="v2-btn" title="Afficher en plein écran (Échap pour quitter)">⛶ Plein écran</button>
     </div>
 
@@ -1962,21 +1961,10 @@
     </div>
   </section>
 
-  <!-- VIEW 2: MAP OF ORIGINS -->
+  <!-- VIEW 2: MAP OF ORIGINS (exact dark plum Atlas Lieux embed) -->
   <section id="view-map" class="view">
-    <div class="map-layout">
-      <div class="map-card">
-        <h2>Carte des berceaux familiaux</h2>
-        <p class="lead">Cliquez sur un point ou une commune pour explorer les ancêtres qui y ont vécu.</p>
-        <div class="france-map-wrap">
-          <svg id="franceSvg" viewBox="0 0 640 620"></svg>
-        </div>
-      </div>
-      <div class="map-card">
-        <h2>Communes de l'arbre</h2>
-        <p class="lead" id="mapSubtitle">Classées par nombre d'ancêtres rattachés.</p>
-        <div id="communeList" class="map-list"></div>
-      </div>
+    <div style="width:100%;height:calc(100vh - 122px);min-height:600px;border-radius:12px;overflow:hidden;border:1.5px solid var(--border-strong);box-shadow:var(--shadow);background:#1f151b;">
+      <iframe src="atlas/index.html?embed=lieux" title="Carte interactive — Des mines aux plateaux" style="width:100%;height:100%;border:0;display:block;" loading="lazy"></iframe>
     </div>
   </section>
 
@@ -2030,37 +2018,13 @@
     </div>
   </section>
 
-  <!-- VIEW 5 (V2): INTERACTIVE FAN CHART -->
+  <!-- VIEW 5 (V2): INTERACTIVE FAN CHART (exact dark plum Atlas Éventail embed) -->
   <section id="view-fan" class="view">
-    <div class="controls" style="margin-bottom:16px;">
-      <div class="filter-group">
-        <span style="color:var(--ink-muted);font-weight:600;">Centre :</span>
-        <select id="fanRootSelect" style="max-width:260px;"></select>
-        <span style="color:var(--ink-muted);font-weight:600;margin-left:8px;">Profondeur :</span>
-        <select id="fanDepthSelect">
-          <option value="5">5 générations</option>
-          <option value="6" selected>6 générations (confort)</option>
-          <option value="7">7 générations</option>
-          <option value="8">8 générations (panoramique)</option>
-        </select>
-      </div>
-      <div class="filter-group">
-        <button type="button" class="pill" onclick="resetFanToMarie()">↺ Marie (Sosa 1)</button>
-        <button type="button" class="pill" onclick="focusFanGuillemant()">👑 Lignée Guillemant (→ 1595)</button>
-        <button type="button" class="pill" onclick="downloadFanSvg()">⬇ Télécharger SVG</button>
-      </div>
-    </div>
-    <div class="fan-stage">
-      <div class="fan-svg-wrap" id="fanSvgWrap"></div>
-      <div class="fan-legend">
-        <span><span class="dot dot-pdc"></span> Pas-de-Calais &amp; Nord</span>
-        <span><span class="dot dot-lot"></span> Lot &amp; Cantal</span>
-        <span><span class="dot dot-cm"></span> Charente-Maritime</span>
-        <span style="color:var(--ink-muted);">· Cliquez sur une case pour ouvrir sa fiche complète · Double-cliquez pour recentrer l'éventail</span>
-      </div>
+    <div style="width:100%;height:calc(100vh - 122px);min-height:600px;border-radius:12px;overflow:hidden;border:1.5px solid var(--border-strong);box-shadow:var(--shadow);background:#1f151b;">
+      <iframe src="atlas/index.html?embed=eventail" title="Éventail chronologique — Des mines aux plateaux" style="width:100%;height:100%;border:0;display:block;" loading="lazy"></iframe>
     </div>
   </section>
-  <div id="fanTooltip" class="fan-tooltip"></div>
+  <div id="fanTooltip" class="fan-tooltip" style="display:none;"></div>
 
   <!-- VIEW 6 (V2): GAMES & FAMILY CHALLENGES -->
   <section id="view-games" class="view">
@@ -3289,6 +3253,7 @@ document.addEventListener("keydown", e => {
 
 // --- MAP OF FRANCE (OFFLINE ARCHIVAL SVG) ---
 function renderMap() {
+  if (!document.getElementById("franceSvg")) return;
   // Project lat [42.0 .. 51.5], lng [-5.2 .. 8.5] to 640x620
   const proj = (lat, lng) => {
     const x = 40 + ((lng - (-5.2)) / (8.5 - (-5.2))) * 560;
@@ -4205,17 +4170,9 @@ if (btnAutoSuite) {
   });
 }
 
-// Theme toggle (Jour / Veillée)
-const btnTheme = document.getElementById("btnTheme");
-function applyTheme(night) {
-  document.body.classList.toggle("theme-night", night);
-  if (btnTheme) btnTheme.textContent = night ? "☀️ Jour" : "🌙 Veillée";
-  try { localStorage.setItem("arbre_v2_night", night ? "1" : "0"); } catch (_) {}
-}
-if (btnTheme) {
-  btnTheme.addEventListener("click", () => applyTheme(!document.body.classList.contains("theme-night")));
-  try { if (localStorage.getItem("arbre_v2_night") === "1") applyTheme(true); } catch (_) {}
-}
+// Always use classic parchment day theme (night mode removed)
+document.body.classList.remove("theme-night");
+try { localStorage.removeItem("arbre_v2_night"); } catch (_) {}
 
 // Fullscreen toggle (all views: 2D, 3D, Fan, Map, etc.)
 const btnFullscreen = document.getElementById("btnFullscreen");
@@ -4286,8 +4243,8 @@ function populateFanSelect() {
   const sorted = [...DATA].filter(p => !p.implexe && (BY_SOSA.has(p.sosa * 2) || BY_SOSA.has(p.sosa * 2 + 1))).sort((a, b) => a.sosa - b.sosa);
   fanRootSelect.innerHTML = sorted.map(p => `<option value="${p.sosa}">Sosa ${p.sosa} · ${p.name} (G${p.gen})</option>`).join("");
   fanRootSelect.value = String(fanRootSosa);
-  fanRootSelect.addEventListener("change", () => { fanRootSosa = Number(fanRootSelect.value); renderFanChart(); });
-  fanDepthSelect.addEventListener("change", () => { fanDepth = Number(fanDepthSelect.value); renderFanChart(); });
+  if (fanRootSelect) fanRootSelect.addEventListener("change", () => { fanRootSosa = Number(fanRootSelect.value); renderFanChart(); });
+  if (fanDepthSelect) fanDepthSelect.addEventListener("change", () => { fanDepth = Number(fanDepthSelect.value); renderFanChart(); });
 }
 
 function resetFanToMarie() {
