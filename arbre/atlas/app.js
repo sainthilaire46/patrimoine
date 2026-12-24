@@ -832,15 +832,46 @@
       stroke: "#170f14",
       "stroke-width": "3"
     }, meGroup);
-    const meTxt = svgEl("text", {
-      x: cx, y: cy + 5,
-      fill: "#1e1419",
-      "font-family": "Fraunces, Georgia, serif",
-      "font-size": state.rootSosa === 1 ? "18" : "12",
-      "font-weight": "700",
-      "text-anchor": "middle"
-    }, meGroup);
-    meTxt.textContent = state.rootSosa === 1 ? "Moi" : shortFirstName(rootP?.name || "?").slice(0, 9);
+    if (state.rootSosa === 1) {
+      const t1 = svgEl("text", {
+        x: cx, y: cy - 8,
+        fill: "#1e1419",
+        "font-family": "Fraunces, Georgia, serif",
+        "font-size": "13.5",
+        "font-weight": "700",
+        "text-anchor": "middle"
+      }, meGroup);
+      t1.textContent = "Marie";
+      const tAmp = svgEl("text", {
+        x: cx, y: cy + 4,
+        fill: "#1e1419",
+        "font-family": "Fraunces, Georgia, serif",
+        "font-size": "10.5",
+        "font-weight": "600",
+        "text-anchor": "middle",
+        opacity: "0.85"
+      }, meGroup);
+      tAmp.textContent = "&";
+      const t2 = svgEl("text", {
+        x: cx, y: cy + 16,
+        fill: "#1e1419",
+        "font-family": "Fraunces, Georgia, serif",
+        "font-size": "12.5",
+        "font-weight": "700",
+        "text-anchor": "middle"
+      }, meGroup);
+      t2.textContent = "Thibaut";
+    } else {
+      const meTxt = svgEl("text", {
+        x: cx, y: cy + 5,
+        fill: "#1e1419",
+        "font-family": "Fraunces, Georgia, serif",
+        "font-size": "12",
+        "font-weight": "700",
+        "text-anchor": "middle"
+      }, meGroup);
+      meTxt.textContent = shortFirstName(rootP?.name || "?").slice(0, 9);
+    }
     if (rootP) {
       meGroup.addEventListener("click", () => {
         if (!window._fanJustDragged) openPersonDrawer(rootP.sosa);
