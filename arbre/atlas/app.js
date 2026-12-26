@@ -1000,7 +1000,7 @@
       const ed = estDeathYear(p, eb.year);
       const exact = !eb.estimated && !ed.estimated;
       const age = Math.max(0, ed.year - eb.year);
-      return { p, birthY: eb.year, deathY: ed.year, exact, age, lKey: getLineageKey(p.sosa) };
+      return { p, birthY: eb.year, deathY: ed.year, estBirth: eb.estimated, estDeath: ed.estimated, exact, age, lKey: getLineageKey(p.sosa) };
     }).filter(r => {
       if (state.hiddenLineages.has(r.lKey)) return false;
       if (state.viesExactOnly && !r.exact) return false;
@@ -1093,12 +1093,12 @@
                 <button type="button" class="vies-row" data-open-sosa="${r.p.sosa}">
                   <span class="vies-row-name">
                     <span style="overflow:hidden;text-overflow:ellipsis;">${escapeHtml(r.p.name)}</span>
-                    <span class="vies-age">${r.exact ? `${r.age} a.` : `~${r.age}`}</span>
+                    <span class="vies-age ${r.exact ? "" : "estimated"}" title="${r.exact ? "Âge exact calculé sur dates connues" : "Durée estimée (naissance ou décès non daté exactement)"}">${r.exact ? `${r.age} a.` : `~${r.age}`}</span>
                   </span>
                   <span class="vies-track">
                     ${milestones.map(m => `<span class="vies-milestone" style="left:${pctOf(m).toFixed(2)}%"></span>`).join("")}
-                    <span class="vies-bar ${r.exact ? "" : "estimated"} ${pr ? "proven" : ""}" style="left:${left.toFixed(2)}%;width:${width.toFixed(2)}%;background:${col};">
-                      ${showBarTxt ? `${r.birthY}–${r.deathY}` : ""}
+                    <span class="vies-bar ${r.exact ? "" : "estimated"} ${pr ? "proven" : ""}" style="left:${left.toFixed(2)}%;width:${width.toFixed(2)}%;background:${col};" title="${r.exact ? "" : "Période estimée — date(s) exacte(s) manquante(s)"}">
+                      ${showBarTxt ? `${r.estBirth ? "~" : ""}${r.birthY}–${r.estDeath ? "~" : ""}${r.deathY}` : ""}
                     </span>
                   </span>
                 </button>`;
