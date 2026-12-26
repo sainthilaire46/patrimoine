@@ -1267,6 +1267,18 @@
       }
     });
 
+    // Create sticky header group (appended last so it always renders above scrolled rows)
+    const stickyHeader = document.createElementNS("http://www.w3.org/2000/svg", "g");
+    stickyHeader.setAttribute("class", "q-sticky-header");
+    svgEl("rect", {
+      x: 0, y: 0, width: W, height: TOP_PAD,
+      fill: "#170f14"
+    }, stickyHeader);
+    svgEl("line", {
+      x1: 0, y1: TOP_PAD - 0.5, x2: W, y2: TOP_PAD - 0.5,
+      stroke: "rgba(255,244,248,0.16)", "stroke-width": 1
+    }, stickyHeader);
+
     // Subtle vertical guides for columns
     families.forEach((fam, c) => {
       if (c % 2 === 0) {
@@ -1280,7 +1292,7 @@
         x: cx, y: TOP_PAD - 6,
         class: "q-col-label",
         transform: `rotate(-52 ${cx} ${TOP_PAD - 6})`
-      }, svg);
+      }, stickyHeader);
       colTxt.textContent = `${fShort} × ${mShort}`.slice(0, 14);
       colTxt.addEventListener("mouseenter", e => {
         colBand.setAttribute("x", LEFT_PAD + c * CELL);
@@ -1404,6 +1416,15 @@
         bindCellHover(dia, ch, fam, r, c, "Enfant");
       });
     });
+
+    // Append sticky column header on top & sync vertical scroll
+    svg.appendChild(stickyHeader);
+    const scrollBox = host.querySelector("#quiltScrollBox");
+    if (scrollBox) {
+      scrollBox.addEventListener("scroll", () => {
+        stickyHeader.setAttribute("transform", `translate(0, ${scrollBox.scrollTop})`);
+      }, { passive: true });
+    }
 
     // Wire lineage filter chips
     host.querySelectorAll("[data-quilt-lin]").forEach(btn => {

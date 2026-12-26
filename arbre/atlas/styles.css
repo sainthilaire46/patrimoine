@@ -2397,7 +2397,7 @@ a {
   background: var(--bg-deep);
   border: 1px solid var(--border);
   border-radius: 10px;
-  padding: 14px;
+  padding: 0 14px 14px;
   max-height: calc(100vh - 290px);
 }
 .quilt-svg {
