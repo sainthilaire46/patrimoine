@@ -1267,6 +1267,24 @@
       }
     });
 
+    function placeQuiltTooltip(e, aboveColumn) {
+      const stageRect = document.getElementById("arbreStage").getBoundingClientRect();
+      const ttW = tooltip.offsetWidth || 260;
+      const ttH = tooltip.offsetHeight || 64;
+      const mx = e.clientX - stageRect.left;
+      const my = e.clientY - stageRect.top;
+      let left = mx + 36;
+      if (left + ttW > stageRect.width - 12) {
+        left = Math.max(12, mx - ttW - 36);
+      }
+      let top = aboveColumn ? (my - ttH - 28) : (my - ttH / 2);
+      if (top < 8) {
+        top = aboveColumn ? 8 : Math.min(stageRect.height - ttH - 12, my + 24);
+      }
+      tooltip.style.left = left + "px";
+      tooltip.style.top = top + "px";
+    }
+
     // Create sticky header group (appended last so it always renders above scrolled rows)
     const stickyHeader = document.createElementNS("http://www.w3.org/2000/svg", "g");
     stickyHeader.setAttribute("class", "q-sticky-header");
@@ -1300,9 +1318,7 @@
         const chNames = fam.children.map(ch => ch.name).join(", ");
         tooltip.innerHTML = `<div class="tt-name">${escapeHtml(fam.father?.name || "?")} × ${escapeHtml(fam.mother?.name || "?")}</div><div class="tt-meta">Gén. ${fam.gen} · Enfant(s) : ${escapeHtml(chNames)}</div>`;
         tooltip.classList.remove("hidden");
-        const rect = document.getElementById("arbreStage").getBoundingClientRect();
-        tooltip.style.left = Math.min(rect.width - 280, Math.max(12, e.clientX - rect.left + 12)) + "px";
-        tooltip.style.top = Math.max(12, e.clientY - rect.top - 12) + "px";
+        placeQuiltTooltip(e, true);
       });
       colTxt.addEventListener("mouseleave", () => {
         colBand.classList.add("hidden");
@@ -1328,9 +1344,7 @@
         rowBand.classList.remove("hidden");
         tooltip.innerHTML = `<div class="tt-name">${escapeHtml(p.name)}</div><div class="tt-meta">Sosa ${p.sosa} · Gén. ${p.gen || "?"}${p.implexe ? " · IMPLEXE" : ""}</div><div class="tt-meta">${escapeHtml(p.birthYear || "?")} — ${escapeHtml(p.deathYear || "?")} · ${escapeHtml(communeOf(p.birthPlace))}</div>`;
         tooltip.classList.remove("hidden");
-        const rect = document.getElementById("arbreStage").getBoundingClientRect();
-        tooltip.style.left = Math.min(rect.width - 280, Math.max(12, e.clientX - rect.left + 12)) + "px";
-        tooltip.style.top = Math.max(12, e.clientY - rect.top - 12) + "px";
+        placeQuiltTooltip(e, false);
       });
       lbl.addEventListener("mouseleave", () => {
         rowBand.classList.add("hidden");
@@ -1352,9 +1366,7 @@
           <div class="tt-meta">Sosa ${p.sosa} · ${escapeHtml(p.birthYear || "?")} — ${escapeHtml(p.deathYear || "?")}</div>
         `;
         tooltip.classList.remove("hidden");
-        const rect = document.getElementById("arbreStage").getBoundingClientRect();
-        tooltip.style.left = Math.min(rect.width - 280, Math.max(12, e.clientX - rect.left + 12)) + "px";
-        tooltip.style.top = Math.max(12, e.clientY - rect.top - 12) + "px";
+        placeQuiltTooltip(e, false);
       });
       el.addEventListener("mouseleave", () => {
         rowBand.classList.add("hidden");
