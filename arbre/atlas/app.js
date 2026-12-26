@@ -1277,9 +1277,9 @@
       // in the opposite empty corner so it never covers parents, children or diamonds.
       const inBottomHalf = my > stageRect.height * 0.5;
       if (inBottomHalf || mx > stageRect.width * 0.55) {
-        // Empty top-right corner (below quilt header)
-        tooltip.style.left = Math.max(196, stageRect.width - ttW - 26) + "px";
-        tooltip.style.top = Math.max(16, Math.min(110, stageRect.height - ttH - 20)) + "px";
+        // Middle-right empty zone
+        tooltip.style.left = Math.max(196, Math.min(stageRect.width - ttW - 36, stageRect.width * 0.60)) + "px";
+        tooltip.style.top = Math.max(16, (stageRect.height - ttH) * 0.5) + "px";
       } else {
         // Empty bottom-left corner (right next to the vertical left rail)
         tooltip.style.left = Math.min(stageRect.width - ttW - 16, 200) + "px";
