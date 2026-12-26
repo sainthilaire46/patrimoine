@@ -3277,7 +3277,28 @@ body.mode-2d-parchment .nav-btn.active {
 body.mode-2d-parchment #view-arbre .stage-controls .seg-btn {
   border-bottom-color: rgba(41, 32, 24, 0.12);
 }
+/* Reserve left gutter so Vies / Matrice / 2D / 3D never sit under the vertical rail */
+#view-arbre .vies-host {
+  padding: 20px 26px 36px 192px;
+}
+#view-arbre .quilt-host {
+  padding: 20px 26px 36px 192px;
+}
+#view-arbre .view2d-host .subbar-floating,
+#view-arbre .view3d-host .subbar-floating {
+  left: 192px;
+}
 @media (max-width: 900px) {
+  #view-arbre .vies-host {
+    padding: 20px 20px 88px;
+  }
+  #view-arbre .quilt-host {
+    padding: 20px 20px 96px;
+  }
+  #view-arbre .view2d-host .subbar-floating,
+  #view-arbre .view3d-host .subbar-floating {
+    left: 12px;
+  }
   #view-arbre .stage-controls {
     left: 10px;
     right: 10px;
