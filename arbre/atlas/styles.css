@@ -3226,3 +3226,89 @@ body.mode-2d-parchment .nav-btn.active {
   background: #292018;
   color: #FCF9F2;
 }
+
+/* ==================== VERTICAL LEFT CONTROLS (ARBRE / ÉVENTAIL) ==================== */
+#view-arbre .stage-controls {
+  left: 20px;
+  right: auto;
+  bottom: 20px;
+  top: auto;
+  width: 152px;
+  flex-direction: column;
+  align-items: stretch;
+  flex-wrap: nowrap;
+  gap: 8px;
+}
+#view-arbre .stage-controls .segmented {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+#view-arbre .stage-controls .seg-btn {
+  width: 100%;
+  text-align: center;
+  padding: 8px 12px;
+  font-size: 0.86rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+#view-arbre .stage-controls .seg-btn:last-child {
+  border-bottom: none;
+}
+#view-arbre .stage-controls .depth-stepper,
+#view-arbre .stage-controls .zoom-controls {
+  width: 100%;
+  justify-content: space-between;
+}
+#view-arbre .stage-controls .depth-stepper button,
+#view-arbre .stage-controls .zoom-controls button {
+  padding: 7px 10px;
+}
+#view-arbre .stage-controls .toggle-pill {
+  width: 100%;
+  text-align: center;
+  padding: 8px 12px;
+  font-size: 0.86rem;
+}
+#view-arbre .stage-controls .fullscreen-btn {
+  margin-left: 0;
+  width: 100%;
+  height: 36px;
+}
+body.mode-2d-parchment #view-arbre .stage-controls .seg-btn {
+  border-bottom-color: rgba(41, 32, 24, 0.12);
+}
+@media (max-width: 900px) {
+  #view-arbre .stage-controls {
+    left: 10px;
+    right: 10px;
+    bottom: 10px;
+    width: auto;
+    flex-direction: row;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  #view-arbre .stage-controls .segmented {
+    display: inline-flex;
+    flex-direction: row;
+    width: auto;
+  }
+  #view-arbre .stage-controls .seg-btn {
+    width: auto;
+    border-bottom: none;
+    padding: 8px 11px;
+    font-size: 0.8rem;
+  }
+  #view-arbre .stage-controls .depth-stepper,
+  #view-arbre .stage-controls .zoom-controls,
+  #view-arbre .stage-controls .toggle-pill {
+    width: auto;
+    padding: 8px 11px;
+    font-size: 0.8rem;
+  }
+  #view-arbre .stage-controls .fullscreen-btn {
+    margin-left: auto;
+    width: 36px;
+    height: 36px;
+  }
+}
