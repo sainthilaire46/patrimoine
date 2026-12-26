@@ -1267,22 +1267,24 @@
       }
     });
 
-    function placeQuiltTooltip(e, aboveColumn) {
+    function placeQuiltTooltip(e, _aboveColumn) {
       const stageRect = document.getElementById("arbreStage").getBoundingClientRect();
-      const ttW = tooltip.offsetWidth || 260;
-      const ttH = tooltip.offsetHeight || 64;
+      const ttW = tooltip.offsetWidth || 270;
+      const ttH = tooltip.offsetHeight || 72;
       const mx = e.clientX - stageRect.left;
       const my = e.clientY - stageRect.top;
-      let left = mx + 36;
-      if (left + ttW > stageRect.width - 12) {
-        left = Math.max(12, mx - ttW - 36);
+      // In a top-left -> bottom-right diagonal GeneaQuilts matrix, dock the tooltip
+      // in the opposite empty corner so it never covers parents, children or diamonds.
+      const inBottomHalf = my > stageRect.height * 0.5;
+      if (inBottomHalf || mx > stageRect.width * 0.55) {
+        // Empty top-right corner (below quilt header)
+        tooltip.style.left = Math.max(196, stageRect.width - ttW - 26) + "px";
+        tooltip.style.top = Math.max(16, Math.min(110, stageRect.height - ttH - 20)) + "px";
+      } else {
+        // Empty bottom-left corner (right next to the vertical left rail)
+        tooltip.style.left = Math.min(stageRect.width - ttW - 16, 200) + "px";
+        tooltip.style.top = Math.max(16, stageRect.height - ttH - 24) + "px";
       }
-      let top = aboveColumn ? (my - ttH - 28) : (my - ttH / 2);
-      if (top < 8) {
-        top = aboveColumn ? 8 : Math.min(stageRect.height - ttH - 12, my + 24);
-      }
-      tooltip.style.left = left + "px";
-      tooltip.style.top = top + "px";
     }
 
     // Create sticky header group (appended last so it always renders above scrolled rows)
