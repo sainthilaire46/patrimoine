@@ -269,7 +269,12 @@
           <span>${l.label}</span>
           <span class="legend-count">${proofs[k]}/${counts[k]}</span>
         </button>`;
-    }).join("");
+    }).join("") + `
+      <div class="legend-confidence" aria-label="Code de confiance">
+        <span class="conf-item" title="Acte original vérifié et reproduit"><span class="conf-swatch conf-solid"></span>Acte</span>
+        <span class="conf-item" title="Non encore vérifié sur acte original"><span class="conf-swatch conf-hatch"></span>À vérifier</span>
+        <span class="conf-item" title="Date estimée ou approximative"><span class="conf-swatch conf-dash"></span>Estimé</span>
+      </div>`;
 
     container.querySelectorAll("[data-toggle-lineage]").forEach(btn => {
       btn.addEventListener("click", () => {
@@ -472,6 +477,19 @@
     const maxR = 420;
 
     const defs = svgEl("defs", {}, svg);
+    // Diagonal hatch patterns per lineage for unverified ancestors (code de confiance)
+    ["root", "papa", "maman", ...LINEAGE_KEYS].forEach(k => {
+      const col = getLineageColor(k);
+      const pat = svgEl("pattern", {
+        id: `hatch-${k}`,
+        width: "6",
+        height: "6",
+        patternUnits: "userSpaceOnUse",
+        patternTransform: "rotate(45)"
+      }, defs);
+      svgEl("rect", { width: "6", height: "6", fill: col, "fill-opacity": "0.34" }, pat);
+      svgEl("line", { x1: "0", y1: "0", x2: "0", y2: "6", stroke: "#170f14", "stroke-width": "2.4", "stroke-opacity": "0.55" }, pat);
+    });
     const vp = svgEl("g", { id: "fanViewport" }, svg);
     const relMap = getRelSosaMap(state.rootSosa);
 
@@ -652,11 +670,11 @@
           strokeColor = "#f6cc36";
           strokeW = rSosa <= 7 ? "1.9" : (rSosa >= 512 ? "1.5" : "1.15");
         } else {
-          // Desaturated muted plum-grey so verified ancestors pop immediately
-          fillColor = eb.estimated ? "#2a1f27" : "#382a34";
-          opacity = eb.estimated ? 0.72 : 0.88;
-          strokeColor = "rgba(255,244,248,0.08)";
-          strokeW = "0.6";
+          // Keep branch color identity via diagonal hatch pattern (code de confiance)
+          fillColor = `url(#hatch-${lKey})`;
+          opacity = eb.estimated ? 0.78 : 0.92;
+          strokeColor = eb.estimated ? "rgba(255,244,248,0.28)" : "rgba(255,244,248,0.14)";
+          strokeW = "0.7";
         }
       } else {
         opacity = eb.estimated ? 0.60 : 0.92;
