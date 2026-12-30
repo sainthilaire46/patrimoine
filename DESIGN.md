@@ -85,11 +85,9 @@ Dans `css/patrimoine-theme.css`, certaines classes Tailwind sont volontairement 
 
 ## 6. Note de cohérence sur `genealogie.css`
 
-La page `genealogie.html` utilise actuellement une feuille dédiée (`genealogie.css`) avec des jetons distincts :
-- Palette ambre/sépia (`#f9f7f2`, `#b45309`, `#7c2d12`, `#1e293b`)
-- Polices `Playfair Display`, `Cinzel`, `Plus Jakarta Sans`
+`genealogie.css` et les polices Google de `genealogie.html` sont désormais alignés sur la palette canonique **Revue du Patrimoine** (`#F6F3EC`, `#ECE6DA`, `#FBF9F5`, `#1C211D`, `#1F352B`, `#15241D`, `#9A7440`, `#C6A46E`, `Cormorant Garamond` et `Source Sans 3`, barre de navigation opaque `78px`).
 
-**Règle** : pour toute *nouvelle* page ou refonte, utiliser en priorité `css/patrimoine-theme.css` et les variables `--sh-*` afin de converger vers une identité unique. Ne pas écraser `genealogie.css` sans validation visuelle dédiée.
+Une branche de sauvegarde `backup/genealogie-avant-harmo` conserve l’ancienne version avant harmonisation.
 
 ---
 

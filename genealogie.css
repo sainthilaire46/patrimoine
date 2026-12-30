@@ -1,45 +1,45 @@
 /* ==========================================================================
    GÉNÉALOGIE & HISTOIRE DES FAMILLES - STYLESHEET
-   Design System: Heritage Prestige (Parchment, Deep Ink, Antique Gold)
+   Design System: Revue du Patrimoine (Lin, Pierre calcaire, Vert Ségala, Laiton)
    ========================================================================== */
 
 :root {
-  /* Colors */
-  --bg-main: #f9f7f2;
-  --bg-surface: #ffffff;
-  --bg-subtle: #f2eee5;
-  --bg-card: #ffffff;
-  --bg-parchment: #fcf9f2;
+  /* Colors — alignées sur css/patrimoine-theme.css (--sh-*) */
+  --bg-main: #F6F3EC;
+  --bg-surface: #FBF9F5;
+  --bg-subtle: #ECE6DA;
+  --bg-card: #FBF9F5;
+  --bg-parchment: #F6F3EC;
 
-  --text-primary: #1e1b18;
-  --text-secondary: #57534e;
-  --text-muted: #857f77;
-  --text-accent: #92400e;
+  --text-primary: #1C211D;
+  --text-secondary: #4E5650;
+  --text-muted: #666E67;
+  --text-accent: #1F352B;
 
-  --accent-gold: #b45309;
-  --accent-gold-light: #fef3c7;
-  --accent-gold-hover: #78350f;
-  --accent-sepia: #7c2d12;
-  --accent-navy: #1e293b;
+  --accent-gold: #9A7440;
+  --accent-gold-light: #F3EBDC;
+  --accent-gold-hover: #1F352B;
+  --accent-sepia: #1F352B;
+  --accent-navy: #15241D;
 
-  --border-light: #e7e2d7;
-  --border-focus: #b45309;
-  
-  --shadow-sm: 0 1px 3px rgba(30, 27, 24, 0.05);
-  --shadow-md: 0 4px 12px rgba(30, 27, 24, 0.07);
-  --shadow-lg: 0 10px 25px -3px rgba(30, 27, 24, 0.1), 0 4px 6px -2px rgba(30, 27, 24, 0.05);
-  --shadow-vintage: 0 8px 30px rgba(120, 53, 15, 0.12);
+  --border-light: rgba(28, 33, 29, 0.14);
+  --border-focus: #9A7440;
 
-  --font-serif: 'Playfair Display', Georgia, 'Times New Roman', serif;
-  --font-heading: 'Cinzel', serif;
-  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  
+  --shadow-sm: 0 1px 3px rgba(21, 36, 29, 0.05);
+  --shadow-md: 0 4px 12px rgba(21, 36, 29, 0.07);
+  --shadow-lg: 0 10px 25px -3px rgba(21, 36, 29, 0.1), 0 4px 6px -2px rgba(21, 36, 29, 0.05);
+  --shadow-vintage: 0 8px 30px rgba(21, 36, 29, 0.1);
+
+  --font-serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --font-heading: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Source Sans 3', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
   --radius-sm: 6px;
   --radius-md: 10px;
   --radius-lg: 16px;
   --radius-full: 9999px;
 
-  --transition-normal: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-normal: 0.25s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 /* Base reset */
@@ -59,9 +59,6 @@ body {
   color: var(--text-primary);
   line-height: 1.65;
   -webkit-font-smoothing: antialiased;
-  background-image: radial-gradient(#d6cebe 0.75px, transparent 0.75px), radial-gradient(#d6cebe 0.75px, #f9f7f2 0.75px);
-  background-size: 30px 30px;
-  background-position: 0 0, 15px 15px;
 }
 
 a {
@@ -94,17 +91,16 @@ img {
   position: sticky;
   top: 0;
   z-index: 100;
-  background-color: rgba(255, 255, 255, 0.92);
-  backdrop-filter: blur(12px);
+  background-color: var(--bg-main);
   border-bottom: 1px solid var(--border-light);
-  box-shadow: var(--shadow-sm);
+  box-shadow: 0 2px 20px rgba(21, 36, 29, 0.05);
 }
 
 .nav-container {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  height: 72px;
+  height: 78px;
 }
 
 .nav-brand {
@@ -118,8 +114,9 @@ img {
 .brand-crest {
   width: 40px;
   height: 40px;
-  background: linear-gradient(135deg, #b45309, #78350f);
-  color: #fff;
+  background: linear-gradient(135deg, #1F352B, #15241D);
+  color: #F6F3EC;
+  border: 1px solid rgba(198, 164, 110, 0.5);
   border-radius: var(--radius-sm);
   display: flex;
   align-items: center;
@@ -127,7 +124,7 @@ img {
   font-family: var(--font-heading);
   font-size: 20px;
   font-weight: 700;
-  box-shadow: 0 2px 8px rgba(180, 83, 9, 0.3);
+  box-shadow: 0 2px 8px rgba(21, 36, 29, 0.25);
 }
 
 .brand-text h1 {
@@ -179,19 +176,19 @@ img {
 }
 
 .nav-cta {
-  background-color: var(--accent-gold);
-  color: white !important;
+  background-color: #1F352B;
+  color: #F6F3EC !important;
   padding: 8px 18px !important;
   border-radius: var(--radius-full);
   font-weight: 600 !important;
-  box-shadow: 0 2px 6px rgba(180, 83, 9, 0.25);
+  box-shadow: 0 2px 6px rgba(21, 36, 29, 0.2);
   transition: all var(--transition-normal);
 }
 
 .nav-cta:hover {
-  background-color: var(--accent-gold-hover);
+  background-color: #15241D;
   transform: translateY(-1px);
-  box-shadow: 0 4px 10px rgba(180, 83, 9, 0.35);
+  box-shadow: 0 4px 10px rgba(21, 36, 29, 0.3);
 }
 
 /* ==========================================================================
@@ -780,8 +777,8 @@ img {
    ========================================================================== */
 .cousins-section {
   margin: 70px 0;
-  background: linear-gradient(135deg, #1e293b, #0f172a);
-  color: white;
+  background: linear-gradient(135deg, #1F352B, #15241D);
+  color: #F6F3EC;
   border-radius: var(--radius-lg);
   padding: 50px 40px;
   position: relative;
@@ -796,7 +793,7 @@ img {
   right: -20%;
   width: 450px;
   height: 450px;
-  background: radial-gradient(circle, rgba(180, 83, 9, 0.2) 0%, transparent 70%);
+  background: radial-gradient(circle, rgba(198, 164, 110, 0.2) 0%, transparent 70%);
   pointer-events: none;
 }
 
@@ -840,7 +837,7 @@ img {
 }
 
 .cousins-features span.icon {
-  color: #fbbf24;
+  color: #C6A46E;
   font-weight: bold;
 }
 
@@ -878,29 +875,29 @@ img {
 
 .form-input:focus, .form-textarea:focus {
   outline: none;
-  border-color: #fbbf24;
-  box-shadow: 0 0 0 3px rgba(251, 191, 36, 0.2);
-  background: rgba(15, 23, 42, 0.8);
+  border-color: #C6A46E;
+  box-shadow: 0 0 0 3px rgba(198, 164, 110, 0.25);
+  background: rgba(21, 36, 29, 0.8);
 }
 
 .form-submit-btn {
   width: 100%;
   padding: 14px;
-  background: linear-gradient(135deg, #d97706, #b45309);
-  color: white;
+  background: linear-gradient(135deg, #C6A46E, #9A7440);
+  color: #15241D;
   border: none;
   border-radius: var(--radius-sm);
   font-size: 1rem;
   font-weight: 700;
   cursor: pointer;
-  box-shadow: 0 4px 12px rgba(180, 83, 9, 0.3);
+  box-shadow: 0 4px 12px rgba(21, 36, 29, 0.3);
   transition: all var(--transition-normal);
 }
 
 .form-submit-btn:hover {
-  background: linear-gradient(135deg, #f59e0b, #d97706);
+  background: linear-gradient(135deg, #d6b682, #C6A46E);
   transform: translateY(-1px);
-  box-shadow: 0 6px 16px rgba(180, 83, 9, 0.4);
+  box-shadow: 0 6px 16px rgba(21, 36, 29, 0.4);
 }
 
 /* ==========================================================================
@@ -1083,8 +1080,8 @@ img {
   position: fixed;
   bottom: 24px;
   right: 24px;
-  background: #1e293b;
-  color: white;
+  background: #1F352B;
+  color: #F6F3EC;
   padding: 14px 20px;
   border-radius: var(--radius-md);
   box-shadow: var(--shadow-lg);
@@ -1107,11 +1104,11 @@ img {
    FOOTER
    ========================================================================== */
 .site-footer {
-  background: #1c1917;
-  color: #a8a29e;
+  background: #15241D;
+  color: rgba(246, 243, 236, 0.72);
   padding: 50px 0 30px;
   margin-top: 80px;
-  border-top: 1px solid #292524;
+  border-top: 1px solid rgba(198, 164, 110, 0.25);
 }
 
 .footer-content {
@@ -1146,11 +1143,11 @@ img {
 }
 
 .footer-links a:hover {
-  color: #fbbf24;
+  color: #C6A46E;
 }
 
 .footer-bottom {
-  border-top: 1px solid #292524;
+  border-top: 1px solid rgba(246, 243, 236, 0.14);
   padding-top: 24px;
   display: flex;
   justify-content: space-between;
